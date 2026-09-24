@@ -4,6 +4,10 @@ __pycache__/
 .venv/
 venv/
 .env
+.env*
+*.env
+*.key
+.ipynb_checkpoints/
 
 # Node
 node_modules/
@@ -21,3 +25,19 @@ data/raw/
 Thumbs.db
 .vscode/
 .idea/
+
+# token-ledger: per-member config is local, never shared
+budget/token-ledger.config.json
+
+# spend tracker: per-member identity is local, never shared (`spend.py init` writes it)
+budget/spend.local.json
+
+# spend tracker: teammate ledger handbacks must survive the blanket *.csv/*.xlsx/.env
+# ignores above, but ONLY these specific record files - never a whole directory tree.
+# A prior version of this file had `!budget/ledger/**`, which un-ignored EVERYTHING
+# under budget/ledger/, including budget/ledger/.env and notebook checkpoints (measured
+# with `git check-ignore -v`, 2026-09-23 accounting-review finding [8] / adoption
+# finding [8]). Narrowed to exactly the files the spend tracker writes:
+!budget/ledger/**/*.jsonl
+!budget/ledger/**/*.md
+!budget/ledger/console/*.csv

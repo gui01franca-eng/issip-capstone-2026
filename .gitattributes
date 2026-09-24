@@ -1,0 +1,7 @@
+# Spend-tracker ledger files are append-only JSONL, written from both Windows
+# (core.autocrlf=true, per Gui's global git config) and macOS (LF). Force LF and a
+# union merge so two clones appending to the same member's file never conflict on
+# line endings, and a git merge simply unions both sides' new lines. See
+# 09 Repo/budget - build plan, "Drift reconciliation" / accounting critic
+# adoption finding [7].
+budget/ledger/**/*.jsonl merge=union text eol=lf

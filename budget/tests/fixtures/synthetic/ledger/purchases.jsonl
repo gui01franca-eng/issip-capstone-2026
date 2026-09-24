@@ -1,0 +1,1 @@
+{"schema": 1, "id": "purchase-syn-1", "record_type": "purchase", "logged_at": "2026-09-19T19:00:00.000Z", "date": "2026-09-19T19:00:00.000Z", "charged_usd": "2.00", "credit_usd": "2.00", "payer": "gui", "order_ref": "PO-SYN-1", "signoff": "Advisor OK 2026-09-25", "expires_on": "2027-09-19T19:00:00.000Z"}

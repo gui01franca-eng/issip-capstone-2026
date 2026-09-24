@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-09-06",
+  "verified_by": "token_ledger.py oracle  (type:cost-state records written by Claude Code itself)",
+  "currency": "USD",
+  "unit": "USD per 1,000,000 tokens",
+  "_note": [
+    "'oracle' = reproduced to the cent against a type:cost-state record on disk.",
+    "'list'   = Anthropic published rate, NOT yet confirmed against an oracle record here.",
+    "Cache multipliers on base input: read 0.1x (0.025x on fable-5-1), write-5m 1.25x, write-1h 2x.",
+    "Only opus-5 and haiku-4-5 appear in any cost-state record on this machine, so every other",
+    "row is 'list' until a session using that model produces one. A 'list' row is reported with ~,",
+    "never blended silently into a measured total."
+  ],
+  "models": {
+    "claude-opus-5": {
+      "input": 5.00, "output": 25.00, "cache_read": 0.50,
+      "cache_write_5m": 6.25, "cache_write_1h": 10.00,
+      "confidence": {
+        "input": "oracle", "output": "oracle", "cache_read": "oracle",
+        "cache_write_1h": "oracle", "cache_write_5m": "list"
+      }
+    },
+    "claude-opus-5-5": {
+      "input": 4.00, "output": 20.00, "cache_read": 0.20,
+      "cache_write_5m": 5.00, "cache_write_1h": 8.00,
+      "confidence": "list",
+      "_note": "Added 2026-09-22 (Opus 5.5 launch; Gui: every Opus use is 5.5 now). $4/$20 and cache read $0.20 (0.05x, like fable-5-1) from the claude-api reference; the cache-write rates are the standard multipliers, unverified until a cost-state record appears."
+    },
+    "claude-opus-4-8": {
+      "input": 5.00, "output": 25.00, "cache_read": 0.50,
+      "cache_write_5m": 6.25, "cache_write_1h": 10.00,
+      "confidence": "list"
+    },
+    "claude-sonnet-5": {
+      "input": 2.00, "output": 10.00, "cache_read": 0.20,
+      "cache_write_5m": 2.50, "cache_write_1h": 4.00,
+      "confidence": "list"
+    },
+    "claude-fable-5": {
+      "input": 10.00, "output": 50.00, "cache_read": 1.00,
+      "cache_write_5m": 12.50, "cache_write_1h": 20.00,
+      "confidence": "list"
+    },
+    "claude-fable-5-1": {
+      "input": 10.00, "output": 50.00, "cache_read": 0.25,
+      "cache_write_5m": 12.50, "cache_write_1h": 20.00,
+      "confidence": "list",
+      "_cache_read_note": "0.025x base, not 0.1x - fable-5-1 has a special cache-read rate"
+    },
+    "claude-haiku-4-5-20251001": {
+      "input": 1.00, "output": 5.00, "cache_read": 0.10,
+      "cache_write_5m": 1.25, "cache_write_1h": 2.00,
+      "confidence": { "input": "oracle", "output": "oracle",
+                      "cache_read": "list", "cache_write_5m": "list", "cache_write_1h": "list" }
+    },
+    "claude-haiku-4-5": {
+      "input": 1.00, "output": 5.00, "cache_read": 0.10,
+      "cache_write_5m": 1.25, "cache_write_1h": 2.00,
+      "confidence": "list"
+    },
+    "<synthetic>": { "zero_usage": true, "exempt": true }
+  }
+}

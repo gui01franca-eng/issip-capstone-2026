@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "sow_version": "V23",
+  "_note": [
+    "Every dollar and token figure below carries its own 'source' string.",
+    "All money fields are JSON strings, loaded as Decimal via json.loads(text, parse_float=Decimal) -",
+    "never floats. Table 2 line 1's Proposed and the allowable/reserve figures are the sign-off",
+    "ceiling; C-1 is the bottom-up model that Table 2 line 1 rolls up from."
+  ],
+
+  "budget": {
+    "allowable_usd": "1250.00",
+    "allowable_source": "SOW V23 P85, ruling R-17",
+    "proposed_usd": "950.00",
+    "proposed_source": "SOW V23 P85 / Table 2 (T84)",
+    "reserve_usd": "300.00",
+    "reserve_source": "SOW V23 P85",
+    "escalation_trigger_text": "if projected total spending passes $950",
+    "escalation_trigger_source": "SOW V23 P86",
+    "actual_definition": "Table 2 Actual = prepaid API credit bought (cash out). Metered API use is shown against that credit, never itself booked as Actual. Free-tier and Claude Code subscription use are $0 and never valued. Decision 1, Gui 2026-09-23.",
+    "reporting_cadence_source": "SOW V23 P86: 'reports cumulative spend against budget weekly from the first generation run onward'; re-forecast at CDR."
+  },
+
+  "table2": [
+    {
+      "n": 1,
+      "item": "AI / LLM token usage (Fable 5.1, build and testing)",
+      "proposed_usd": "950.00",
+      "basis": "Model (App. C)",
+      "source": "SOW V23 Table 2 / T84 row 1, revised 2026-09-14; basis points to Appendix C (C-1, T126)"
+    },
+    {
+      "n": 2,
+      "item": "Software, web hosting and domain (free tier)",
+      "proposed_usd": "0.00",
+      "basis": "Comparable",
+      "source": "SOW V23 Table 2 / T84 row 2, revised 2026-09-14"
+    },
+    {
+      "n": 3,
+      "item": "Travel",
+      "proposed_usd": "0.00",
+      "basis": "Calculation",
+      "source": "SOW V23 Table 2 / T84 row 3, revised 2026-09-14"
+    }
+  ],
+  "table2_total_proposed_usd": "950.00",
+  "table2_total_proposed_basis": "Allowable $1,250",
+  "table2_total_source": "SOW V23 Table 2 / T84 TOTAL PROPOSED row; WSU #3 slide 12 (same table, Basis column added)",
+
+  "c1_lines": [
+    {
+      "slug": "label",
+      "label": "Label 100 questions: T6 dimension, adaptable vs fixed",
+      "calls": 20,
+      "input_tokens": 60000,
+      "output_tokens": 12000,
+      "modeled_usd": "0.60",
+      "batch": true,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 20
+    },
+    {
+      "slug": "difficulty",
+      "label": "AI difficulty rating for all 100 questions",
+      "calls": 20,
+      "input_tokens": 60000,
+      "output_tokens": 8000,
+      "modeled_usd": "0.50",
+      "batch": true,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 20
+    },
+    {
+      "slug": "techniques",
+      "label": "Generate and critique 10 personalization techniques",
+      "calls": 30,
+      "input_tokens": 120000,
+      "output_tokens": 45000,
+      "modeled_usd": "3.45",
+      "batch": false,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 30
+    },
+    {
+      "slug": "examples",
+      "label": "Example questions demonstrating each technique (10 x 3)",
+      "calls": 60,
+      "input_tokens": 150000,
+      "output_tokens": 48000,
+      "modeled_usd": "3.90",
+      "batch": false,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 60
+    },
+    {
+      "slug": "tuning",
+      "label": "Prompt engineering and tuning for the live generator",
+      "calls": 200,
+      "input_tokens": 4000000,
+      "output_tokens": 1000000,
+      "modeled_usd": "90.00",
+      "batch": false,
+      "group": "B",
+      "unit": "run",
+      "planned_units": 200,
+      "planned_units_note": "This is Gui's weekly CDR re-forecast edit (critic finding [6]/[10] in the accounting review). Edit this number, not the code, as the tuning phase runs long or short."
+    },
+    {
+      "slug": "e2e",
+      "label": "End-to-end generation runs during build and tuning",
+      "calls": 600,
+      "input_tokens": 12000000,
+      "output_tokens": 3000000,
+      "modeled_usd": "270.00",
+      "batch": false,
+      "group": "A",
+      "unit": "run",
+      "planned_units": 600,
+      "planned_units_note": "This is Gui's weekly CDR re-forecast edit (critic finding [6]/[10] in the accounting review). Edit this number, not the code, as the e2e phase runs long or short."
+    },
+    {
+      "slug": "baseline",
+      "label": "Baseline the three reference persona guides for SME review",
+      "calls": 9,
+      "input_tokens": 180000,
+      "output_tokens": 144000,
+      "modeled_usd": "9.00",
+      "batch": false,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 9
+    },
+    {
+      "slug": "qa",
+      "label": "QA sweeps: answer-key integrity and competency drift",
+      "calls": 60,
+      "input_tokens": 240000,
+      "output_tokens": 48000,
+      "modeled_usd": "2.40",
+      "batch": true,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 60
+    },
+    {
+      "slug": "regional",
+      "label": "Generate regional variants of the ten cultures questions (10 x 6)",
+      "calls": 20,
+      "input_tokens": 60000,
+      "output_tokens": 40000,
+      "modeled_usd": "1.30",
+      "batch": true,
+      "group": "C",
+      "unit": "call",
+      "planned_units": 20
+    },
+    {
+      "slug": "build",
+      "label": "Survey site and generator build assistance",
+      "calls": 250,
+      "input_tokens": 2000000,
+      "output_tokens": 300000,
+      "modeled_usd": "35.00",
+      "batch": false,
+      "group": "B",
+      "unit": "call",
+      "planned_units": 250
+    },
+    {
+      "slug": "writing",
+      "label": "Whitepaper and Final Report drafting support",
+      "calls": 60,
+      "input_tokens": 600000,
+      "output_tokens": 120000,
+      "modeled_usd": "12.00",
+      "batch": false,
+      "group": "D",
+      "unit": "call",
+      "planned_units": 60
+    }
+  ],
+  "c1_source": "SOW V23 Appendix C, table T126, 'Token budget model by task, at rates verified 2026-09-14'; all Fable 5.1; the Batch flag comes from the model workbook ISSIP_capstone_token_budget_model.xlsx sheet 'Build (one-time)' column N.",
+
+  "c1_total": {
+    "calls": 1329,
+    "input_tokens": 19470000,
+    "output_tokens": 4765000,
+    "effective_usd": "428.15",
+    "list_usd": "432.95",
+    "list_source": "workbook M17"
+  },
+
+  "groups": {
+    "A": {"label": "End-to-end test generation runs", "usd": "270.00"},
+    "B": {"label": "Prompt tuning + build assistance", "usd": "125.00"},
+    "C": {"label": "Question generation, labeling, difficulty rating, QA sweeps, regional variants", "usd": "21.15"},
+    "D": {"label": "Whitepaper and final report drafting", "usd": "12.00"}
+  },
+  "groups_source": "Gui's roll-up, sums verified against C-1 (build plan 'Context')",
+
+  "non_scaling_usd": "68.15",
+  "non_scaling_derivation": "428.15 (C-1 effective total) - 90.00 (tuning) - 270.00 (e2e) = 68.15",
+  "non_scaling_source": "Computed from C-1; SOW P82 rounds it to '$68'. NOTE: the model workbook's 'Rewrite sensitivity'!F8 hard-codes $66.85, which omits the $1.30 regional line - do NOT use 66.85 (build plan 'Verified inputs' / 'Noted, not acted on').",
+
+  "per_run": {
+    "uncached_usd": "0.45",
+    "uncached_source": "model workbook 'Rewrite sensitivity'!F6 = 20,000 in / 5,000 out on Fable 5.1",
+    "cached_usd": "0.2745",
+    "cached_source": "model workbook 'Rewrite sensitivity'!F7 = 18,000-token bank cached"
+  },
+
+  "unmodeled_task": {
+    "slug": "other",
+    "label": "Setup, smoke tests, exploration, debugging - sanctioned but outside the 11 C-1 lines",
+    "unit": "call",
+    "source": "accounting critic adoption[1] FIX: 'Add a sanctioned task other (setup/smoke/exploration) that is priced and counted against the ceiling but outside the 11 lines.'"
+  },
+
+  "roster": [
+    {"id": "gui", "name": "Gui Franca", "role": "Treasurer"},
+    {"id": "samridhi", "name": "Samridhi Vasundhara", "role": null},
+    {"id": "michael", "name": "Michael Finn", "role": null},
+    {"id": "ittehad", "name": "Ittehad Sian", "role": null}
+  ],
+
+  "weekly_cap_usd": null,
+  "weekly_cap_note": "No value is sourced. The model workbook's 'Rewrite sensitivity'!B31 note recommends a weekly cap but states no number; do not invent one (build plan 'Verified inputs' / Table 2 Budget constants). Cut from v1's WARN logic per the accounting critic's cut list - dead code until Gui sets a real number here.",
+
+  "purchase_note": "Prepaid API credit is non-refundable and expires 1 year from purchase (Console fact, build plan 'Verified inputs'). Buy in tranches rather than one lump, so unused credit near semester end is smaller.",
+
+  "zajac_facts": {
+    "summary": "None of PSU AI Studio, Microsoft Copilot (standard) or GitHub Copilot exposes an API a script can call; only Google's Gemini API does, and its free tier may use prompts to improve Google products.",
+    "sources": [
+      "https://ai.psu.edu/ai-services/ai-studio",
+      "https://ai.psu.edu/ai-services/copilot/standard-copilot",
+      "https://docs.github.com/en/copilot/about-github-copilot/plans-for-github-copilot",
+      "https://ai.google.dev/gemini-api/terms"
+    ]
+  },
+
+  "scenarios": {
+    "S0": {
+      "label": "Free PSU tools carry everything",
+      "cash_usd": "0.00",
+      "note": "S0 is not valued: without API access the 11 C-1 lines could only be done by hand in chat tools (none of PSU AI Studio, Microsoft Copilot or GitHub Copilot exposes an API a script can call), so the scripted pipeline, the Batch lines (label, difficulty, qa, regional) and the 600 end-to-end runs as modeled would not happen; the cost moves from dollars to team hours."
+    },
+    "S1": {
+      "label": "Modeled (C-1 as built)",
+      "effective_usd": "428.15",
+      "list_usd": "432.95",
+      "calls": 1329
+    },
+    "S2": {
+      "label": "The $950 ceiling",
+      "fixed_usd": "68.15",
+      "uncached_runs": 1959,
+      "uncached_run_usd": "0.45",
+      "cached_runs": 3212,
+      "cached_run_usd": "0.2745",
+      "derivation": "(950.00 - 68.15) / 0.45 = 1959.67 -> 1959 whole runs; (950.00 - 68.15) / 0.2745 = 3212.57 -> 3212 whole runs.",
+      "note": "SOW P82 says about 3,270 cached runs; this model's $0.2745/run gives 3,212 (build plan 'Noted, not acted on')."
+    },
+    "S3": {
+      "label": "Allowable $1,250 (incl. $300 reserve)",
+      "allowable_usd": "1250.00",
+      "reserve_usd": "300.00"
+    }
+  }
+}

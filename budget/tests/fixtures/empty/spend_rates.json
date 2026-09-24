@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "unit": "USD per 1,000,000 tokens",
+  "valid_from": "2026-09-14",
+  "verified_on": "2026-09-23",
+  "batch_multiplier": "0.5",
+  "batch_multiplier_source": "Live pricing page, section 'Batch processing': 'The Batch API allows asynchronous processing of large volumes of requests with a 50% discount on both input and output tokens.' Cross-checked against every one of the 7 tracked models' own row in that page's Batch input/Batch output table (each batch figure equals exactly 0.5x that model's standard input/output rate) -- not taken on the sentence alone.",
+  "batch_stacks_with_cache": true,
+  "batch_stacks_with_cache_source": "Live pricing page, section 'Prompt caching': 'These multipliers stack with other pricing modifiers, including the Batch API discount and data residency.' Also FAQ: 'Batch API and prompt caching discounts can be combined.'",
+  "web_search_per_1000": "10.00",
+  "web_search_per_1000_source": "Live pricing page, section 'Web search tool': 'Web search is available on the Claude API for $10 per 1,000 searches, plus standard token costs for search-generated content.'",
+  "inference_geo_us_multiplier": "1.1",
+  "inference_geo_us_multiplier_source": "INFORMATIONAL ONLY -- not applied by this tracker. Live pricing page, section 'Data residency pricing': 'For Claude 4.6 and later models, specifying US-only inference through the inference_geo parameter incurs a 1.1x multiplier on all token pricing categories, including input tokens, output tokens, cache writes, and cache reads.' Global routing (this tracker's default; inference_geo is never set) uses standard pricing, so this multiplier is not applied to any recorded spend.",
+  "alias_map": {
+    "claude-haiku-4-5-20251001": "claude-haiku-4-5"
+  },
+  "alias_map_note": "Of the 7 tracked model ids, only Claude Haiku 4.5 has a documented dated/pinned full id (claude-haiku-4-5-20251001, per the claude-api skill's shared/models.md Current Models table). That same table lists '-' in the Full ID column for Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8 and Claude Sonnet 5 -- no dated id is documented for them, so none was added for those.",
+  "models": {
+    "claude-fable-5-1": {
+      "display_name": "Claude Fable 5.1",
+      "input": "10.00",
+      "output": "50.00",
+      "cache_write_5m": "12.50",
+      "cache_write_1h": "20.00",
+      "cache_read": "0.25",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Fable 5.1'; cache_read carries footnote 1: 0.025x base input)",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Fable 5.1: '$10 in / $50 out, cache reads $0.25/MTok - 0.025x'; agrees, no conflict"
+      ]
+    },
+    "claude-fable-5": {
+      "display_name": "Claude Fable 5",
+      "input": "10.00",
+      "output": "50.00",
+      "cache_write_5m": "12.50",
+      "cache_write_1h": "20.00",
+      "cache_read": "1.00",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Fable 5')",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Fable 5: 'same tier, limits and per-token pricing as Claude Fable 5.1 ... cache reads here are $1/MTok rather than Claude Fable 5.1's $0.25'; agrees, no conflict"
+      ]
+    },
+    "claude-opus-5-5": {
+      "display_name": "Claude Opus 5.5",
+      "input": "4.00",
+      "output": "20.00",
+      "cache_write_5m": "5.00",
+      "cache_write_1h": "8.00",
+      "cache_read": "0.20",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Opus 5.5'; cache_read carries footnote 2: 0.05x base input)",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Opus 5.5: '($4 / $20 per MTok; cache reads $0.20)'; agrees, no conflict"
+      ]
+    },
+    "claude-opus-5": {
+      "display_name": "Claude Opus 5",
+      "input": "5.00",
+      "output": "25.00",
+      "cache_write_5m": "6.25",
+      "cache_write_1h": "10.00",
+      "cache_read": "0.50",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Opus 5')",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Opus 5: 'at half the cost of Claude Fable 5.1 ... ($5/$25 per MTok)'; agrees, no conflict"
+      ]
+    },
+    "claude-opus-4-8": {
+      "display_name": "Claude Opus 4.8",
+      "input": "5.00",
+      "output": "25.00",
+      "cache_write_5m": "6.25",
+      "cache_write_1h": "10.00",
+      "cache_read": "0.50",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Opus 4.8')",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Opus 4.8: describes it as same API surface as Opus 4.7 at '1M context window at standard API pricing'; no dollar figure printed there, so the skill does not independently state this row's rates -- live page is the sole stated source, no conflict possible"
+      ]
+    },
+    "claude-sonnet-5": {
+      "display_name": "Claude Sonnet 5",
+      "input": "2.00",
+      "output": "10.00",
+      "cache_write_5m": "2.50",
+      "cache_write_1h": "4.00",
+      "cache_read": "0.20",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Sonnet 5'; footnote 3: the $2/$10 launch price is now the standing price, the scheduled 2026-09-01 increase to $3/$15 did not occur)",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Sonnet 5: describes the tier but prints no dollar figure -- live page is the sole stated source for this row, no conflict possible",
+        "ClaudeBrain/_skills/token-ledger/scripts/prices.json (comparison only, not used as a rate source): input 2.00 / output 10.00 / cache_read 0.20 / cache_write_5m 2.50 / cache_write_1h 4.00 -- agrees"
+      ]
+    },
+    "claude-haiku-4-5": {
+      "display_name": "Claude Haiku 4.5",
+      "input": "1.00",
+      "output": "5.00",
+      "cache_write_5m": "1.25",
+      "cache_write_1h": "2.00",
+      "cache_read": "0.10",
+      "basis": {
+        "input": "stated",
+        "output": "stated",
+        "cache_write_5m": "stated",
+        "cache_write_1h": "stated",
+        "cache_read": "stated"
+      },
+      "valid_from": "2026-09-14",
+      "verified_on": "2026-09-23",
+      "source": [
+        "https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table, row 'Claude Haiku 4.5')",
+        "claude-api skill (2.1.280) shared/models.md, Model Descriptions -> Claude Haiku 4.5: 'Fastest and most cost-effective model for simple tasks' -- no dollar figure printed there, so the skill does not independently state this row's rates -- live page is the sole stated source, no conflict possible",
+        "ClaudeBrain/_skills/token-ledger/scripts/prices.json (comparison only, not used as a rate source): input 1.00 / output 5.00 / cache_read 0.10 (marked 'oracle' for input/output, i.e. reproduced to the cent against a real cost-state record) -- agrees"
+      ]
+    }
+  },
+  "conflicts": [],
+  "_sources": {
+    "1_live_pricing_page": "https://platform.claude.com/docs/en/about-claude/pricing -- fetched 2026-09-23, no redirect; used as the authoritative source for every rate in this file (per plan instructions, the live page wins on any disagreement)",
+    "2_claude_api_skill": {
+      "note": "The exact path given in the build plan, .../claude-api/SKILL.md, does not exist in this installed skill bundle (verified by directory listing of that skill folder on 2026-09-23) -- there is no SKILL.md at the claude-api skill root in this bundle. Its 'Current Models' table lives instead in shared/models.md, which was read and used in its place.",
+      "files_read": [
+        "C:\\Users\\gui01\\AppData\\Local\\Temp\\claude\\bundled-skills\\2.1.280\\bb53aeb493d7bd8d2667c7fb25f8e71a\\claude-api\\shared\\models.md",
+        "C:\\Users\\gui01\\AppData\\Local\\Temp\\claude\\bundled-skills\\2.1.280\\bb53aeb493d7bd8d2667c7fb25f8e71a\\claude-api\\shared\\prompt-caching.md"
+      ]
+    },
+    "3_existing_registry_comparison_only": "C:\\Users\\gui01\\Vaults\\Gui's Vault\\ClaudeBrain\\_skills\\token-ledger\\scripts\\prices.json (verified_on 2026-09-06 there) -- read for comparison only, not used to source any rate in this file; every overlapping figure agrees with the live page, see per-model 'source' notes above"
+  },
+  "_notes": [
+    "Every one of the 35 rate cells (7 models x 5 rate fields) is basis 'stated': the live pricing page's Model pricing table prints input/output/cache_write_5m/cache_write_1h directly per model row, and cache_read directly per row with a footnote giving the model-specific multiplier (0.025x Fable 5.1/Mythos 5.1, 0.05x Opus 5.5, 0.1x standard elsewhere) -- none of the five fields had to be derived by multiplying a stated multiplier by the input rate, because the live page states the resulting dollar figure outright for every cell.",
+    "No conflicts were found between the live pricing page and the claude-api skill (shared/models.md, shared/prompt-caching.md) for any of the 7 tracked models, and no conflicts were found against the existing prices.json registry either -- the 'conflicts' list above is empty for that reason, not because the comparison was skipped.",
+    "No rate came back null: the live pricing page's Model pricing table covers all 7 tracked models on all 5 fields, so 'no source' was never needed.",
+    "Batch rates are not stored per model in this file by design (the build plan only asks for input/output/cache_write_5m/cache_write_1h/cache_read per model, plus one top-level batch_multiplier) -- but the 0.5x multiplier was verified against all 7 models' own Batch input/Batch output table rows on the live page, not asserted from the summary sentence alone: e.g. Fable 5.1 batch input $5.00 = 0.5 x $10.00 input; Opus 5.5 batch output $10.00 = 0.5 x $20.00 output; Haiku 4.5 batch input $0.50 = 0.5 x $1.00 input.",
+    "Fast mode premium pricing (Opus 5.5 $8/$40, Opus 5 and Opus 4.8 $10/$50, research preview, first-party Claude API only) exists on the live page but is out of scope for this rate card -- the build plan does not ask for a fast-mode field, and the cash-spend tracker's helper does not set speed:'fast'.",
+    "inference_geo_us_multiplier (1.1x) is recorded for completeness/audit only, per the build task's own labeling of it as informational; this tracker's calls are Anthropic first-party Claude API traffic with no inference_geo parameter set, so global (default, unmultiplied) pricing applies and this multiplier is never used in a spend calculation.",
+    "Claude Sonnet 5's $2/$10 rate (footnote 3 on the live page) was introductory pricing through 2026-08-31 that a scheduled 2026-09-01 increase to $3/$15 was cancelled for -- it is now the standard, non-expiring price as of this file's valid_from date (2026-09-14), not a promotional rate about to lapse.",
+    "valid_from (2026-09-14) is the SOW's 'rates verified 2026-09-14' date per the build plan's Verified inputs section; verified_on (2026-09-23) is when this file was actually re-checked against the live page and the skill in this session."
+  ]
+}
