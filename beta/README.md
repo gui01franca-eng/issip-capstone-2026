@@ -19,10 +19,22 @@ AI-assisted: built and tested with Claude at Guilherme Franca's direction. See `
 | `make_vcrm_v21.py`, `build_report.py`, `report_content.py` | build the requirements table and the report from the CoE template. |
 | `wsu/update_gui_slides.py` | the WSU #6 slide 6 and 12 update (budget / program summary). |
 
-## Regenerate the 54 branch files (about 30 seconds)
+## Get the 54 branch files
 
-The Sponsor's bank is not committed. Download `input.csv` from the ISSIP Slack channel `#2026-psu`
-(posted 2026-09-04), then from `09 Repo` with Python 3.12 or later (standard library only):
+They carry the Sponsor's questions and answer key, so they are not on `master`. Two ways:
+
+**A. Fetch them (collaborators of `gui01franca-eng/issip-capstone-2026` only).** The branch
+`sponsor-content` of that repository holds nothing but the 54 files:
+
+```
+git fetch origin sponsor-content
+git checkout origin/sponsor-content -- beta/site/data/branches
+```
+
+They land ignored by `.gitignore`, so they cannot be committed or pushed by accident.
+
+**B. Regenerate them (about 30 seconds).** Download `input.csv` from the ISSIP Slack channel
+`#2026-psu` (posted 2026-09-04), then from `09 Repo` with Python 3.12 or later (standard library only):
 
 ```
 python -m personalize label --bank <path>\input.csv --out beta\gen\labels.csv

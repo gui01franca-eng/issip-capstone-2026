@@ -3,8 +3,9 @@ gen/
 gen2/
 deliverables/pages/
 wsu/*.pptx
-# The 54 branch files carry the Sponsor's questions and answer key verbatim. Regenerate them with the
-# three commands in README.md; the bank (input.csv) is in the ISSIP Slack channel #2026-psu.
+# The 54 branch files carry the Sponsor's questions and answer key verbatim. They are tracked only on
+# the `sponsor-content` branch of gui01franca-eng/issip-capstone-2026 (Gui's ruling, 2026-10-06);
+# fetch them from there or regenerate them with the commands in README.md.
 site/data/branches/*.json
 # Derived one-file build of the site (embeds the branch files).
 site/ISSIP Study Guide (open me).html
