@@ -1,0 +1,12 @@
+# Beta prototype (2026-10-06). Regenerable outputs and the Sponsor's question content stay out of git.
+gen/
+gen2/
+deliverables/pages/
+wsu/*.pptx
+# The 54 branch files carry the Sponsor's questions and answer key verbatim. Regenerate them with the
+# three commands in README.md; the bank (input.csv) is in the ISSIP Slack channel #2026-psu.
+site/data/branches/*.json
+# Derived one-file build of the site (embeds the branch files).
+site/ISSIP Study Guide (open me).html
+# Team deliverables are tracked here even though the repo ignores spreadsheets by default.
+!deliverables/*.xlsx

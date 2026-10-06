@@ -18,7 +18,16 @@ build/
 data/raw/
 *.csv
 *.xlsx
-!sample_*.csv
+# F10 (policy, MINOR, 2026-09-30 fix round): a bare `!sample_*.csv` un-ignores
+# ANY file matching that name ANYWHERE in the repo (gitignore has no directory
+# scoping without a leading path), so a future `sample_*.csv` dropped under a
+# sponsor-content directory would un-ignore itself too. Narrowed to the one
+# file this exemption actually exists for.
+!tests/sample_bank.csv
+# F11 (policy, MINOR): the shipped, intentionally-empty resource catalog (spec
+# section 6: "the alpha ships an empty catalog with a header row") is tracked
+# source, not sponsor output — exempt it from the blanket *.csv rule above.
+!personalize/resources/catalog.csv
 
 # OS / editor
 .DS_Store
@@ -41,3 +50,14 @@ budget/spend.local.json
 !budget/ledger/**/*.jsonl
 !budget/ledger/**/*.md
 !budget/ledger/console/*.csv
+
+# personalize: never commit sponsor question content or AI-rewritten variants of it.
+# *.csv/*.xlsx above already covers the bank/labels/CSV exports; these also carry
+# sponsor stems in other formats (variant JSON, rendered prompts, review batch
+# markdown, and the checks offenders list can quote stem text).
+personalize/out/
+personalize/variants/
+out/
+variants/
+review/
+checks/

@@ -1,0 +1,11 @@
+Dimension: {dimension}
+Original stem: {stem}
+Original correct answer: {correct}
+Original distractors: {distractors}
+Original hint: {hint}
+
+Classify this question as "adaptable" (its workplace setting could reasonably change
+across a candidate's industry, academia, or government persona without changing what it
+tests) or "fixed" (it is a definition or fact whose workplace setting does not change).
+Return JSON only, matching the provided schema, with fields: adaptable ("adaptable" or
+"fixed"), rationale (<=240 chars), confidence (a number between 0 and 1).

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ISSIP Study Guide</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Σ</span>
+        <span id="site-title" class="brand-title">ISSIP Certification Study Guide</span>
+      </div>
+      <div id="header-actions" class="header-actions"></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>
+      <p class="card">This study guide needs JavaScript. Please enable it and reload the page.</p>
+    </noscript>
+    <div id="app"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="privacy-note"></p>
+    </div>
+  </footer>
+
+  <!-- Screen-reader announcements -->
+  <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Confirmation dialog for "Start over" -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-body"></p>
+    <div class="btn-row">
+      <button type="button" class="btn" data-dialog="cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" data-dialog="confirm">Confirm</button>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/countries.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    // Opened by double-click? Browsers block the app's files from file://, so explain what to do.
+    if (location.protocol === "file:") {
+      setTimeout(function () {
+        var app = document.getElementById("app");
+        if (app && !app.children.length) {
+          app.innerHTML = '<div class="card error-card"><h1>This page needs to be opened differently</h1>' +
+            '<p>Your browser blocks a website opened straight from a folder from loading its own files.</p>' +
+            '<p><strong>To try the site:</strong> double-click <strong>ISSIP Study Guide (open me).html</strong> in this same folder.</p>' +
+            '<p class="muted">To work on the code, serve this folder instead (see README): <code>python3 -m http.server 8000</code>, then open localhost:8000.</p></div>';
+        }
+      }, 800);
+    }
+  </script>
+</body>
+</html>

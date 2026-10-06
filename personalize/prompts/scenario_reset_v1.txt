@@ -1,0 +1,14 @@
+Persona: {persona}
+Dimension: {dimension}
+Original stem: {stem}
+Original correct answer: {correct}
+Original distractors: {distractors}
+Original hint: {hint}
+
+Rewrite the workplace scenario in the stem (and, only if needed to keep the scenario
+consistent, the distractors) for the persona above. Keep the tested competency and the
+correct answer unchanged — only the workplace context may differ. If the hint names a
+workplace-specific detail that no longer fits, update it minimally; otherwise keep it as
+given. Return JSON only, matching the provided schema, with fields: stem, correct,
+distractors (a list), hint, change_note (<=300 chars, plain language, describing what you
+changed), competency_unchanged (boolean), correct_answer_unchanged (boolean).

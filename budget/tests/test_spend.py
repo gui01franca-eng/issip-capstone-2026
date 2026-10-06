@@ -3013,8 +3013,11 @@ class TestMinor11FutureDateRejection(TempRootMixin, unittest.TestCase):
 
     def test_tomorrow_is_still_accepted(self):
         # "more than 1 day" - tomorrow is fine without --allow-future.
+        # The CLI measures "days ahead" on the US Eastern calendar date
+        # (validate_ts_arg -> to_et), so "tomorrow" must be ET today + 1. A UTC
+        # basis is a day too far ahead from 20:00 to 24:00 ET (EDT; 19:00 EST).
         root = self.make_root()
-        tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
+        tomorrow = (spend.to_et(datetime.now(timezone.utc)) + timedelta(days=1)).strftime("%Y-%m-%d")
         result = run_cli(root, ["purchase", "--charged-usd", "10.00", "--credit-usd", "10.00",
                                "--payer", "gui", "--order-ref", "PO-TMRW", "--date", tomorrow])
         self.assertEqual(result.returncode, 0, result.stderr)

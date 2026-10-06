@@ -1,0 +1,158 @@
+{
+  "_attribution": "ISSIP capstone (EDSGN 460W, Penn State, Fall 2026) alpha prototype. Generated with Claude (Anthropic; Claude Sonnet 5 via Claude Code workflow subagents, from a spec written by Claude Fable 5.1) on 2026-09-30 at the direction of Guilherme Franca (Treasurer). See AI-USE.md.",
+  "_note": "pros/cons/energy/error/ethics are left empty on purpose — course policy forbids AI brainstorming these; the team writes them (SOW R-14) in the whitepaper technique-comparison table.",
+  "techniques": [
+    {
+      "id": "shuffle",
+      "name": "Shuffle question order and answer position",
+      "serves": ["generator", "candidate"],
+      "requires_llm": false,
+      "changes_graded_content": false,
+      "requires_sme_review": false,
+      "c1_line": null,
+      "status": "alpha",
+      "params": {"max_position_share": 0.30},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "dimension_blocks",
+      "name": "Order questions in T6-Model dimension blocks",
+      "serves": ["generator"],
+      "requires_llm": false,
+      "changes_graded_content": false,
+      "requires_sme_review": false,
+      "c1_line": null,
+      "status": "alpha",
+      "params": {
+        "dimension_order": {
+          "industry": ["Practices", "Systems", "Technologies", "Disciplines", "Mindsets", "Cultures"],
+          "academia": ["Disciplines", "Mindsets", "Technologies", "Systems", "Practices", "Cultures"],
+          "government": ["Systems", "Cultures", "Practices", "Disciplines", "Technologies", "Mindsets"]
+        },
+        "_dimension_order_note": "Placeholder ordering the team sets; not sourced from the SOW.",
+        "dimension_order_by_career": {
+          "_note": "Amendment A (2026-09-30): per-career override of dimension_order, keyed [career][persona]. Defaults to the persona-level order unchanged (empty = no override) -- a documented placeholder the team sets, same status as dimension_order itself.",
+          "early": {},
+          "mid": {},
+          "late": {}
+        }
+      },
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "difficulty_ramp",
+      "name": "Order questions by AI-rated difficulty",
+      "serves": ["generator"],
+      "requires_llm": true,
+      "changes_graded_content": false,
+      "requires_sme_review": false,
+      "c1_line": "difficulty",
+      "status": "alpha",
+      "params": {
+        "direction": "easy_first",
+        "direction_by_career": {
+          "_note": "Amendment A (2026-09-30): a documented placeholder the team sets -- not sourced from the SOW.",
+          "early": "easy_first", "mid": "easy_first", "late": "hard_first"
+        }
+      },
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "resource_match",
+      "name": "Match a learning resource to persona/region/format",
+      "serves": ["generator"],
+      "requires_llm": false,
+      "changes_graded_content": false,
+      "requires_sme_review": false,
+      "c1_line": null,
+      "status": "alpha",
+      "params": {"catalog_path": "resources/catalog.csv"},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "scenario_reset",
+      "name": "Rewrite the workplace scenario per persona",
+      "serves": ["generator"],
+      "requires_llm": true,
+      "changes_graded_content": true,
+      "requires_sme_review": true,
+      "c1_line": "e2e",
+      "status": "alpha",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "regional_variant",
+      "name": "Rewrite cultures questions per region",
+      "serves": ["generator"],
+      "requires_llm": true,
+      "changes_graded_content": true,
+      "requires_sme_review": true,
+      "c1_line": "regional",
+      "status": "alpha",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "hint_personalize",
+      "name": "Rewrite hint phrasing per persona (not just the resource)",
+      "serves": ["generator"],
+      "requires_llm": true,
+      "changes_graded_content": false,
+      "requires_sme_review": true,
+      "c1_line": "other",
+      "_c1_line_note": "F17 (traceability, MINOR, 2026-09-30 fix round): planned, candidate-facing LLM text must carry requires_sme_review=true and a C-1 slug even before it is built, so it is gated by construction rather than by remembering to add the gate later. 'other' until this technique gets its own named slug in budget/spend_budget.json.",
+      "status": "planned",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "answer_explanation",
+      "name": "Generate a worked explanation for the correct answer (R-07 v1 table)",
+      "serves": ["generator"],
+      "requires_llm": true,
+      "changes_graded_content": false,
+      "requires_sme_review": true,
+      "c1_line": "other",
+      "status": "planned",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "interview_prep_pack",
+      "name": "Generate a mock-interview prep pack per persona",
+      "serves": ["interviewer"],
+      "requires_llm": true,
+      "changes_graded_content": false,
+      "requires_sme_review": true,
+      "c1_line": "other",
+      "status": "planned",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "reviewer_batching",
+      "name": "Batch variants for SME review (R-08)",
+      "serves": ["reviewer"],
+      "requires_llm": false,
+      "changes_graded_content": false,
+      "requires_sme_review": false,
+      "c1_line": null,
+      "status": "alpha",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    },
+    {
+      "id": "answer_key_separation",
+      "name": "Never label the correct option in exported HTML (R-06 leak rule)",
+      "serves": ["generator"],
+      "requires_llm": false,
+      "changes_graded_content": false,
+      "requires_sme_review": false,
+      "c1_line": null,
+      "status": "alpha",
+      "params": {},
+      "pros": "", "cons": "", "energy": "", "error": "", "ethics": ""
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Dimension: {dimension}
+Original stem: {stem}
+Original correct answer: {correct}
+Original distractors: {distractors}
+Original hint: {hint}
+
+Rate this question's difficulty for a candidate studying for the ISSIP Service
+Innovation Professional certification, on a 1-5 scale (1 = recall of a basic term, 5 =
+requires synthesizing multiple T6-Model concepts). Return JSON only, matching the
+provided schema, with fields: difficulty (an integer 1-5), rationale (<=240 chars).

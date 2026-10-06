@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "rules": "firebase/firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firebase/**", "tools/**", "README.md", "**/.*"],
+    "headers": [
+      { "source": "data/branches/**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}

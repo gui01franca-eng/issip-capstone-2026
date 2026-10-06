@@ -1,0 +1,15 @@
+# ISSIP capstone (EDSGN 460W, Penn State, Fall 2026) — alpha prototype.
+# Generated with Claude (Anthropic; Claude Sonnet 5 via Claude Code workflow subagents, from a spec written by Claude Fable 5.1) on 2026-09-30 at the
+# direction of Guilherme Franca (Treasurer). See AI-USE.md for the attribution record.
+#
+# personalize package — the stdlib-only core needs nothing beyond Python 3.10+.
+# These are needed for: the live Anthropic provider (anthropic), the test suite
+# (pytest), and planned/optional export paths (openpyxl, python-pptx) not yet used by
+# the alpha prototype but already present in the project venv.
+anthropic>=1.11,<2
+pytest>=9.1,<10
+
+# Optional — not imported by personalize/ in the alpha prototype; present in the
+# project venv for other capstone deliverables (whitepaper/deck tooling).
+openpyxl
+python-pptx

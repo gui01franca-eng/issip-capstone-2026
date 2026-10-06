@@ -1,0 +1,13 @@
+{
+  "_attribution": "ISSIP capstone (EDSGN 460W, Penn State, Fall 2026) alpha prototype. Generated with Claude (Anthropic; Claude Sonnet 5 via Claude Code workflow subagents, from a spec written by Claude Fable 5.1) on 2026-09-30 at the direction of Guilherme Franca (Treasurer). See AI-USE.md.",
+  "_source": "SOW R-21: 'Every question carrying the cultures dimension shall be delivered in six regional variants: East Asia, South Asia, the Middle East, Africa, South America, and Western.' Example countries per Amendment A (2026-09-30), sponsor-confirmed on Slack 2026-09-26.",
+  "_f8_open_question": "F8/F3 (2026-09-30 fix round): Amendment A defines Western as 'Europe + North America'; the SOW's own R-21 text (and this file's pre-amendment label) says 'Europe, North America, and Oceania'. This file keeps the SOW's broader label (does not drop Oceania) and records the conflict in docs/OPEN-QUESTIONS.md rather than silently narrowing a delivery region — a narrower reading here would mean fewer regions are ever generated for an Oceania candidate, which is the direction a spec ambiguity should NOT be resolved in without asking the sponsor.",
+  "regions": [
+    {"key": "east_asia", "label": "East Asia", "example_country": "Japan"},
+    {"key": "south_asia", "label": "South Asia", "example_country": "India"},
+    {"key": "middle_east", "label": "the Middle East", "example_country": "Egypt"},
+    {"key": "africa", "label": "Africa", "example_country": "Nigeria"},
+    {"key": "south_america", "label": "South America", "example_country": "Brazil"},
+    {"key": "western", "label": "Western (Europe, North America, and Oceania)", "example_country": "USA"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_attribution": "ISSIP capstone (EDSGN 460W, Penn State, Fall 2026) alpha prototype. Generated with Claude (Anthropic; Claude Sonnet 5 via Claude Code workflow subagents, from a spec written by Claude Fable 5.1) on 2026-09-30 at the direction of Guilherme Franca (Treasurer). See AI-USE.md.",
+  "_source": "SOW line 63 (R-02 note): 'ISSIP defines three personas, industry, academia, and government, and each persona receives all 100 questions.' The SOW names only these three labels and supplies NO descriptive paragraph for any of them.",
+  "_f7_note": "F7 (policy, MAJOR, 2026-09-30 fix round): the `description` fields below were previously cited to 'SOW R-03' as if the SOW itself wrote them -- it does not; every phrase in them (service-strategy, primary readings, official guidance, public agency, ministry, preferred resource formats) was invented by the implementer and wrongly attributed. Corrected here to an honest placeholder; the team writes the real descriptions (same policy basis as techniques.json's blank pros/cons/energy/error/ethics fields -- course GenAI policy's Brainstorming/Draft-Content lines cover persona characterization too). prompts/system_v1.txt's own copy of this text was marked the same way and its prompt_version bumped v1->v2 (personalize/variants.py).",
+  "personas": [
+    {
+      "key": "industry",
+      "label": "Industry",
+      "description": "<placeholder -- team writes; not sourced from the SOW>"
+    },
+    {
+      "key": "academia",
+      "label": "Academia",
+      "description": "<placeholder -- team writes; not sourced from the SOW>"
+    },
+    {
+      "key": "government",
+      "label": "Government",
+      "description": "<placeholder -- team writes; not sourced from the SOW>"
+    }
+  ]
+}

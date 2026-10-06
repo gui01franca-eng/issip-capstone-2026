@@ -1,0 +1,55 @@
+Checked 54 of 54 branch files in data\branches
+
+54 warning(s):
+  ⚠ industry_early_east-asia.json: Q069 has no explanation
+  ⚠ industry_early_south-asia.json: Q069 has no explanation
+  ⚠ industry_early_middle-east.json: Q069 has no explanation
+  ⚠ industry_early_africa.json: Q069 has no explanation
+  ⚠ industry_early_south-america.json: Q069 has no explanation
+  ⚠ industry_early_western.json: Q069 has no explanation
+  ⚠ industry_mid_east-asia.json: Q069 has no explanation
+  ⚠ industry_mid_south-asia.json: Q069 has no explanation
+  ⚠ industry_mid_middle-east.json: Q069 has no explanation
+  ⚠ industry_mid_africa.json: Q069 has no explanation
+  ⚠ industry_mid_south-america.json: Q069 has no explanation
+  ⚠ industry_mid_western.json: Q069 has no explanation
+  ⚠ industry_late_east-asia.json: Q069 has no explanation
+  ⚠ industry_late_south-asia.json: Q069 has no explanation
+  ⚠ industry_late_middle-east.json: Q069 has no explanation
+  ⚠ industry_late_africa.json: Q069 has no explanation
+  ⚠ industry_late_south-america.json: Q069 has no explanation
+  ⚠ industry_late_western.json: Q069 has no explanation
+  ⚠ academia_early_east-asia.json: Q069 has no explanation
+  ⚠ academia_early_south-asia.json: Q069 has no explanation
+  ⚠ academia_early_middle-east.json: Q069 has no explanation
+  ⚠ academia_early_africa.json: Q069 has no explanation
+  ⚠ academia_early_south-america.json: Q069 has no explanation
+  ⚠ academia_early_western.json: Q069 has no explanation
+  ⚠ academia_mid_east-asia.json: Q069 has no explanation
+  ⚠ academia_mid_south-asia.json: Q069 has no explanation
+  ⚠ academia_mid_middle-east.json: Q069 has no explanation
+  ⚠ academia_mid_africa.json: Q069 has no explanation
+  ⚠ academia_mid_south-america.json: Q069 has no explanation
+  ⚠ academia_mid_western.json: Q069 has no explanation
+  ⚠ academia_late_east-asia.json: Q069 has no explanation
+  ⚠ academia_late_south-asia.json: Q069 has no explanation
+  ⚠ academia_late_middle-east.json: Q069 has no explanation
+  ⚠ academia_late_africa.json: Q069 has no explanation
+  ⚠ academia_late_south-america.json: Q069 has no explanation
+  ⚠ academia_late_western.json: Q069 has no explanation
+  ⚠ government_early_east-asia.json: Q069 has no explanation
+  ⚠ government_early_south-asia.json: Q069 has no explanation
+  ⚠ government_early_middle-east.json: Q069 has no explanation
+  ⚠ government_early_africa.json: Q069 has no explanation
+  ⚠ government_early_south-america.json: Q069 has no explanation
+  ⚠ government_early_western.json: Q069 has no explanation
+  ⚠ government_mid_east-asia.json: Q069 has no explanation
+  ⚠ government_mid_south-asia.json: Q069 has no explanation
+  ⚠ government_mid_middle-east.json: Q069 has no explanation
+  ⚠ government_mid_africa.json: Q069 has no explanation
+  ⚠ government_mid_south-america.json: Q069 has no explanation
+  ⚠ government_mid_western.json: Q069 has no explanation
+  ⚠ government_late_east-asia.json: Q069 has no explanation
+  ⚠ government_late_south-asia.json: Q069 has no explanation
+
+✓ No errors.

@@ -1,0 +1,119 @@
+﻿Q_Type,T6_Disciplines_ServiceDesign
+Q_Creator,TEST
+Q_Hint,Learn more about service blueprinting fundamentals at https://www.coursera.org/learn/service-design
+Q_Question,A product team at a mid-size software company wants to redesign its customer onboarding flow using service-design methods. Which discipline grounds this work?
+Choice_Correct,Service design
+Choice_Distractor,Mechanical engineering
+Choice_Distractor,Financial accounting
+Choice_Distractor,Organic chemistry
+Choice_Distractor,
+
+Q_Type,T6_Systems_ValueCoCreation
+Q_Creator,TEST
+Q_Hint,Review systems thinking basics at https://www.coursera.org/learn/systems-thinking
+Q_Question,What is the term for the joint creation of value by a provider and a customer during a service interaction?
+Choice_Correct,Value co-creation
+Choice_Distractor,Value extraction
+Choice_Distractor,Value storage
+Choice_Distractor,Value depreciation
+Choice_Distractor,
+
+Q_Type,T6_Cultures_RegionalEtiquette
+Q_Creator,TEST
+Q_Hint,See a short overview of cross-cultural service norms at https://www.service-design-network.org/explainers/etiquette
+Q_Question,A government office is experiencing complaints from international visitors about meeting punctuality norms. Which T6 dimension best addresses this gap?
+Choice_Correct,Cultures
+Choice_Distractor,Technologies
+Choice_Distractor,Practices
+Choice_Distractor,Mindsets
+Choice_Distractor,
+
+Q_Type,T6_Cultures_BusinessEtiquette
+Q_Creator,TEST
+Q_Hint,Think about how greetings and hierarchy differ across regions.
+Q_Question,Which of the following best describes why business etiquette training is grouped under the cultures dimension?
+Choice_Correct,It captures country-specific practice that service professionals are expected to learn
+Choice_Distractor,It captures programming languages used in service systems
+Choice_Distractor,It captures standard financial reporting formats
+Choice_Distractor,It captures hardware maintenance schedules
+Choice_Distractor,
+
+Q_Type,T6_Culture_LanguageNorms
+Q_Creator,TEST
+Q_Hint,Consider how formality in language changes across regions.
+Q_Question,Define the role that regional communication norms play in a multinational service team.
+Choice_Correct,They shape how feedback and instructions are given and received
+Choice_Distractor,They determine which programming language is used
+Choice_Distractor,They set the depreciation schedule for equipment
+Choice_Distractor,They fix the price of raw materials
+Choice_Distractor,
+
+Q_Type,T6_Technologies_Automation
+Q_Creator,TEST
+Q_Hint,
+Q_Question,A logistics company has been automating its warehouse scanning process. Which technology-dimension concept does this best illustrate?
+Choice_Correct,Process automation
+Choice_Distractor,Executive compensation
+Choice_Distractor,Brand loyalty
+Choice_Distractor,Real estate appraisal
+Choice_Distractor,
+
+Q_Type,T6_Practices_ContinuousImprovement
+Q_Creator,TEST
+Q_Hint,Think about small, repeated process improvements over time.
+Q_Question,According to continuous-improvement practice, what is the term for small incremental changes made regularly by frontline staff?
+Choice_Correct,Kaizen-style improvement
+Choice_Distractor,One-time reorganization
+Choice_Distractor,Annual budget freeze
+Choice_Distractor,Executive reshuffle
+Choice_Distractor,
+
+Q_Type,T6_Mindsets_ServiceOrientation
+Q_Creator,TEST
+Q_Hint,Consider how an employee's attitude toward customers shapes outcomes.
+Q_Question,The term for an employee's underlying disposition to prioritize customer outcomes over narrow task completion is which mindset concept?
+Choice_Correct,Service orientation
+Choice_Distractor,Cost minimization
+Choice_Distractor,Risk aversion
+Choice_Distractor,Vertical integration
+Choice_Distractor,
+
+Q_Type,T6_Mindsets_GrowthMindset
+Q_Creator,TEST
+Q_Hint,Think about how a team responds after a setback.
+Q_Question,A support team missed its service-level target on 12/05/2024 and then changed its process rather than blaming any one person. Which mindset does this best illustrate?
+Choice_Correct,Growth mindset
+Choice_Distractor,Fixed mindset
+Choice_Distractor,Zero-sum mindset
+Choice_Distractor,Short-term mindset
+Choice_Distractor,
+
+Q_Type,T6_Disciplines_OperationsManagement
+Q_Creator,TEST
+Q_Hint,Review the basics of operations management.
+Q_Question,Which statement best defines operations management as a discipline within the T6-Model?
+Choice_Correct,It is the discipline of designing and controlling the processes that produce and deliver a service
+Choice_Distractor,It is the discipline of pricing publicly traded securities
+Choice_Distractor,It is the discipline of drafting legal contracts
+Choice_Distractor,It is the discipline of designing marketing logos
+Choice_Distractor,
+
+Q_Type,T6_Practices_ResourceMatching
+Q_Creator,TEST
+Q_Hint,Consider how a team matches available staff to incoming demand.
+Q_Question,A retail chain has been experiencing uneven staffing levels during peak hours and wants to match staff schedules to predicted demand. Which practice addresses this?
+Choice_Correct,Demand-based scheduling
+Choice_Distractor,Fixed annual scheduling
+Choice_Distractor,Random scheduling
+Choice_Distractor,Seniority-only scheduling
+Choice_Distractor,
+
+Q_Type,T6_Mindsets_CustomerEmpathy
+Q_Creator,TEST
+Q_Hint,Think about how a frontline worker understands a customer's situation.
+Q_Question,A hospital intake team wants to better understand patient anxiety before a procedure. Which mindset practice supports this goal?
+Choice_Correct,Customer empathy
+Choice_Distractor,Cost cutting
+Choice_Distractor,Vendor lock-in
+Choice_Distractor,Market segmentation
+Choice_Distractor,

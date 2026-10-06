@@ -1,0 +1,92 @@
+{
+  "_attribution": "ISSIP capstone (EDSGN 460W, Penn State, Fall 2026) alpha prototype. Generated with Claude (Anthropic; Claude Sonnet 5 via Claude Code workflow subagents, from a spec written by Claude Fable 5.1) on 2026-09-30 at the direction of Guilherme Franca (Treasurer). See AI-USE.md.",
+  "_note": "No name, email, or other identifier is collected (privacy). The team edits this set freely; it is data, not code.",
+  "questions": [
+    {
+      "id": "s1", "prompt": "What sector do you currently work or study in?", "type": "single",
+      "options": [
+        {"key": "industry", "label": "Industry"},
+        {"key": "academia", "label": "Academia"},
+        {"key": "government", "label": "Government"},
+        {"key": "other", "label": "Other"}
+      ]
+    },
+    {
+      "id": "s2", "prompt": "What sector are you aiming for with this credential?", "type": "single",
+      "options": [
+        {"key": "industry", "label": "Industry"},
+        {"key": "academia", "label": "Academia"},
+        {"key": "government", "label": "Government"},
+        {"key": "same", "label": "Same as my current sector"},
+        {"key": "other", "label": "Other"}
+      ]
+    },
+    {
+      "id": "s3", "prompt": "What region do you work in?", "type": "single",
+      "options": [
+        {"key": "east_asia", "label": "East Asia"},
+        {"key": "south_asia", "label": "South Asia"},
+        {"key": "middle_east", "label": "the Middle East"},
+        {"key": "africa", "label": "Africa"},
+        {"key": "south_america", "label": "South America"},
+        {"key": "western", "label": "Western (Europe, North America, and Oceania)"}
+      ]
+    },
+    {
+      "id": "s4", "prompt": "What career stage are you at?", "type": "single",
+      "options": [
+        {"key": "entry", "label": "Entry-level"},
+        {"key": "mid", "label": "Mid-career"},
+        {"key": "senior", "label": "Senior"},
+        {"key": "executive", "label": "Executive"}
+      ]
+    },
+    {
+      "id": "s5", "prompt": "What resource format do you prefer?", "type": "single",
+      "options": [
+        {"key": "video", "label": "Short video"},
+        {"key": "article", "label": "Article"},
+        {"key": "course", "label": "Full course"},
+        {"key": "mixed", "label": "A mix"}
+      ]
+    },
+    {
+      "id": "s6", "prompt": "Which T6-Model dimensions are you strongest in? (select any)", "type": "multi",
+      "options": [
+        {"key": "disciplines", "label": "Disciplines"},
+        {"key": "systems", "label": "Systems"},
+        {"key": "cultures", "label": "Cultures"},
+        {"key": "technologies", "label": "Technologies"},
+        {"key": "practices", "label": "Practices"},
+        {"key": "mindsets", "label": "Mindsets"}
+      ]
+    },
+    {
+      "id": "s7", "prompt": "Which T6-Model dimensions are you weakest in? (select any)", "type": "multi",
+      "options": [
+        {"key": "disciplines", "label": "Disciplines"},
+        {"key": "systems", "label": "Systems"},
+        {"key": "cultures", "label": "Cultures"},
+        {"key": "technologies", "label": "Technologies"},
+        {"key": "practices", "label": "Practices"},
+        {"key": "mindsets", "label": "Mindsets"}
+      ]
+    },
+    {
+      "id": "s8", "prompt": "How much time per week can you study?", "type": "single",
+      "options": [
+        {"key": "<2h", "label": "Less than 2 hours"},
+        {"key": "2-5h", "label": "2 to 5 hours"},
+        {"key": ">5h", "label": "More than 5 hours"}
+      ]
+    },
+    {
+      "id": "s9", "prompt": "What is your main goal?", "type": "single",
+      "options": [
+        {"key": "pass_exam", "label": "Pass the certification exam"},
+        {"key": "deepen_practice", "label": "Deepen my practice"},
+        {"key": "both", "label": "Both"}
+      ]
+    }
+  ]
+}

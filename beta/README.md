@@ -1,0 +1,47 @@
+# Beta prototype — generator + candidate site (2026-10-06)
+
+The beta connects the question-set generator (`personalize/`) to the candidate site Ittehad built
+for the PDR (`site/`, a copy of SharePoint `General/PDR/Survey Site`, 2026-10-02 version). A new
+exporter (`personalize/site_export.py`) writes the generator's 54 sets as the site's branch files
+with one balanced answer key for the whole bank, so every branch keeps the same correct letters.
+
+AI-assisted: built and tested with Claude at Guilherme Franca's direction. See `../AI-USE.md`.
+
+## What is here
+
+| Folder / file | What it is |
+|---|---|
+| `site/` | the candidate site (demo backend). `js/config.js` carries the six T6 dimension labels instead of the placeholder tags. `data/branches/` is empty in git: see below. |
+| `results/` | the test records the Beta report cites: browser tests (R-20, R-22), branch checks (R-01, R-03, R-05, R-06, R-11, R-12, R-13, R-16, R-20), validator output, the privacy audit, the R-21 cultures-question inspection, and the independent review ledger with its dispositions. |
+| `deliverables/` | the Beta Prototype Report draft (docx + pdf) and the requirements table V2.1 (beta results, proposed test owners, proposed changes to R-05, R-11, R-13, R-21, R-22). |
+| `figures/`, `screens/` | the report's figures and site screenshots (`make_figures.py` regenerates the charts). |
+| `check_site_branches.py` | the branch checks; prints a markdown report. |
+| `make_vcrm_v21.py`, `build_report.py`, `report_content.py` | build the requirements table and the report from the CoE template. |
+| `wsu/update_gui_slides.py` | the WSU #6 slide 6 and 12 update (budget / program summary). |
+
+## Regenerate the 54 branch files (about 30 seconds)
+
+The Sponsor's bank is not committed. Download `input.csv` from the ISSIP Slack channel `#2026-psu`
+(posted 2026-09-04), then from `09 Repo` with Python 3.12 or later (standard library only):
+
+```
+python -m personalize label --bank <path>\input.csv --out beta\gen\labels.csv
+python -m personalize build --bank <path>\input.csv --labels beta\gen\labels.csv --all --out beta\gen\sets
+python -m personalize.site_export --sets beta\gen\sets --bank <path>\input.csv --labels beta\gen\labels.csv --out beta\site\data\branches --version beta-1
+```
+
+Then check and run the site:
+
+```
+cd beta\site
+node tools\validate-branches.mjs        (Node 18+; expect 54 of 54, 0 errors, 54 warnings for Q069)
+python -m http.server 8765              then open http://localhost:8765
+```
+
+Demo logins are printed on the sign-in page. Nothing calls an AI model; nothing is spent.
+
+## Re-run the checks
+
+```
+python beta\check_site_branches.py beta\site\data\branches <path>\input.csv
+```
