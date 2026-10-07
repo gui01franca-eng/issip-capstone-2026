@@ -46,3 +46,5 @@ consent.accepted == true, backend-demo.js:134 stores no consent time).
 
 Test values used: a throwaway demo account on localhost only (beta.tester1@example.test); its
 password was generated in the page and never written down. Nothing left this machine.
+
+Verdict revised 2026-10-06 23:37 after audit (T1, R-20): PARTIAL (the resume comparison covered the first six positions of the order; the file hash was taken on two fetches, not once per attempt).

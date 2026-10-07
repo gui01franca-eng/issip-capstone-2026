@@ -7,13 +7,17 @@ One V2.0 note is corrected (R-13: the Slack record does not show a grade-12 cap 
 R-13 itself is changed (2026-10-06, team decision): the description now reads grade 12 or below; the change is
 recorded in the Notes, not in the description.
 R-22 position (2026-10-06 night, team decision): no accounts by default, back to the PDR rule that the site stores no
-personal data; accounts, a consent statement, consent time and a deletion path only if the Sponsor wants aggregate
-results. The R-22 note, Status and open item (1) carry it; the V2.0 R-22 note is kept as written.
+personal data; accounts, a consent statement, consent time and a deletion path only if ISSIP needs to verify a
+candidate's quiz score before the interview or wants aggregate results. The R-22 note, Status and open item (1) carry
+it; the V2.0 R-22 note is kept as written.
 Audit B (2026-10-06, late night): R-05 joins the Sponsor-review list in the footer and R-13 is reported for information
 (M1); the kept V2.0 R-22 note is labeled as V2.0 history and the beta note as superseding it (M6); R-13's procedure,
 resources and success criterion now match the grade-12 target and the tool actually used (M7); R-20 is PARTIAL with its
 two gaps noted (M8); the R-08 note records the about 80 base-question rewrites (M12); the status of the team site's
 dimension tags is corrected in the R-01 note and open item 7 (M11).
+Audit B2 (2026-10-06, late night): the condition for bringing accounts back reads the same in the R-22 note and open
+items (1) and (12) (N1); "honor" (N6); the R-13 note keeps the V2.0 criterion as history (M7); G9 adds the R-13
+base-question rewrites as further review batches (M12).
 Usage: python make_vcrm_v21.py <V2.0.xlsx> <out.xlsx>
 """
 import shutil
@@ -52,7 +56,8 @@ notes = {
     "R-12": BETA + "partially verified: 54 of 54 files decode as strict UTF-8; 0 replacement characters in the bank. Multi-browser and phone rendering not yet run.",
     "R-13": BETA + "changed by the team from grade 10 to grade 12 or below (the Sponsor allowed changing any question, 2026-09-13). "
             "Not met yet on the bank: mean grade 14.8, 80 of 100 above grade 12 (primary scoring; 16.1 / 91 if scored as one passage); "
-            "20 of 100 at or below 12. The team rewrites the questions above 12, each SME-reviewed (R-08) with the answer unchanged (R-11).",
+            "20 of 100 at or below 12. The team rewrites the questions above 12, each SME-reviewed (R-08) with the answer unchanged (R-11). "
+            "Previous criterion (V2.0): mean ≤ 10.0, no item above 12.0.",
     "R-16": BETA + "verified by test: 54 of 54 branches contain exactly the bank's Q001-Q100.",
     "R-20": BETA + "largely verified by test in the site (demo mode): 10 of 10 attempts on one profile recorded the same branch ID and version, with 10 distinct orders; "
             "the branch file hashed identically on two fetches (the hash was not taken once per attempt); save, full page reload and resume restored "
@@ -74,7 +79,7 @@ notes = {
             "Static rules review: all six properties are present in the rules (users create requires consent.accepted == true). Rules reviewed, not executed. "
             "The test was changed from the V2.0 emulator tests to a static review, so the V2.0 criterion (4 of 4 rule tests pass; deletion leaves no user or attempt documents) is not yet met. "
             "PROPOSED CHANGE: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). "
-            "Accounts and a consent statement aligned with ISSIP's existing consent form only if the Sponsor wants aggregate results; Sponsor to confirm.",
+            "Accounts and a consent statement aligned with ISSIP's existing consent form only if ISSIP needs to verify a candidate's quiz score before the interview or wants aggregate results; Sponsor to confirm.",
 }
 # Results (column H) and Status (column I) for the rows tested in the beta; the other rows stay "Pending".
 GREEN, YELLOW, RED = "C6EFCE", "FFEB9C", "FFC7CE"
@@ -105,6 +110,9 @@ R13_NEW_F = "Python; personalize.readability (project Flesch-Kincaid implementat
 R13_NEW_G = "No question above grade 12.0 and mean reported (stem and each answer option scored as its own sentence)"
 # M12 (audit B): R-08 gets a note only (no beta result or status: the row stays Pending)
 NOTE_ONLY = {"R-08"}
+# M12 (audit B2): its success criterion (G9) also counts the R-13 base-question rewrites as further review batches
+R08_OLD_G = "100% of variants (≈ 276 in 34 batches) carry a named reviewer's sign-off before handover"
+R08_G_SUFFIX = " plus the R-13 base-question rewrites (about 80) as further batches"
 hit = set()
 for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
     rid = str(row[0].value or "").strip()
@@ -124,6 +132,10 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
                 if str(row[col].value or "").strip() != old_v:
                     raise SystemExit(f"R-13 V2.0 {row[col].coordinate} changed: check the new text")
                 row[col].value = new_v  # value only; the cell keeps its V2.0 style
+        if rid == "R-08":
+            if str(row[6].value or "").strip() != R08_OLD_G:
+                raise SystemExit("R-08 V2.0 success criterion (G9) changed: check the appended text")
+            row[6].value = R08_OLD_G + R08_G_SUFFIX  # value only; the cell keeps its V2.0 style
         if rid == "R-22":
             # M6: the kept V2.0 note opens with "Reverses V1.2 R-22 ..."; label it as V2.0 history
             if not old.startswith("Reverses V1.2 R-22"):
@@ -174,8 +186,8 @@ if assigned != 23:
 OLD_TAIL = "Results and Status will be filled in after testing."
 # R-22 (team decision, 2026-10-06 night): no accounts by default, so V2.0's open item (1) is restated.
 OLD_ITEM1 = "(1) R-22 privacy: the account-based site reverses the earlier no-personal-data requirement."
-NEW_ITEM1 = ("(1) R-22: after the beta the team returns to the no-personal-data rule (no accounts) unless the Sponsor "
-             "wants aggregate results; Sponsor to confirm.")
+NEW_ITEM1 = ("(1) R-22: after the beta the team returns to the no-personal-data rule (no accounts) unless ISSIP needs to "
+             "verify a candidate's quiz score before the interview or wants aggregate results; Sponsor to confirm.")
 # M11 (audit B): the PDR-folder copy of the team site got the six T6 labels on 2026-10-06; only the older copy still has placeholders
 OLD_ITEM7 = "(7) R-01 survey-site dimension tags are still placeholders."
 NEW_ITEM7 = ("(7) R-01 survey-site dimension tags: replaced in the beta copy and, with Ittehad's agreement, in the PDR-folder copy "
@@ -197,8 +209,8 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
                             "(10) R-13: the team changed the target from grade 10 to grade 12 (2026-10-06); the bank as supplied does not meet it "
                             "(80 of 100 questions above grade 12), and about 80 rewrites are planned, each SME-reviewed (R-08) with the answer unchanged (R-11). "
                             "(11) The site reshuffles every attempt, so the generator's "
-                            "persona-specific question ordering (dimension blocks) never reaches a candidate: keep the shuffle or honour the file order? "
-                            "(12) R-22, only if the Sponsor wants aggregate results (accounts return): record consent time in every backend, define the field list and the deletion-request path, and add server-side consent checks for attempts and login accounts. "
+                            "persona-specific question ordering (dimension blocks) never reaches a candidate: keep the shuffle or honor the file order? "
+                            "(12) R-22, only if ISSIP needs to verify a candidate's quiz score before the interview or wants aggregate results (accounts return): record consent time in every backend, define the field list and the deletion-request path, and add server-side consent checks for attempts and login accounts. "
                             "(13) R-21 region groupings: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East.")
     if v.startswith("Team ISSIP"):
         row[0].value = ("Team ISSIP | EDSGN 460W-013 | Fall 2026 | Version 2.1 | Last modified 2026-10-06 | "

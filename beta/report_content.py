@@ -12,8 +12,9 @@ the target at grade 12 and rewrites the questions above it; Section 1.4 keeps th
 Revised 2026-10-06 (night): R-22 position changed by the team (Treasurer's decision, after a teammate noted that
 ISSIP does not need candidates' results): the study guide runs without accounts by default (the routing questions
 select the version; progress and scores stay on the candidate's device). Accounts, a consent statement aligned with
-ISSIP's existing consent form, a consent time and a deletion path are needed only if ISSIP wants aggregate results,
-which the team is asking the Sponsor. The T2 test of the account-based site stays in the report as what was tested.
+ISSIP's existing consent form, a consent time and a deletion path are needed only if ISSIP needs to verify a
+candidate's quiz score before the interview or wants aggregate results, which the team is asking the Sponsor. The T2
+test of the account-based site stays in the report as what was tested.
 Revised 2026-10-06 (late night, audit B): the Sponsor question is in the present tense because the Slack post is
 not sent yet (B2); R-05 joins the Sponsor-review list and R-13 is reported for information (M1, M3); R-11's history
 is stated (M2); the PDR wording keeps the Sponsor as the one who was told, because he saw the PDR (Gui's ruling;
@@ -21,6 +22,12 @@ the audit's M5 premise was wrong); R-20 is reported as largely verified with two
 the AI statement names the models and every AI-made part (M9, M10); the status of the team site's dimension tags is
 corrected (M11); the R-13 rewrites go through the R-08 review (M12); the grade-12 rationale is restated, without an
 unsourced claim (M13); Section 1.2 states its key priorities (M14).
+Revised 2026-10-06 (late night, audit B2): the condition for bringing accounts back reads the same everywhere: ISSIP
+needs to verify a candidate's quiz score before the interview, or wants aggregate results (N1); the AI statement no
+longer counts revision rounds, speaks of independent reviews and names the 2026-09-30 generator (N2, M9); "VCRM V2.0
+named" the textstat package (N3); Changes to the plan records the beta-2 exporter and the re-run branch checks (N4);
+routing and resume (R-20) are checked in the browser (N5); Responsibilities points to "Generative AI use, p. 13" (N7);
+the plan and the R-21 paragraph no longer present AI-made work as the team's alone (M10).
 """
 
 TITLE = ("Exploring AI for Personalizing Multiple Choice Questions in the ISSIP Service Innovation "
@@ -132,7 +139,7 @@ PLAN = [
      "rules for six properties: consent required to create an account, candidates cannot read each other's "
      "records, non-administrators cannot read administrator data, the consent record cannot be edited, submitted "
      "attempts are locked, and nobody can make themselves an administrator; (5) look for a deletion path."),
-    (None, "Supporting analysis (R-13, R-21): compute the Flesch-Kincaid grade of each question with the team's own "
+    (None, "Supporting analysis (R-13, R-21): compute the Flesch-Kincaid grade of each question with the project's "
      "implementation of the formula (the personalize package), twice: with the stem and each answer option scored "
      "as its own sentence (primary), and with the stem and options scored as one passage; read each cultures "
      "question and classify whether its correct answer depends on a named organization or a specific country."),
@@ -156,9 +163,10 @@ PLAN = [
      "and a Chromium browser; the team's requirements table (VCRM V2.0). Cost: $0; no AI spending. Not used yet: a "
      "Firebase project and the Firebase emulator, which needs Java and the Firebase command-line tools."),
     ("Responsibilities", "Guilherme built the integration and ran the tests and analyses in this report, with "
-     "Claude (see the AI statement). Next steps: Ittehad (site owner) — the no-account flow (progress kept in the "
-     "browser); consent text, consent time, deletion path and Firestore emulator tests only if the Sponsor wants "
-     "aggregate results; Samridhi — Sponsor review of the requirement changes; Michael — schedule "
+     "Claude (see Generative AI use, p. 13). Next steps: Ittehad (site owner) — the no-account flow (progress kept in "
+     "the browser); consent text, consent time, deletion path and Firestore emulator tests only if ISSIP needs to "
+     "verify a candidate's quiz score before the interview or wants aggregate results; Samridhi — Sponsor review of "
+     "the requirement changes; Michael — schedule "
      "and the Critical Design Review (CDR) demonstration; Guilherme — generator, exporter and checks."),
 ]
 RESULTS = [
@@ -187,10 +195,10 @@ RESULTS = [
      "guide without accounts by default: the three routing questions select the version and progress and scores "
      "stay on the candidate's device, as ISSIP's own HTML quiz does; the site then collects nothing personal, "
      "which is what the team told the Sponsor at the PDR. "
-     "Accounts, the consent statement and a deletion path are needed only if ISSIP wants aggregate results, "
-     "which the team is asking the Sponsor."),
+     "Accounts, the consent statement and a deletion path are needed only if ISSIP needs to verify a candidate's "
+     "quiz score before the interview or wants aggregate results, which the team is asking the Sponsor."),
     (None, "R-13, Readability: not met by the Sponsor's bank itself. The project's Flesch-Kincaid implementation "
-     "(AI-written, in the personalize package), not the textstat package that the VCRM names, scores the stem and "
+     "(AI-written, in the personalize package), not the textstat package that VCRM V2.0 named, scores the stem and "
      "each answer option as its own sentence: mean grade 14.8 (median 14.6, range 7.2 to 24.4); 92 of 100 questions are above "
      "grade 10 and 80 are above grade 12. Only 20 of 100 questions are at grade 12 or below. The result is "
      "sensitive to how the options are segmented: if the stem and options are scored as one passage, the mean is "
@@ -198,7 +206,7 @@ RESULTS = [
      "R-13 to grade 12 or below and will rewrite the questions above it (about 80), each rewrite reviewed by "
      "ISSIP's subject-matter experts (R-08) with the correct answer and the competency unchanged (R-11); the "
      "Sponsor allowed the team to change any question (2026-09-13)."),
-    (None, "R-21, Regional variants: the team read all ten cultures questions "
+    (None, "R-21, Regional variants: the team, with AI assistance, read all ten cultures questions "
      "(beta/results/2026-10-06-r21-cultures-inspection.md). 4 of the 10 (Q030 Fraunhofer, Q031 JST, Q033 and Q034 "
      "El Sistema) ask for a named organization and cannot be reframed without changing the answer. 5 (Q035–Q039) "
      "teach a concept through one country's example; they may be reframable if a subject-matter reviewer confirms "
@@ -212,7 +220,11 @@ RESULTS = [
      "site on 2026-10-06; the older General/Survey Site copy still uses placeholders. The R-22 "
      "test was changed from the VCRM's Firestore emulator tests to a static review of the rules, so the V2.0 R-22 "
      "criterion (4 of 4 rule tests pass; deletion leaves no user or attempt documents) is not yet met. The "
-     "emulator tests were deferred."),
+     "emulator tests were deferred. After the tests, the exporter's answer-key derivation was corrected (the key is "
+     "now derived from the bank and the exporter version only, and recorded in each file); the deployed build is "
+     "beta-2, whose letters differ from the tested beta-1 build in 78 of 100 questions. The branch checks were "
+     "re-run on beta-2 and hold (beta/results/2026-10-06-branch-checks-beta2.md); the browser tests were not "
+     "repeated."),
     (None, "Competing priorities. (1) Personalization against answer integrity: the Sponsor wants regional framing, "
      "while a certification study guide needs the same correct answers for every candidate. Haroon Abbu's "
      "guidance at the PDR, as recorded in the team's notes of 2026-10-03, is that regional framing be geographic "
@@ -245,7 +257,8 @@ FIG4 = "Figure 4.  Correct-answer positions: the bank as supplied and the beta b
 IMPACT = [
     ("Impact", "The delivery path works end to end in demo mode. The site validator (R-03, R-11 answer key, region "
      "rule) and the check script (R-01, R-06, R-16, rebuild determinism) can be re-run on every rebuild; routing and "
-     "resume (R-20) still need a browser test, and Firebase mode is untested. AI-generated variants can be added "
+     "resume (R-20) are checked in the browser, not by these scripts, and Firebase mode is untested. AI-generated "
+     "variants can be added "
      "in the next prototype and checked by the same scripts."),
     (None, "Generation work narrows if the Sponsor agrees. The "
      "VCRM plans about 276 variants (24 adaptable scenarios × 9 persona-stage versions + 60 regional). The "
@@ -258,7 +271,7 @@ IMPACT = [
      "can also be met with persona-matched resources."),
     (None, "The next prototype drops accounts: progress and scores stay in the candidate's browser, so the "
      "consent time, deletion path, server-side consent checks and Firebase emulator tests are needed only if "
-     "the Sponsor asks for aggregate results. One design "
+     "ISSIP needs to verify a candidate's quiz score before the interview or wants aggregate results. One design "
      "decision is open: the site re-randomizes question order on every attempt, so the generator's "
      "persona-specific question ordering never reaches a candidate; the team will either drop that technique or "
      "have the site keep the stored order."),
@@ -289,7 +302,7 @@ TABLE1 = [
     ("R-21", "Each of the ten cultures questions shall exist in six regional variants (East Asia, South Asia, Middle East, Africa, South America, Western). A branch shall carry only the variant for its region.", "Functional",
      "Not met as written: 4 of 10 questions (Q030, Q031, Q033, Q034) ask for a named organization and cannot be reframed; 5 (Q035–Q039) may be reframable if a subject-matter reviewer confirms the answer holds in the target region; Q032 is a scenario that can be reframed. Proposed change: regional variants only for cultures questions whose correct answer holds in the target region, confirmed in SME review; named-organization questions stay identical in every branch. Open: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East."),
     ("R-22", "The site shall store personal data only with recorded consent and only in the listed account fields. Each record shall be visible only to that candidate and administrators, and shall be deletable on request.", "Public health, safety, and welfare (privacy)",
-     "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). Accounts and a consent statement aligned with ISSIP's existing consent form only if the Sponsor wants aggregate results; Sponsor to confirm."),
+     "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). Accounts and a consent statement aligned with ISSIP's existing consent form only if ISSIP needs to verify a candidate's quiz score before the interview or wants aggregate results; Sponsor to confirm."),
 ]
 TABLE1_FOOTER = "Version 2.1, Last Modified 2026-10-06"
 SPONSOR_REVIEW = ("Requirement changes to R-05, R-11, R-21 and R-22 (R-22 back to the PDR rule that the site stores no "
@@ -301,10 +314,11 @@ AI_STATEMENT = [
     ("Generative AI use", "ISSIP places no restrictions on AI use (Sponsor, ISSIP Slack, 2026-09-11) and "
      "encouraged the team to use AI tools (ISSIP Slack, 2026-09-26). The exporter, the check scripts, the beta test "
      "runs and their records, the privacy review, the classification of the cultures questions, the figures, the "
-     "requirements table V2.1, and the drafting and three revision rounds of this report were produced with "
+     "requirements table V2.1, and the drafting and revisions of this report were produced with "
      "Claude (Anthropic) — Claude Opus 5.5 and Claude Fable 5.1 in Claude Code, with Claude Sonnet 5.5 and "
-     "Claude Opus 5.5 subagents — at Guilherme Franca's direction; an independent AI review of the draft was also "
-     "run. The team is responsible for the final content. Every test result in this "
+     "Claude Opus 5.5 subagents — at Guilherme Franca's direction; independent AI reviews of the drafts were also "
+     "run. The generator itself (the personalize package) was written on 2026-09-30 with Claude Sonnet 5 from a "
+     "Claude Fable 5.1 specification (see AI-USE.md). The team is responsible for the final content. Every test result in this "
      "report comes from the saved test records in the team repository (beta/results); planning figures (about 276 "
      "variants, 18 adaptable scenarios) come from VCRM V2.1 and the alpha prototype."),
     ("Reference", "Anthropic. (2026, October 6). Beta prototype integration, testing, report drafting and revision "
