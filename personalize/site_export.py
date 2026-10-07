@@ -1,7 +1,9 @@
 """Export generator sets as branch files for the team's candidate site (beta integration).
 
 AI-generated: written with Claude (Anthropic, Claude Opus 5.5 via Claude Code) on 2026-10-06
-at the direction of Guilherme Franca (Treasurer). See AI-USE.md.
+at the direction of Guilherme Franca (Treasurer). Revised the same day (exporter site-export/2:
+answer key independent of labels.csv, key_sha recorded, guard against a silent key change) by
+Claude Sonnet 5.5, a subagent of a Claude Fable 5.1 session, via Claude Code. See AI-USE.md.
 
 The generator (`build --all`) writes one set per persona x career stage x region under
 <sets>/<persona>/<career>/<region>/questions.csv. The survey site (General/PDR/Survey Site)
@@ -12,10 +14,19 @@ Two rules from the site and the SOW drive the design:
   * R-11 + the site validator: a question's correct letter must be identical in all 54
     branches. The generator balances answer letters per set, so its letters differ from
     branch to branch. This exporter therefore builds ONE balanced key for the whole bank
-    (deterministic, seeded from the bank and label hashes) and applies it to every branch.
+    (deterministic) and applies it to every branch.
   * The site validator: branches that differ only in region may differ only in their
     cultures questions. Options and explanations come from the bank, never from a set,
     so only stems can vary, and only where a reviewed variant exists.
+
+The answer key depends on exactly three inputs: the bank file's hash, the exporter version
+and the seed. It does NOT depend on labels.csv (audit M2: the key used to be seeded from the
+raw bytes of labels.csv, so an Excel re-save that changed no label changed 76 of 100 letters
+while `version` stayed the same, and the site re-scored old attempts). Each branch file
+records `generated.key_sha` (a digest of the {qid: letter} key) and `generated.key_inputs`.
+The site ties a saved attempt to `version` alone, so export() refuses to overwrite a branch
+file with a different key under an unchanged version (bump --version, or pass
+--allow-key-change on purpose).
 
 Stems are taken from each set's questions.csv, so a reviewed persona or regional variant
 flows through when one exists; today every stem is the original bank text.
@@ -34,7 +45,8 @@ from typing import Dict, List, Tuple
 
 from .bank import load_bank
 
-EXPORTER_VERSION = "site-export/1"
+EXPORTER_VERSION = "site-export/2"
+DEFAULT_VERSION = "beta-2"  # the branch files' "version" field; the site ties saved attempts to it
 LETTERS = ("A", "B", "C", "D")
 PERSONAS = ("industry", "academia", "government")
 CAREERS = ("early", "mid", "late")
@@ -45,12 +57,14 @@ def site_region(key: str) -> str:
     return key.replace("_", "-")
 
 
-def global_key(bank, labels_sha: str, seed: int) -> Dict[str, Tuple[Dict[str, str], str]]:
+def global_key(bank, seed: int) -> Dict[str, Tuple[Dict[str, str], str]]:
     """One balanced answer key for the whole bank: {qid: (options A-D, correct letter)}.
 
     Letters are spread as evenly as the bank allows (25/25/25/25 for 100 questions);
-    distractor order is shuffled per question. Same inputs -> same key, byte for byte."""
-    material = f"{bank.sha}|{labels_sha}|{EXPORTER_VERSION}|{seed}".encode()
+    distractor order is shuffled per question. The key is a function of the bank file's
+    hash, the exporter version and the seed, and of nothing else (labels.csv never enters
+    it, so a re-saved labels file cannot move a letter). Same inputs -> same key, byte for byte."""
+    material = f"{bank.sha}|{EXPORTER_VERSION}|{seed}".encode()
     rng = random.Random(int(hashlib.sha256(material).hexdigest()[:16], 16))
     qs = list(bank.questions)
     for q in qs:
@@ -68,6 +82,15 @@ def global_key(bank, labels_sha: str, seed: int) -> Dict[str, Tuple[Dict[str, st
     return key
 
 
+def key_sha(key: Dict[str, Tuple[Dict[str, str], str]]) -> str:
+    """Digest of the answer key: sha256 of json.dumps({qid: correct letter}, sort_keys=True).
+
+    This is what a branch file records as generated.key_sha and what export() compares
+    before it overwrites an existing file under the same version."""
+    letters = {qid: letter for qid, (_options, letter) in key.items()}
+    return hashlib.sha256(json.dumps(letters, sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def read_set(path: Path) -> List[dict]:
     with path.open(encoding="utf-8-sig", newline="") as fh:
         return list(csv.DictReader(fh))
@@ -79,7 +102,8 @@ def content_sha(questions: List[dict]) -> str:
 
 
 def build_branch(rows: List[dict], bank, key, persona: str, career: str, region: str,
-                 version: str) -> dict:
+                 version: str, seed: int = 0, key_digest: str = "") -> dict:
+    key_digest = key_digest or key_sha(key)
     by_qid = bank.by_qid() if callable(getattr(bank, "by_qid", None)) else bank.by_qid
     questions = []
     for r in rows:  # keep the generator's order (persona dimension blocks); the site reshuffles per attempt
@@ -110,6 +134,8 @@ def build_branch(rows: List[dict], bank, key, persona: str, career: str, region:
         "generated": {
             "exporter": EXPORTER_VERSION,
             "bank_sha": bank.sha,
+            "key_sha": key_digest,
+            "key_inputs": {"bank_sha": bank.sha, "exporter": EXPORTER_VERSION, "seed": seed},
             "variants_used": sum(1 for x in questions if x["source"] != "original"),
             "note": "Beta build. Stems are the Sponsor's original text unless source != original; "
                     "any AI-rewritten stem must be SME-approved (R-08/R-09) before delivery.",
@@ -118,23 +144,85 @@ def build_branch(rows: List[dict], bank, key, persona: str, career: str, region:
     }
 
 
+def _recorded_key(path: Path):
+    """(version, generated.key_sha or None) recorded in an existing branch file, or None when
+    the file cannot be read as a branch file (there is no key to protect)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    generated = data.get("generated")
+    return data.get("version"), (generated.get("key_sha") if isinstance(generated, dict) else None)
+
+
+def guard_key_change(planned: List[Tuple[Path, dict]], out_dir: Path, version: str,
+                     allow_key_change: bool = False) -> int:
+    """Refuse to replace an existing branch file with a different answer key under the SAME version.
+
+    The site ties a saved attempt to `version` alone, so a key that changes while the version
+    stays put makes it re-score old attempts against the new letters (audit M2). A file written
+    by an earlier exporter records no key_sha; under the same version that counts as a change
+    too, because its key cannot be shown to be the new one. Returns how many existing files
+    are being re-keyed under an unchanged version (non-zero only with allow_key_change)."""
+    changed = []
+    for dst, branch in planned:
+        recorded = _recorded_key(dst) if dst.exists() else None
+        if recorded is None:
+            continue
+        old_version, old_sha = recorded
+        new_sha = branch["generated"]["key_sha"]
+        if old_version == version and old_sha != new_sha:
+            changed.append((dst.name, old_sha, new_sha))
+    if not changed:
+        return 0
+    if not allow_key_change:
+        name, old_sha, new_sha = changed[0]
+        before = old_sha[:12] if old_sha else "none recorded"
+        raise SystemExit(
+            f"refusing to change the answer key under an unchanged version {version!r}.\n"
+            f"  {len(changed)} existing branch file(s) in {out_dir} do not carry this key "
+            f"(generated.key_sha differs or is missing; for example {name}: {before} -> {new_sha[:12]}).\n"
+            f"  The site ties a saved attempt to the version alone, so a new key needs a new version.\n"
+            f"  Bump --version (for example beta-3), or pass --allow-key-change if replacing the key "
+            f"under {version!r} is intended.\n"
+            f"  Nothing was written.")
+    print(f"warning: answer key changed under unchanged version {version!r} in {len(changed)} "
+          f"file(s) (--allow-key-change)", file=sys.stderr)
+    return len(changed)
+
+
 def export(sets_dir: Path, bank_path: Path, labels_path: Path, out_dir: Path,
-           version: str, seed: int = 0) -> List[Path]:
+           version: str, seed: int = 0, allow_key_change: bool = False) -> List[Path]:
+    """Write the 54 branch files into out_dir; returns their paths.
+
+    labels_path is the labels.csv the generator sets were built from. It is only checked for
+    existence here: labels never enter the answer key (see global_key), so re-saving the labels
+    file cannot change a letter. Every branch is built, and the key guard is applied, before the
+    first file is written, so a refused export leaves out_dir untouched."""
+    sets_dir, out_dir = Path(sets_dir), Path(out_dir)
     bank = load_bank(bank_path)
-    labels_sha = hashlib.sha256(Path(labels_path).read_bytes()).hexdigest()
-    key = global_key(bank, labels_sha, seed)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    written = []
+    if not Path(labels_path).is_file():
+        raise FileNotFoundError(f"labels file not found: {labels_path}")
+    key = global_key(bank, seed)
+    digest = key_sha(key)
+    planned = []
     for persona in PERSONAS:
         for career in CAREERS:
             for region in REGIONS:
                 src = sets_dir / persona / career / region / "questions.csv"
                 if not src.exists():
                     raise FileNotFoundError(f"missing generator set: {src}")
-                branch = build_branch(read_set(src), bank, key, persona, career, region, version)
-                dst = out_dir / f"{branch['branch_id']}.json"
-                dst.write_text(json.dumps(branch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                written.append(dst)
+                branch = build_branch(read_set(src), bank, key, persona, career, region, version,
+                                      seed=seed, key_digest=digest)
+                planned.append((out_dir / f"{branch['branch_id']}.json", branch))
+    guard_key_change(planned, out_dir, version, allow_key_change)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for dst, branch in planned:
+        dst.write_text(json.dumps(branch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        written.append(dst)
     return written
 
 
@@ -143,13 +231,22 @@ def main(argv=None) -> int:
                                 description="Write the 54 site branch files from generator sets.")
     p.add_argument("--sets", required=True, help="generator output root (build --all --out)")
     p.add_argument("--bank", required=True)
-    p.add_argument("--labels", required=True)
+    p.add_argument("--labels", required=True,
+                   help="the labels.csv the sets were built from; labels do NOT affect the answer key")
     p.add_argument("--out", required=True, help="the site's data/branches folder")
-    p.add_argument("--version", default="beta-1")
+    p.add_argument("--version", default=DEFAULT_VERSION,
+                   help="the branch files' version field (default: %(default)s); the site ties saved "
+                        "attempts to it, so bump it whenever the answer key or the content changes")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--allow-key-change", action="store_true",
+                   help="overwrite existing branch files even when that changes their answer key "
+                        "under the same --version (otherwise refused)")
     a = p.parse_args(argv)
-    paths = export(Path(a.sets), Path(a.bank), Path(a.labels), Path(a.out), a.version, a.seed)
-    print(f"wrote {len(paths)} branch files to {a.out}")
+    paths = export(Path(a.sets), Path(a.bank), Path(a.labels), Path(a.out), a.version, a.seed,
+                   allow_key_change=a.allow_key_change)
+    recorded = _recorded_key(paths[0])
+    print(f"wrote {len(paths)} branch files to {a.out} "
+          f"(version {a.version}, key_sha {recorded[1][:12] if recorded and recorded[1] else '?'})")
     return 0
 
 

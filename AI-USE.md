@@ -179,16 +179,18 @@ to capture:
 7. **Raise the AI Studio / third-party-disclosure question** (above) with the Instructor
    and/or Advisor; this file records the fact pattern, not a resolution of it.
 
-## 2026-10-06 — Beta prototype integration (Claude Opus 5.5 via Claude Code)
+## 2026-10-06 — Beta prototype integration (Claude Opus 5.5 and Claude Fable 5.1 via Claude Code)
 
 At Guilherme Franca's direction, and under the Sponsor's written direction to use AI tools
 (ISSIP Slack, 2026-09-26; the team's position is that the Sponsor waived the course GenAI
 limits — the LEC 03 policy text says such an override takes effect once the Instructor is
-notified by email and approves, which had not happened on this date), Claude (Anthropic,
-Claude Opus 5.5, with Claude Sonnet 5.5 and Claude Opus 5.5 subagents) produced:
+notified by email and approves, which had not happened on this date), Claude (Anthropic; the
+session ran on Claude Opus 5.5 until 19:36 and on Claude Fable 5.1 afterwards, Gui having switched
+the model within the same Claude Code session, with Claude Sonnet 5.5 and Claude Opus 5.5
+subagents for implementation, review and audit) produced:
 
 - `personalize/site_export.py` — exporter from generator sets to the survey site's 54 branch
-  files, with one balanced answer key for the bank.
+  files, with one balanced answer key for the bank; its test is `tests/test_site_export.py`.
 - `beta/check_site_branches.py`, `beta/make_vcrm_v21.py`, `beta/build_report.py`,
   `beta/report_content.py`, `beta/figures/make_figures.py`, `beta/wsu/update_gui_slides.py`.
 - The beta test runs and their records in `beta/results/` (browser tests in the site's demo
@@ -196,9 +198,17 @@ Claude Opus 5.5, with Claude Sonnet 5.5 and Claude Opus 5.5 subagents) produced:
 - A first draft of the Beta Prototype Report (`beta/deliverables/`), the requirements table
   V2.1 with beta notes, and the budget test fix (`budget/tests/test_spend.py`, clock basis).
 - An edit to the beta COPY of the team's survey site (`beta/site/js/config.js`: the six T6
-  dimension labels). The team's own site on SharePoint was not modified.
+  dimension labels). At 19:45, after Ittehad wrote in the team chat "You can change mine it's
+  fine", the shared site on SharePoint received the same label edit and the 54 branch files, and
+  its one-file build was regenerated with his own script; redeployed as beta-2 after the evening
+  audit.
+
+The 54 branch files live only on the `sponsor-content` branch of
+`gui01franca-eng/issip-capstone-2026` (Gui's ruling), and the exporter's key is derived from the
+bank and the exporter version only (default seed 0), recorded as `key_sha` in each file.
 
 APA: Anthropic. (2026, October 6). Beta prototype integration, testing and report drafting
-[Generative AI chat]. Claude Opus 5.5. https://claude.ai
+[Generative AI chat]. Claude Opus 5.5 (until 19:36) and Claude Fable 5.1 (afterwards).
+https://claude.ai
 
 No API key was used and nothing was spent: every branch carries the Sponsor's original text.

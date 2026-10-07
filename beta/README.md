@@ -24,14 +24,15 @@ AI-assisted: built and tested with Claude at Guilherme Franca's direction. See `
 They carry the Sponsor's questions and answer key, so they are not on `master`. Two ways:
 
 **A. Fetch them (collaborators of `gui01franca-eng/issip-capstone-2026` only).** The branch
-`sponsor-content` of that repository holds nothing but the 54 files:
+`sponsor-content` of that repository holds the 54 files and a short README. From `09 Repo`:
 
 ```
 git fetch origin sponsor-content
-git checkout origin/sponsor-content -- beta/site/data/branches
+git restore --source=origin/sponsor-content --worktree -- beta/site/data/branches
 ```
 
 They land ignored by `.gitignore`, so they cannot be committed or pushed by accident.
+(`git checkout -- …` would stage them; `git restore --worktree` leaves them untracked and ignored.)
 
 **B. Regenerate them (about 30 seconds).** Download `input.csv` from the ISSIP Slack channel
 `#2026-psu` (posted 2026-09-04), then from `09 Repo` with Python 3.12 or later (standard library only):
@@ -39,8 +40,14 @@ They land ignored by `.gitignore`, so they cannot be committed or pushed by acci
 ```
 python -m personalize label --bank <path>\input.csv --out beta\gen\labels.csv
 python -m personalize build --bank <path>\input.csv --labels beta\gen\labels.csv --all --out beta\gen\sets
-python -m personalize.site_export --sets beta\gen\sets --bank <path>\input.csv --labels beta\gen\labels.csv --out beta\site\data\branches --version beta-1
+python -m personalize.site_export --sets beta\gen\sets --bank <path>\input.csv --labels beta\gen\labels.csv --out beta\site\data\branches --version beta-2
 ```
+
+Each branch file records `generated.key_sha` (a digest of the answer key) and
+`generated.key_inputs` (the bank hash, the exporter version and the seed). The key depends on those
+three only, never on `labels.csv`, so the same bank gives the same key. The site ties a saved attempt
+to the `version` field, so the exporter refuses to change the key under an unchanged `--version`:
+bump `--version`, or pass `--allow-key-change` when replacing the key is intended.
 
 Then check and run the site:
 
