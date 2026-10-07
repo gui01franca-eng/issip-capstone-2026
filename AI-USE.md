@@ -181,7 +181,7 @@ to capture:
 
 ## 2026-10-06 — Beta prototype integration (Claude Opus 5.5 and Claude Fable 5.1 via Claude Code)
 
-At Guilherme Franca's direction, and under the Sponsor's written direction to use AI tools
+At Guilherme Franca's direction, and under the Sponsor's encouragement to use AI tools
 (ISSIP Slack, 2026-09-26; the team's position is that the Sponsor waived the course GenAI
 limits — the LEC 03 policy text says such an override takes effect once the Instructor is
 notified by email and approves, which had not happened on this date), Claude (Anthropic; the
@@ -195,7 +195,7 @@ subagents for implementation, review and audit) produced:
   `beta/report_content.py`, `beta/figures/make_figures.py`, `beta/wsu/update_gui_slides.py`.
 - The beta test runs and their records in `beta/results/` (browser tests in the site's demo
   mode, branch checks, a static privacy audit of the site code and Firestore rules).
-- A first draft of the Beta Prototype Report (`beta/deliverables/`), the requirements table
+- The Beta Prototype Report draft and its revision rounds (`beta/deliverables/`), the requirements table
   V2.1 with beta notes, and the budget test fix (`budget/tests/test_spend.py`, clock basis).
 - An edit to the beta COPY of the team's survey site (`beta/site/js/config.js`: the six T6
   dimension labels). At 19:45, after Ittehad wrote in the team chat "You can change mine it's
@@ -203,12 +203,12 @@ subagents for implementation, review and audit) produced:
   its one-file build was regenerated with his own script; redeployed as beta-2 after the evening
   audit.
 
+Also written through this session: the two slides (6 and 12) of the team's WSU 4 deck on SharePoint (Gui's slides, with his approval) and the commits 7e2b77a…5d7effb on both team remotes.
+
 The 54 branch files live only on the `sponsor-content` branch of
 `gui01franca-eng/issip-capstone-2026` (Gui's ruling), and the exporter's key is derived from the
 bank and the exporter version only (default seed 0), recorded as `key_sha` in each file.
 
-APA: Anthropic. (2026, October 6). Beta prototype integration, testing and report drafting
-[Generative AI chat]. Claude Opus 5.5 (until 19:36) and Claude Fable 5.1 (afterwards).
-https://claude.ai
+APA: Anthropic. (2026, October 6). Beta prototype integration, testing, report drafting and revision [Generative AI chats]. Claude Opus 5.5, Claude Fable 5.1 and Claude Sonnet 5.5 in Claude Code.
 
 No API key was used and nothing was spent: every branch carries the Sponsor's original text.
