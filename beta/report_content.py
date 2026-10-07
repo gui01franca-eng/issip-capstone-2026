@@ -16,10 +16,11 @@ ISSIP's existing consent form, a consent time and a deletion path are needed onl
 which the team is asking the Sponsor. The T2 test of the account-based site stays in the report as what was tested.
 Revised 2026-10-06 (late night, audit B): the Sponsor question is in the present tense because the Slack post is
 not sent yet (B2); R-05 joins the Sponsor-review list and R-13 is reported for information (M1, M3); R-11's history
-is stated (M2); the PDR is attributed to ISSIP and the Mentor, not to the Sponsor (M5); R-20 is reported as largely
-verified with two gaps (M8); the AI statement names the models and every AI-made part (M9, M10); the status of the
-team site's dimension tags is corrected (M11); the R-13 rewrites go through the R-08 review (M12); the grade-12
-rationale is restated (M13); Section 1.2 states its key priorities (M14).
+is stated (M2); the PDR wording keeps the Sponsor as the one who was told, because he saw the PDR (Gui's ruling;
+the audit's M5 premise was wrong); R-20 is reported as largely verified with two gaps, in T1 and in Table 1 (M8);
+the AI statement names the models and every AI-made part (M9, M10); the status of the team site's dimension tags is
+corrected (M11); the R-13 rewrites go through the R-08 review (M12); the grade-12 rationale is restated, without an
+unsourced claim (M13); Section 1.2 states its key priorities (M14).
 """
 
 TITLE = ("Exploring AI for Personalizing Multiple Choice Questions in the ISSIP Service Innovation "
@@ -72,8 +73,7 @@ NONTECH1 = [
     ("Justification", "ISSIP's community spans more than 70 countries, and the certification pilot planned for "
      "February 2027 will draw its candidates from that community. The candidate site in the team's PDR folder "
      "(version of 2026-10-02) creates an account with name, email, organization and country, and links every "
-     "practice attempt to it. At the Preliminary Design Review the team told ISSIP (the Mentor attended; the "
-     "2026-10-03 meeting notes went to the Sponsor) that the survey collects "
+     "practice attempt to it. The team told the Sponsor at the Preliminary Design Review that the survey collects "
      "nothing that identifies a person; the site extends that survey and does collect personal data, so the "
      "requirement and the commitment to the Sponsor have to be reconciled before any real candidate signs up "
      "(the beta tested the account-based version; after the beta the team chose to run the study guide without "
@@ -162,7 +162,7 @@ PLAN = [
      "and the Critical Design Review (CDR) demonstration; Guilherme — generator, exporter and checks."),
 ]
 RESULTS = [
-    ("Description", "T1, Reliability (R-20): passed in demo mode; R-11 (answer key): partly verified. The "
+    ("Description", "T1, Reliability (R-20): largely verified in demo mode (two gaps noted below); R-11 (answer key): partly verified. The "
      "validator checked 54 of 54 branch files with 0 errors and 54 warnings, all for Q069, which has no hint in "
      "the Sponsor's bank. Two from-scratch builds produced 54 of 54 byte-identical files. Answer letters and "
      "option texts matched in all 54 branches (0 mismatches), and the single key places exactly 25 correct "
@@ -186,7 +186,7 @@ RESULTS = [
      "all six properties tested are present in the rules. After the beta, the team decided to run the study "
      "guide without accounts by default: the three routing questions select the version and progress and scores "
      "stay on the candidate's device, as ISSIP's own HTML quiz does; the site then collects nothing personal, "
-     "which is what the team told ISSIP at the PDR. "
+     "which is what the team told the Sponsor at the PDR. "
      "Accounts, the consent statement and a deletion path are needed only if ISSIP wants aggregate results, "
      "which the team is asking the Sponsor."),
     (None, "R-13, Readability: not met by the Sponsor's bank itself. The project's Flesch-Kincaid implementation "
@@ -223,16 +223,15 @@ RESULTS = [
      "in every branch; and that R-05 be changed to match. The alternatives are geographic framing of adaptable "
      "scenarios, or region-specific questions supplied by ISSIP."),
     (None, "(2) Accounts against privacy: accounts give cross-device resume and would let ISSIP see results, but "
-     "the team told ISSIP at the PDR that no personal data would be collected, and the Sponsor frames the quiz as a "
+     "the team told the Sponsor at the PDR that no personal data would be collected, and the Sponsor frames the quiz as a "
      "candidate's self-check (ISSIP's own quiz shows the score on screen and sends nothing). The team chose no "
      "accounts by default and is asking the Sponsor whether ISSIP wants anything beyond a candidate's own feedback; "
      "if it does, accounts return with a consent statement aligned with ISSIP's existing consent form, a "
      "recorded consent time and a deletion path."),
     (None, "(3) Readability against reviewer capacity and answer-key risk: a grade-10 target would mean rewriting "
      "92 of 100 questions and a grade-12 target 80; the team chose grade 12 because every rewrite risks the answer "
-     "key (R-11) and costs reviewer time (R-08), so the smaller set is the smaller exposure, and grade 12 is the "
-     "usual ceiling for professional certification material. As a result, about 80 questions "
-     "still need rewriting, each under subject-matter review with the answer unchanged. Grade-level adaptation "
+     "key (R-11) and costs reviewer time (R-08), so the smaller set is the smaller exposure. As a result, about 80 "
+     "questions still need rewriting, each under subject-matter review with the answer unchanged. Grade-level adaptation "
      "below grade 12 remains available as a personalization for one persona, as the Sponsor suggested on "
      "2026-09-11."),
     ("Visualization", "Figure 2 shows the beta running with the Sponsor's questions; Figures 3 and 4 show the "
