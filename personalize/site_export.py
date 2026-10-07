@@ -19,14 +19,28 @@ Two rules from the site and the SOW drive the design:
     cultures questions. Options and explanations come from the bank, never from a set,
     so only stems can vary, and only where a reviewed variant exists.
 
-The answer key depends on exactly three inputs: the bank file's hash, the exporter version
+The answer key depends on exactly three inputs: the bank FILE's hash, the exporter version
 and the seed. It does NOT depend on labels.csv (audit M2: the key used to be seeded from the
 raw bytes of labels.csv, so an Excel re-save that changed no label changed 76 of 100 letters
 while `version` stayed the same, and the site re-scored old attempts). Each branch file
 records `generated.key_sha` (a digest of the {qid: letter} key) and `generated.key_inputs`.
-The site ties a saved attempt to `version` alone, so export() refuses to overwrite a branch
-file with a different key under an unchanged version (bump --version, or pass
---allow-key-change on purpose).
+
+The site ties a saved attempt to `version` alone, so a version's key must never change, and
+two things guard that:
+  * the registry beta/site/data/KEYS.json ({version: key_sha}, tracked in git, found from this
+    file's location, so it is the same file whatever --out, --seed or the bank file say).
+    export() checks it first: a registered version with a different key is refused, and a new
+    version is registered after its first successful export (--no-register skips that).
+    --allow-key-change never overrides it; a published key changes only by a deliberate,
+    reviewable edit of KEYS.json, and a new key is a new version.
+  * export() also refuses to overwrite a branch file already in --out with a different key
+    under an unchanged version (bump --version, or pass --allow-key-change on purpose).
+
+Known limit, kept on purpose: because the seed is the bank FILE's hash and not a digest of
+the questions, an Excel re-save of input.csv that changes no question still changes the key.
+Seeding from a content digest would fix that, but it would also change the published beta-2
+key, so the seed is unchanged; the registry is what catches such a re-save (it is refused
+under beta-2 and needs a new version).
 
 Stems are taken from each set's questions.csv, so a reviewed persona or regional variant
 flows through when one exists; today every stem is the original bank text.
@@ -37,16 +51,22 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
+import re
 import string
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from .bank import load_bank
 
 EXPORTER_VERSION = "site-export/2"
 DEFAULT_VERSION = "beta-2"  # the branch files' "version" field; the site ties saved attempts to it
+# The registry of published keys, {version: key_sha}: tracked in git beside the branches folder it
+# protects, and located from this file so that it is the same file whatever --out says.
+REGISTRY_PATH = Path(__file__).resolve().parents[1] / "beta" / "site" / "data" / "KEYS.json"
+_KEY_SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 LETTERS = ("A", "B", "C", "D")
 PERSONAS = ("industry", "academia", "government")
 CAREERS = ("early", "mid", "late")
@@ -85,8 +105,9 @@ def global_key(bank, seed: int) -> Dict[str, Tuple[Dict[str, str], str]]:
 def key_sha(key: Dict[str, Tuple[Dict[str, str], str]]) -> str:
     """Digest of the answer key: sha256 of json.dumps({qid: correct letter}, sort_keys=True).
 
-    This is what a branch file records as generated.key_sha and what export() compares
-    before it overwrites an existing file under the same version."""
+    This is what a branch file records as generated.key_sha, what the registry
+    (KEYS.json) stores for each version, and what export() compares before it overwrites an
+    existing file under the same version."""
     letters = {qid: letter for qid, (_options, letter) in key.items()}
     return hashlib.sha256(json.dumps(letters, sort_keys=True).encode("utf-8")).hexdigest()
 
@@ -193,20 +214,89 @@ def guard_key_change(planned: List[Tuple[Path, dict]], out_dir: Path, version: s
     return len(changed)
 
 
+def load_registry(path: Path) -> Dict[str, str]:
+    """The {version: key_sha} registry at `path`; {} when the file does not exist yet.
+
+    A file that exists but is not a JSON object of version -> 64-hex key_sha is an error and not
+    an empty registry: failing open would switch the guard off without anyone noticing."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"cannot read the key registry {path}: {exc}")
+    if not isinstance(data, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) and _KEY_SHA_RE.match(v) for k, v in data.items()):
+        raise SystemExit(f"the key registry {path} must be a JSON object of version -> 64-hex key_sha "
+                         f"(restore it from git); refusing to export without a readable registry.")
+    return data
+
+
+def register_version(path: Path, registry: Dict[str, str], version: str, digest: str) -> None:
+    """Add {version: digest} to the registry file (insertion order kept, LF line endings).
+
+    The text is encoded before anything is written, and the file is replaced in one step, so a
+    failure cannot leave a truncated registry behind."""
+    path = Path(path)
+    updated = dict(registry)
+    updated[version] = digest
+    data = (json.dumps(updated, indent=2) + "\n").encode("utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+
+
+def guard_registry(registry: Dict[str, str], registry_file: Path, version: str, digest: str,
+                   bank, seed: int) -> None:
+    """Refuse an export whose key differs from the key registered for its version.
+
+    Unlike guard_key_change this needs no file in --out: an empty folder, another seed or a
+    re-saved bank file are all caught (audit N1), and --allow-key-change does not override it."""
+    registered = registry.get(version)
+    if registered is None or registered == digest:
+        return
+    raise SystemExit(
+        f"refusing to export version {version!r}: the key registered for it is not the key this "
+        f"export would write.\n"
+        f"  registered in {registry_file}: {registered}\n"
+        f"  this export would write:      {digest}\n"
+        f"  inputs now: bank_sha {bank.sha[:12]}..., exporter {EXPORTER_VERSION}, seed {seed}. The key "
+        f"depends on the bank FILE's bytes (an Excel re-save of input.csv changes it), so compare these "
+        f"with generated.key_inputs in the files published under {version!r}.\n"
+        f"  The site ties a saved attempt to the version alone, so a new key needs a new version: bump "
+        f"--version to a label that is not in the registry. --allow-key-change does not override the "
+        f"registry.\n"
+        f"  Nothing was written.")
+
+
 def export(sets_dir: Path, bank_path: Path, labels_path: Path, out_dir: Path,
-           version: str, seed: int = 0, allow_key_change: bool = False) -> List[Path]:
+           version: str, seed: int = 0, allow_key_change: bool = False,
+           registry_path: Optional[Path] = None, register: bool = True) -> List[Path]:
     """Write the 54 branch files into out_dir; returns their paths.
 
     labels_path is the labels.csv the generator sets were built from. It is only checked for
     existence here: labels never enter the answer key (see global_key), so re-saving the labels
-    file cannot change a letter. Every branch is built, and the key guard is applied, before the
-    first file is written, so a refused export leaves out_dir untouched."""
+    file cannot change a letter.
+
+    The key is computed first and checked against the registry (registry_path, default
+    REGISTRY_PATH): a registered version with a different key is refused whatever out_dir holds.
+    Every branch is then built, and the check against the files already in out_dir is applied,
+    before the first file is written, so a refused export leaves out_dir untouched. A version
+    that is not in the registry is recorded in it after the files are written, unless
+    register is False."""
+    if not version or version != version.strip():
+        raise SystemExit("--version must be a non-empty label without leading or trailing spaces")
     sets_dir, out_dir = Path(sets_dir), Path(out_dir)
+    registry_file = Path(registry_path) if registry_path is not None else REGISTRY_PATH
     bank = load_bank(bank_path)
     if not Path(labels_path).is_file():
         raise FileNotFoundError(f"labels file not found: {labels_path}")
     key = global_key(bank, seed)
     digest = key_sha(key)
+    registry = load_registry(registry_file)
+    guard_registry(registry, registry_file, version, digest, bank, seed)
     planned = []
     for persona in PERSONAS:
         for career in CAREERS:
@@ -223,6 +313,14 @@ def export(sets_dir: Path, bank_path: Path, labels_path: Path, out_dir: Path,
     for dst, branch in planned:
         dst.write_text(json.dumps(branch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written.append(dst)
+    if version not in registry:
+        if register:
+            register_version(registry_file, registry, version, digest)
+            print(f"registered version {version!r} (key_sha {digest[:12]}) in {registry_file}; "
+                  f"commit that file", flush=True)
+        else:
+            print(f"note: version {version!r} is not in the key registry (--no-register), so its key "
+                  f"is not protected", file=sys.stderr)
     return written
 
 
@@ -239,11 +337,14 @@ def main(argv=None) -> int:
                         "attempts to it, so bump it whenever the answer key or the content changes")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--allow-key-change", action="store_true",
-                   help="overwrite existing branch files even when that changes their answer key "
-                        "under the same --version (otherwise refused)")
+                   help="overwrite branch files already in --out even when that changes their answer "
+                        "key under the same --version (otherwise refused); never overrides KEYS.json")
+    p.add_argument("--no-register", action="store_true",
+                   help="do not record a new version's key in beta/site/data/KEYS.json; a version that "
+                        "is already registered is still enforced")
     a = p.parse_args(argv)
     paths = export(Path(a.sets), Path(a.bank), Path(a.labels), Path(a.out), a.version, a.seed,
-                   allow_key_change=a.allow_key_change)
+                   allow_key_change=a.allow_key_change, register=not a.no_register)
     recorded = _recorded_key(paths[0])
     print(f"wrote {len(paths)} branch files to {a.out} "
           f"(version {a.version}, key_sha {recorded[1][:12] if recorded and recorded[1] else '?'})")

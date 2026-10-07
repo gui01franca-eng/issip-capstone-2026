@@ -44,10 +44,14 @@ python -m personalize.site_export --sets beta\gen\sets --bank <path>\input.csv -
 ```
 
 Each branch file records `generated.key_sha` (a digest of the answer key) and
-`generated.key_inputs` (the bank hash, the exporter version and the seed). The key depends on those
-three only, never on `labels.csv`, so the same bank gives the same key. The site ties a saved attempt
-to the `version` field, so the exporter refuses to change the key under an unchanged `--version`:
-bump `--version`, or pass `--allow-key-change` when replacing the key is intended.
+`generated.key_inputs` (the bank file's hash, the exporter version and the seed). The key depends on
+those three only, never on `labels.csv`, so the same bank file gives the same key (a re-saved
+`input.csv` is a different file). The site ties a saved attempt to the `version` field, so the
+exporter refuses to change the key under an unchanged `--version`: bump `--version`
+(`--allow-key-change` only overrides the check against files already in `--out`).
+`beta/site/data/KEYS.json` (tracked) registers the `key_sha` of every version exported so far
+(beta-1, beta-2): the exporter refuses any other key under a registered version, whatever the output
+folder, and registers a new version on its first export (`--no-register` skips that).
 
 Then check and run the site:
 

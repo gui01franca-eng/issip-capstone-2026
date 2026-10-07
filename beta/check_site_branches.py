@@ -35,6 +35,9 @@ def main():
     br = load_dir(bdir)
     bank = load_bank(bank_path)
     bank_ids = {q.qid for q in bank.questions}
+    # The build label comes from the files' own "version" field (e.g. beta-2), never from a literal.
+    versions = sorted({str(d.get("version") or "unversioned") for _, d in br.values()})
+    build = "/".join(versions)
     lines = ["# Beta checks on the site branch files", "",
              f"Branch files: {len(br)} in `{bdir}`  ·  bank sha256 {bank.sha[:16]}…", ""]
 
@@ -90,7 +93,7 @@ def main():
               f"Stems differing — persona/stage pairs: min {min(persona_stage_pairs)}, max {max(persona_stage_pairs)} "
               f"(target ≥ 20); region-only pairs: min {min(region_pairs)}, max {max(region_pairs)} (target exactly 10)"]
     variants_used = sum(d["generated"].get("variants_used", 0) for _, d in br.values())
-    lines += [f"  - AI-rewritten stems present in the files: {variants_used} (beta-1 carries the Sponsor's original text only)"]
+    lines += [f"  - AI-rewritten stems present in the files: {variants_used} ({build} carries the Sponsor's original text only)"]
 
     # R-12 encoding
     repl_bank = sum((q.stem + q.correct + "".join(q.distractors) + q.hint).count("�") for q in bank.questions)
@@ -128,7 +131,7 @@ def main():
 
     grades, s_primary = summarize([text_sentences(q) for q in first["questions"]])
     _, s_passage = summarize([text_passage(q) for q in first["questions"]])
-    lines += [f"- **R-13** Flesch-Kincaid grade, all branches carry the same text in beta-1 (target: mean ≤ 10.0, none above 12.0):",
+    lines += [f"- **R-13** Flesch-Kincaid grade, all branches carry the same text in {build} (target: mean ≤ 10.0, none above 12.0):",
               f"  - PRIMARY, stem and each option scored as its own sentence: {s_primary}",
               f"  - sensitivity, stem and options scored as one passage: {s_passage}"]
     dims = Counter(q["dimension"] for q in first["questions"])
