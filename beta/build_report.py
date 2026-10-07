@@ -1,7 +1,7 @@
 """Fill the CoE Beta Prototype Report template with report_content.py.
 
-AI-generated: written with Claude (Anthropic, Claude Opus 5.5 via Claude Code) on 2026-10-06 at the
-direction of Guilherme Franca. See 09 Repo/AI-USE.md.
+AI-generated: written with Claude (Anthropic): Claude Opus 5.5 and Claude Fable 5.1 in Claude Code, with Claude
+Sonnet 5.5 and Claude Opus 5.5 subagents, on 2026-10-06 at the direction of Guilherme Franca. See 09 Repo/AI-USE.md.
 Usage: python build_report.py <template.docx> <out.docx>
 """
 import copy

@@ -1,13 +1,19 @@
 """Make ISSIP_Requirements_VCRM_V2.1.xlsx from Ittehad's V2.0: beta notes, results, status + proposed changes.
 
-AI-generated: written with Claude (Anthropic, Claude Opus 5.5 via Claude Code) on 2026-10-06 at the
-direction of Guilherme Franca. See 09 Repo/AI-USE.md. Existing notes are kept; beta text is appended.
+AI-generated: written with Claude (Anthropic): Claude Opus 5.5 and Claude Fable 5.1 in Claude Code, with Claude
+Sonnet 5.5 and Claude Opus 5.5 subagents, on 2026-10-06 at the direction of Guilherme Franca. See 09 Repo/AI-USE.md.
+Existing notes are kept; beta text is appended.
 One V2.0 note is corrected (R-13: the Slack record does not show a grade-12 cap from the Sponsor).
 R-13 itself is changed (2026-10-06, team decision): the description now reads grade 12 or below; the change is
 recorded in the Notes, not in the description.
 R-22 position (2026-10-06 night, team decision): no accounts by default, back to the PDR rule that the site stores no
 personal data; accounts, a consent statement, consent time and a deletion path only if the Sponsor wants aggregate
 results. The R-22 note, Status and open item (1) carry it; the V2.0 R-22 note is kept as written.
+Audit B (2026-10-06, late night): R-05 joins the Sponsor-review list in the footer and R-13 is reported for information
+(M1); the kept V2.0 R-22 note is labeled as V2.0 history and the beta note as superseding it (M6); R-13's procedure,
+resources and success criterion now match the grade-12 target and the tool actually used (M7); R-20 is PARTIAL with its
+two gaps noted (M8); the R-08 note records the about 80 base-question rewrites (M12); the status of the team site's
+dimension tags is corrected in the R-01 note and open item 7 (M11).
 Usage: python make_vcrm_v21.py <V2.0.xlsx> <out.xlsx>
 """
 import shutil
@@ -24,10 +30,13 @@ wb = openpyxl.load_workbook(dst)
 ws = wb["VCRM"]
 
 BETA = "Beta 2026-10-06: "
+BETA_R22 = "Beta 2026-10-06 (supersedes the V2.0 direction): "  # M6: the V2.0 R-22 note below it is history
+V20_R22 = "V2.0 note (10/5): "
 notes = {
     "R-01": BETA + "verified by test on the 54 beta branch files: 5,400 of 5,400 questions carry one of the six T6 labels. "
-            "The placeholder tags were replaced with the six T6 labels in the beta copy only; the team's shared survey site still uses "
-            "placeholders, so open item 7 stays open.",
+            "The placeholder tags were replaced with the six T6 labels in the beta copy and, with Ittehad's agreement, in the "
+            "PDR-folder copy of the site on 2026-10-06; the older General/Survey Site copy still uses placeholders, "
+            "so open item 7 stays open.",
     "R-03": BETA + "partially verified. Validator in full mode: 54 of 54 JSON branch files, 100 questions each, 0 errors (54 warnings, all for Q069, "
             "which has no hint in the Sponsor's bank). "
             "CSV and HTML per branch are produced by the generator but were not counted as site deliverables yet.",
@@ -37,6 +46,7 @@ notes = {
             "PROPOSED CHANGE for Sponsor review (follows the R-21 change): region-only pairs differ exactly in the cultures questions that have regional variants.",
     "R-06": BETA + "verified by test: one balanced key gives 25/25/25/25 in every branch (max share 25% <= 30%). "
             "The bank as supplied lists the correct choice first for 100 of 100 questions.",
+    "R-08": BETA + "about 80 base-question rewrites for R-13 are added to the review load as further batches.",
     "R-11": BETA + "PARTLY verified: the single answer key is identical in all 54 branches (0 answer-letter and 0 option-text mismatches; the exporter builds one key for the bank). "
             "No personalized variant exists yet (0 differing stems in 1,431 pairs), so the competency clause, which the V2.0 procedure tests by inspecting the R-09 log, is untested.",
     "R-12": BETA + "partially verified: 54 of 54 files decode as strict UTF-8; 0 replacement characters in the bank. Multi-browser and phone rendering not yet run.",
@@ -44,10 +54,12 @@ notes = {
             "Not met yet on the bank: mean grade 14.8, 80 of 100 above grade 12 (primary scoring; 16.1 / 91 if scored as one passage); "
             "20 of 100 at or below 12. The team rewrites the questions above 12, each SME-reviewed (R-08) with the answer unchanged (R-11).",
     "R-16": BETA + "verified by test: 54 of 54 branches contain exactly the bank's Q001-Q100.",
-    "R-20": BETA + "verified by test in the site (demo mode): 10 of 10 attempts on one profile recorded the same branch ID and version, with 10 distinct orders; "
+    "R-20": BETA + "largely verified by test in the site (demo mode): 10 of 10 attempts on one profile recorded the same branch ID and version, with 10 distinct orders; "
             "the branch file hashed identically on two fetches (the hash was not taken once per attempt); save, full page reload and resume restored "
             "answers, flag and the first six positions of the stored order. "
-            "Two from-scratch generator+exporter builds: 54 of 54 files byte-identical. Firebase mode not tested.",
+            "Two from-scratch generator+exporter builds: 54 of 54 files byte-identical. Firebase mode not tested. "
+            "Two gaps remain: resume was compared on the first six positions of the order, and the file hash was taken on two fetches "
+            "rather than once per attempt.",
     "R-21": BETA + "NOT met as written. The team's reading of the ten cultures questions (results/2026-10-06-r21-cultures-inspection.md; goes to ISSIP's reviewers): "
             "4 of 10 (Q030 Fraunhofer, Q031 JST, Q033 and Q034 El Sistema) ask for a named organization and cannot be reframed without changing the answer; "
             "5 (Q035-Q039) teach a concept through one country's example and may be reframable if a subject-matter reviewer confirms the answer still holds "
@@ -55,7 +67,7 @@ notes = {
             "PROPOSED CHANGE for Sponsor review: regional variants only for cultures questions whose correct answer holds in the target region, confirmed in SME review; "
             "named-organization questions stay identical in every branch. "
             "Open item: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East.",
-    "R-22": BETA + "PARTLY verified. Consent gate verified in the site: sign-up without consent is blocked and creates no account; with consent, the account record holds the 10 fields the rules allow. "
+    "R-22": BETA_R22 + "PARTLY verified. Consent gate verified in the site: sign-up without consent is blocked and creates no account; with consent, the account record holds the 10 fields the rules allow. "
             "Not met: attempt records store 9 further fields (order, answers, flags, timestamps and similar) not named in the consent text; the demo backend stores no consent time; "
             "Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path "
             "except the Firebase console; the consent text is still a draft. "
@@ -75,7 +87,7 @@ results = {
     "R-12": ("54 of 54 files strict UTF-8; rendering not yet run", "PARTIAL (beta)", YELLOW),
     "R-13": ("Mean grade 14.8; 92 of 100 above 10; 80 above 12", "FAIL (beta)", RED),
     "R-16": ("54 of 54 branches hold exactly Q001-Q100", "PASS (beta)", GREEN),
-    "R-20": ("10 of 10 attempts same branch and version; resume restored (demo mode)", "PASS (beta)", GREEN),
+    "R-20": ("10 of 10 attempts same branch and version; resume restored (demo mode)", "PARTIAL (beta)", YELLOW),
     "R-21": ("4 of 10 name an organization; 5 need SME review; 1 reframable", "FAIL (beta)", RED),
     "R-22": ("Consent gate works; 9 further attempt fields; no deletion path", "PARTIAL (beta)", YELLOW),
 }
@@ -84,6 +96,15 @@ FLAG_WORDS = ("PROPOSED CHANGE", "NOT met", "Not met", "FAILS")  # notes that ca
 # R-13 (decision of the team Treasurer, 2026-10-06): the target is grade 12, set by the team, not a Sponsor question.
 R13_OLD_DESC = "Question and resource text shall be readable at a US grade 10 reading level or below."
 R13_NEW_DESC = "Question and resource text shall be readable at a US grade 12 reading level or below."
+# M7 (audit B): the R-13 procedure, resources and success criterion follow the grade-12 target and the tool the beta used
+R13_OLD_E = "Compute the Flesch-Kincaid grade of every stem plus options, per branch."
+R13_OLD_F = "Python textstat"
+R13_OLD_G = "Mean grade ≤ 10.0 in every branch; no item above 12.0"
+R13_NEW_E = "Compute the Flesch-Kincaid grade of every question per branch, scoring the stem and each answer option as its own sentence."
+R13_NEW_F = "Python; personalize.readability (project Flesch-Kincaid implementation)"
+R13_NEW_G = "No question above grade 12.0 and mean reported (stem and each answer option scored as its own sentence)"
+# M12 (audit B): R-08 gets a note only (no beta result or status: the row stays Pending)
+NOTE_ONLY = {"R-08"}
 hit = set()
 for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
     rid = str(row[0].value or "").strip()
@@ -99,18 +120,28 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
             if str(row[1].value or "").strip() != R13_OLD_DESC:
                 raise SystemExit("R-13 V2.0 description changed: check the new text")
             row[1].value = R13_NEW_DESC  # value only; the cell keeps its V2.0 style
+            for col, old_v, new_v in ((4, R13_OLD_E, R13_NEW_E), (5, R13_OLD_F, R13_NEW_F), (6, R13_OLD_G, R13_NEW_G)):
+                if str(row[col].value or "").strip() != old_v:
+                    raise SystemExit(f"R-13 V2.0 {row[col].coordinate} changed: check the new text")
+                row[col].value = new_v  # value only; the cell keeps its V2.0 style
+        if rid == "R-22":
+            # M6: the kept V2.0 note opens with "Reverses V1.2 R-22 ..."; label it as V2.0 history
+            if not old.startswith("Reverses V1.2 R-22"):
+                raise SystemExit("R-22 V2.0 note changed: check the V2.0 label")
+            old = V20_R22 + old
         cell.value = (old + "\n" if old else "") + notes[rid]
         if any(w in notes[rid] for w in FLAG_WORDS):
             cell.fill = yellow
-        text, status, color = results[rid]
-        row[7].value = text
-        row[8].value = status
-        row[8].fill = PatternFill("solid", fgColor=color)
+        if rid in results:
+            text, status, color = results[rid]
+            row[7].value = text
+            row[8].value = status
+            row[8].fill = PatternFill("solid", fgColor=color)
         hit.add(rid)
 missing = set(notes) - hit
 if missing:
     raise SystemExit(f"rows not found: {sorted(missing)}")
-assert set(results) == set(notes)
+assert set(results) | NOTE_ONLY == set(notes) and not (set(results) & NOTE_ONLY)
 ws.column_dimensions["H"].width = 30
 ws.column_dimensions["I"].width = 16
 
@@ -145,6 +176,10 @@ OLD_TAIL = "Results and Status will be filled in after testing."
 OLD_ITEM1 = "(1) R-22 privacy: the account-based site reverses the earlier no-personal-data requirement."
 NEW_ITEM1 = ("(1) R-22: after the beta the team returns to the no-personal-data rule (no accounts) unless the Sponsor "
              "wants aggregate results; Sponsor to confirm.")
+# M11 (audit B): the PDR-folder copy of the team site got the six T6 labels on 2026-10-06; only the older copy still has placeholders
+OLD_ITEM7 = "(7) R-01 survey-site dimension tags are still placeholders."
+NEW_ITEM7 = ("(7) R-01 survey-site dimension tags: replaced in the beta copy and, with Ittehad's agreement, in the PDR-folder copy "
+             "of the site on 2026-10-06; the older General/Survey Site copy still uses placeholders.")
 for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
     v = str(row[0].value or "")
     if v.startswith("Open items"):
@@ -152,7 +187,10 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
             raise SystemExit("Open items row changed: check the tail sentence")
         if OLD_ITEM1 not in v:
             raise SystemExit("Open items row changed: check item (1)")
+        if OLD_ITEM7 not in v:
+            raise SystemExit("Open items row changed: check item (7)")
         v = v.replace(OLD_ITEM1, NEW_ITEM1)
+        v = v.replace(OLD_ITEM7, NEW_ITEM7)
         v = v.replace(OLD_TAIL,"Results and Status are filled in for the rows tested in the beta (PASS, PARTIAL or FAIL (beta)); untested rows stay Pending.")
         row[0].value = v + (" Added by the beta (2026-10-06): (9) R-21 conflicts with R-11 for the 4 cultures questions that ask for a named organization "
                             "and is uncertain for 5 more (SME review); only Q032 is clearly reframable. "
@@ -164,6 +202,7 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
                             "(13) R-21 region groupings: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East.")
     if v.startswith("Team ISSIP"):
         row[0].value = ("Team ISSIP | EDSGN 460W-013 | Fall 2026 | Version 2.1 | Last modified 2026-10-06 | "
-                        "Verification plan approved: pending (Sponsor review of R-11, R-21, R-22) | Requirements owner: Ittehad Hasnat Sian")
+                        "Verification plan approved: pending (Sponsor review of R-05, R-11, R-21, R-22 pending; "
+                        "R-13 changed by the team (grade 12), reported for information) | Requirements owner: Ittehad Hasnat Sian")
 wb.save(dst)
 print("updated", sorted(hit), "->", dst)

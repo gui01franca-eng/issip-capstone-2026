@@ -1,8 +1,9 @@
 """Text of the Beta Prototype Report (team draft V01, revised after review on 2026-10-06).
 
-AI-generated: drafted with Claude (Anthropic, Claude Opus 5.5 via Claude Code) on 2026-10-06 at the
-direction of Guilherme Franca, from the team's SOW V23, VCRM V2.0, PDR materials and the beta test
-records in 09 Repo/beta/results. The team reviews and edits before submission. See AI-USE.md.
+AI-generated: drafted with Claude (Anthropic): Claude Opus 5.5 and Claude Fable 5.1 in Claude Code, with
+Claude Sonnet 5.5 and Claude Opus 5.5 subagents, on 2026-10-06 at the direction of Guilherme Franca, from the
+team's SOW V23, VCRM V2.0, PDR materials and the beta test records in 09 Repo/beta/results. The team reviews and
+edits before submission. See AI-USE.md.
 Every test result below comes from beta/results/2026-10-06-*.md. Planning figures (about 276 variants,
 18 adaptable scenarios) come from VCRM V2.1 and the alpha prototype. Reading-level numbers are the
 PRIMARY measurement of check_site_branches.py (stem and each option scored as its own sentence).
@@ -12,7 +13,13 @@ Revised 2026-10-06 (night): R-22 position changed by the team (Treasurer's decis
 ISSIP does not need candidates' results): the study guide runs without accounts by default (the routing questions
 select the version; progress and scores stay on the candidate's device). Accounts, a consent statement aligned with
 ISSIP's existing consent form, a consent time and a deletion path are needed only if ISSIP wants aggregate results,
-which the team asked the Sponsor. The T2 test of the account-based site stays in the report as what was tested.
+which the team is asking the Sponsor. The T2 test of the account-based site stays in the report as what was tested.
+Revised 2026-10-06 (late night, audit B): the Sponsor question is in the present tense because the Slack post is
+not sent yet (B2); R-05 joins the Sponsor-review list and R-13 is reported for information (M1, M3); R-11's history
+is stated (M2); the PDR is attributed to ISSIP and the Mentor, not to the Sponsor (M5); R-20 is reported as largely
+verified with two gaps (M8); the AI statement names the models and every AI-made part (M9, M10); the status of the
+team site's dimension tags is corrected (M11); the R-13 rewrites go through the R-08 review (M12); the grade-12
+rationale is restated (M13); Section 1.2 states its key priorities (M14).
 """
 
 TITLE = ("Exploring AI for Personalizing Multiple Choice Questions in the ISSIP Service Innovation "
@@ -52,7 +59,8 @@ TECH2 = [
      "(24 adaptable scenarios × 9 persona-stage versions + 60 regional) and that ISSIP's volunteer reviewers must "
      "check, with review materials due to the Sponsor by 2026-10-17. If the cultures questions cannot be "
      "reframed without changing their answers, the region axis either delivers almost no personalization or "
-     "puts the answer key, and with it the fairness of the certification preparation, at risk."),
+     "puts the answer key, and with it the fairness of the certification preparation, at risk. The key "
+     "priorities are quality (fair personalization) and the integrity of the answer key."),
     ("Question or assumption", "Can each of the ten cultures questions be reframed for six regions without changing "
      "its correct answer or the competency it tests? We had assumed that all ten were scenario questions whose "
      "setting could change."),
@@ -64,7 +72,8 @@ NONTECH1 = [
     ("Justification", "ISSIP's community spans more than 70 countries, and the certification pilot planned for "
      "February 2027 will draw its candidates from that community. The candidate site in the team's PDR folder "
      "(version of 2026-10-02) creates an account with name, email, organization and country, and links every "
-     "practice attempt to it. At the Preliminary Design Review the team told the Sponsor that the survey collects "
+     "practice attempt to it. At the Preliminary Design Review the team told ISSIP (the Mentor attended; the "
+     "2026-10-03 meeting notes went to the Sponsor) that the survey collects "
      "nothing that identifies a person; the site extends that survey and does collect personal data, so the "
      "requirement and the commitment to the Sponsor have to be reconciled before any real candidate signs up "
      "(the beta tested the account-based version; after the beta the team chose to run the study guide without "
@@ -110,7 +119,7 @@ FIG1 = "Figure 1.  Beta prototype: from the Sponsor's question bank to a candida
 PLAN = [
     ("Setup", "Label the Sponsor's 100-question bank and build all 54 sets with the generator; export them as site "
      "branch files with one balanced answer key; copy the candidate site into a separate beta folder (the team's "
-     "shared copy is not modified), replace its placeholder dimension tags with the six T6 dimensions, load the 54 "
+     "shared copy was not modified during the tests), replace its placeholder dimension tags with the six T6 dimensions, load the 54 "
      "files and serve the site on the local machine in demo mode."),
     ("Procedure", "T1, Reliability (R-20, R-11): (1) run the site's branch validator in full mode; (2) rebuild "
      "the generator and exporter from scratch into a second folder and compare the files byte by byte; (3) with "
@@ -176,12 +185,13 @@ RESULTS = [
      "were reviewed, not executed, because no Firebase project or emulator is set up yet; in that static review "
      "all six properties tested are present in the rules. After the beta, the team decided to run the study "
      "guide without accounts by default: the three routing questions select the version and progress and scores "
-     "stay on the candidate's device, as ISSIP's own HTML quiz does and as the team told the Sponsor at the PDR. "
+     "stay on the candidate's device, as ISSIP's own HTML quiz does; the site then collects nothing personal, "
+     "which is what the team told ISSIP at the PDR. "
      "Accounts, the consent statement and a deletion path are needed only if ISSIP wants aggregate results, "
-     "which the team has asked the Sponsor."),
-    (None, "R-13, Readability: not met by the Sponsor's bank itself. The team's implementation of the "
-     "Flesch-Kincaid grade formula (not the textstat package that the VCRM names) scores the stem and each answer "
-     "option as its own sentence: mean grade 14.8 (median 14.6, range 7.2 to 24.4); 92 of 100 questions are above "
+     "which the team is asking the Sponsor."),
+    (None, "R-13, Readability: not met by the Sponsor's bank itself. The project's Flesch-Kincaid implementation "
+     "(AI-written, in the personalize package), not the textstat package that the VCRM names, scores the stem and "
+     "each answer option as its own sentence: mean grade 14.8 (median 14.6, range 7.2 to 24.4); 92 of 100 questions are above "
      "grade 10 and 80 are above grade 12. Only 20 of 100 questions are at grade 12 or below. The result is "
      "sensitive to how the options are segmented: if the stem and options are scored as one passage, the mean is "
      "16.1 (97 above grade 10, 91 above grade 12). The target is not met under either scoring. The team changed "
@@ -198,7 +208,8 @@ RESULTS = [
     (None, "Changes to the plan. The assumption that the generator's output could be loaded without changing any "
      "answer key was false: the generator balanced answer letters separately for each set, which the site's "
      "validator rejects, so the exporter now builds one key for the whole bank. The site's dimension tags were "
-     "placeholders and were replaced in the beta copy; the team's shared site still uses placeholders. The R-22 "
+     "placeholders and were replaced in the beta copy and, with Ittehad's agreement, in the PDR-folder copy of the "
+     "site on 2026-10-06; the older General/Survey Site copy still uses placeholders. The R-22 "
      "test was changed from the VCRM's Firestore emulator tests to a static review of the rules, so the V2.0 R-22 "
      "criterion (4 of 4 rule tests pass; deletion leaves no user or attempt documents) is not yet met. The "
      "emulator tests were deferred."),
@@ -212,14 +223,15 @@ RESULTS = [
      "in every branch; and that R-05 be changed to match. The alternatives are geographic framing of adaptable "
      "scenarios, or region-specific questions supplied by ISSIP."),
     (None, "(2) Accounts against privacy: accounts give cross-device resume and would let ISSIP see results, but "
-     "the team told the Sponsor no personal data would be collected, and the Sponsor frames the quiz as a "
+     "the team told ISSIP at the PDR that no personal data would be collected, and the Sponsor frames the quiz as a "
      "candidate's self-check (ISSIP's own quiz shows the score on screen and sends nothing). The team chose no "
-     "accounts by default and asked the Sponsor whether ISSIP wants anything beyond a candidate's own feedback; "
+     "accounts by default and is asking the Sponsor whether ISSIP wants anything beyond a candidate's own feedback; "
      "if it does, accounts return with a consent statement aligned with ISSIP's existing consent form, a "
      "recorded consent time and a deletion path."),
     (None, "(3) Readability against reviewer capacity and answer-key risk: a grade-10 target would mean rewriting "
-     "almost the whole bank (92 of 100 questions), which multiplies the variants ISSIP's volunteers must review "
-     "(R-08) and puts the answer key at risk (R-11). The team chose grade 12 as the target: about 80 questions "
+     "92 of 100 questions and a grade-12 target 80; the team chose grade 12 because every rewrite risks the answer "
+     "key (R-11) and costs reviewer time (R-08), so the smaller set is the smaller exposure, and grade 12 is the "
+     "usual ceiling for professional certification material. As a result, about 80 questions "
      "still need rewriting, each under subject-matter review with the answer unchanged. Grade-level adaptation "
      "below grade 12 remains available as a personalization for one persona, as the Sponsor suggested on "
      "2026-09-11."),
@@ -258,7 +270,7 @@ IMPACT = [
 TABLE1_CAPTION = "Table 1.  Updated requirements table (beta results and proposed changes)."
 TABLE1 = [
     ("R-01", "Every question in every branch shall carry exactly one of the six T6-Model dimension labels: disciplines, systems, cultures, technologies, practices, mindsets.", "Functional",
-     "Verified by test: 5,400 of 5,400 questions in the 54 beta branches carry a valid label; placeholder tags replaced in the beta copy; the team's shared site still uses placeholders."),
+     "Verified by test: 5,400 of 5,400 questions in the 54 beta branches carry a valid label; placeholder tags replaced in the beta copy and, with Ittehad's agreement, in the PDR-folder copy of the site on 2026-10-06; the older General/Survey Site copy still uses placeholders."),
     ("R-03", "Fifty-four branch question sets (3 personas × 3 career stages × 6 regions) shall be delivered, each containing exactly 100 questions, in JSON, CSV and HTML form.", "Functional",
      "Partly verified: validator in full mode, 54 of 54 JSON files with 100 questions each, 0 errors. CSV and HTML exports are not yet counted as site deliverables."),
     ("R-05", "Any two branches that differ in persona or in career stage shall differ in at least 20 rewritten scenarios or attached resources. Any two branches that differ only in region shall differ in all ten cultures questions and in nothing else.", "Performance",
@@ -266,33 +278,36 @@ TABLE1 = [
     ("R-06", "No single answer position (A–D) shall hold the correct answer for more than 30% of the questions in any branch.", "Performance",
      "Verified by test: 25% for each letter in all 54 branches (bank as supplied: correct choice listed first for 100 of 100)."),
     ("R-11", "No personalized variant shall change the correct answer or the competency a question tests. The correct answer for each question ID shall be identical in all 54 branches.", "Public health, safety, and welfare",
-     "Partly verified: the single answer key is identical in all 54 branches (0 mismatches). No personalized variant exists yet, so the competency clause is untested."),
+     "V2.0 raised R-11 from a desired outcome ('should') to a requirement ('shall'); the SOW had kept it as desired at the Sponsor's request on 2026-09-14. The team asks the Sponsor to confirm the firm rule. Partly verified: the single answer key is identical in all 54 branches (0 mismatches). No personalized variant exists yet, so the competency clause is untested."),
     ("R-12", "Branch files shall be UTF-8 encoded. Dates, currency and units shall be written in internationally unambiguous form. Non-Latin and right-to-left text shall display correctly.", "Global",
      "Partly verified: 54 of 54 files decode as strict UTF-8 and the bank has 0 replacement characters. Rendering in three browsers and on a phone has not been run."),
     ("R-13", "Question and resource text shall be readable at a US grade 12 reading level or below.", "Cultural, social",
-     "Changed by the team from grade 10 to grade 12 after the beta. Not met yet: mean grade 14.8; 80 of 100 questions above grade 12 (stem and each option scored as sentences; mean 16.1 if scored as one passage). The team rewrites the questions above 12, SME-reviewed (R-08), answers unchanged (R-11)."),
+     "Changed by the team from grade 10 to grade 12 after the beta. Not met yet: mean grade 14.8; 80 of 100 questions above grade 12 (stem and each option scored as sentences; mean 16.1 if scored as one passage). The team rewrites the questions above 12, SME-reviewed (R-08), answers unchanged (R-11). These base-question rewrites go through the R-08 review as further batches."),
     ("R-16", "Branches shall contain only questions supplied by ISSIP.", "Constraint",
      "Verified by test: 54 of 54 branches hold exactly Q001–Q100."),
     ("R-20", "The same profile (persona, career stage, region) shall always route to the same branch with identical content; only question order shall change between attempts.", "Reliability",
-     "Verified by test in demo mode: 10 of 10 attempts recorded the same branch ID and version with 10 distinct orders; resume restored answers, flag and the first six order positions; branch file hashed identically on two fetches; 54 of 54 files identical across two from-scratch builds. Firebase mode not tested."),
+     "Largely verified by test in demo mode: 10 of 10 attempts recorded the same branch ID and version with 10 distinct orders; resume restored answers, flag and the first six order positions; branch file hashed identically on two fetches; 54 of 54 files identical across two from-scratch builds. Firebase mode not tested. Two gaps remain: resume was compared on the first six positions of the order, and the file hash was taken on two fetches rather than once per attempt."),
     ("R-21", "Each of the ten cultures questions shall exist in six regional variants (East Asia, South Asia, Middle East, Africa, South America, Western). A branch shall carry only the variant for its region.", "Functional",
      "Not met as written: 4 of 10 questions (Q030, Q031, Q033, Q034) ask for a named organization and cannot be reframed; 5 (Q035–Q039) may be reframable if a subject-matter reviewer confirms the answer holds in the target region; Q032 is a scenario that can be reframed. Proposed change: regional variants only for cultures questions whose correct answer holds in the target region, confirmed in SME review; named-organization questions stay identical in every branch. Open: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East."),
     ("R-22", "The site shall store personal data only with recorded consent and only in the listed account fields. Each record shall be visible only to that candidate and administrators, and shall be deletable on request.", "Public health, safety, and welfare (privacy)",
      "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). Accounts and a consent statement aligned with ISSIP's existing consent form only if the Sponsor wants aggregate results; Sponsor to confirm."),
 ]
 TABLE1_FOOTER = "Version 2.1, Last Modified 2026-10-06"
-SPONSOR_REVIEW = ("Requirement changes to R-11, R-21 and R-22 (R-22 back to the PDR rule that the site stores no "
-                  "personal data, unless ISSIP wants aggregate results) are to be reviewed with the Sponsor; R-13 was "
-                  "changed by the team (target grade 12), which the Sponsor's permission to change any question "
-                  "(2026-09-13) already covers. "
+SPONSOR_REVIEW = ("Requirement changes to R-05, R-11, R-21 and R-22 (R-22 back to the PDR rule that the site stores no "
+                  "personal data, unless ISSIP needs to verify quiz scores or wants aggregate results) are to be "
+                  "reviewed with the Sponsor; R-13 was changed by the team (target grade 12) and is reported to the "
+                  "Sponsor for information. "
                   "[TEAM: replace with the Sponsor's response and its date (Slack or meeting notes) before submission.]")
 AI_STATEMENT = [
     ("Generative AI use", "ISSIP places no restrictions on AI use (Sponsor, ISSIP Slack, 2026-09-11) and "
-     "encouraged the team to use AI tools (ISSIP Slack, 2026-09-26). The exporter, the check script, the beta test "
-     "runs, the figures and a first draft of this report were produced with Claude (Anthropic, 2026) at "
-     "Guilherme Franca's direction; the team is responsible for the final content. Every test result in this "
+     "encouraged the team to use AI tools (ISSIP Slack, 2026-09-26). The exporter, the check scripts, the beta test "
+     "runs and their records, the privacy review, the classification of the cultures questions, the figures, the "
+     "requirements table V2.1, and the drafting and three revision rounds of this report were produced with "
+     "Claude (Anthropic) — Claude Opus 5.5 and Claude Fable 5.1 in Claude Code, with Claude Sonnet 5.5 and "
+     "Claude Opus 5.5 subagents — at Guilherme Franca's direction; an independent AI review of the draft was also "
+     "run. The team is responsible for the final content. Every test result in this "
      "report comes from the saved test records in the team repository (beta/results); planning figures (about 276 "
      "variants, 18 adaptable scenarios) come from VCRM V2.1 and the alpha prototype."),
-    ("Reference", "Anthropic. (2026, October 6). Beta prototype integration, testing and report drafting "
-     "[Generative AI chat]. Claude Opus 5.5 in Claude Code."),
+    ("Reference", "Anthropic. (2026, October 6). Beta prototype integration, testing, report drafting and revision "
+     "[Generative AI chats]. Claude Opus 5.5, Claude Fable 5.1 and Claude Sonnet 5.5 in Claude Code."),
 ]
