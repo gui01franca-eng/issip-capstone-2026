@@ -8,6 +8,11 @@ Every test result below comes from beta/results/2026-10-06-*.md. Planning figure
 PRIMARY measurement of check_site_branches.py (stem and each option scored as its own sentence).
 Revised 2026-10-06 (evening): R-13 is no longer a Sponsor question. The team (Treasurer's decision) set
 the target at grade 12 and rewrites the questions above it; Section 1.4 keeps the requirement as selected.
+Revised 2026-10-06 (night): R-22 position changed by the team (Treasurer's decision, after a teammate noted that
+ISSIP does not need candidates' results): the study guide runs without accounts by default (the routing questions
+select the version; progress and scores stay on the candidate's device). Accounts, a consent statement aligned with
+ISSIP's existing consent form, a consent time and a deletion path are needed only if ISSIP wants aggregate results,
+which the team asked the Sponsor. The T2 test of the account-based site stays in the report as what was tested.
 """
 
 TITLE = ("Exploring AI for Personalizing Multiple Choice Questions in the ISSIP Service Innovation "
@@ -62,7 +67,8 @@ NONTECH1 = [
      "practice attempt to it. At the Preliminary Design Review the team told the Sponsor that the survey collects "
      "nothing that identifies a person; the site extends that survey and does collect personal data, so the "
      "requirement and the commitment to the Sponsor have to be reconciled before any real candidate signs up "
-     "(R-22 reverses the earlier “no personal information” rule). Holding personal data without recorded consent "
+     "(the beta tested the account-based version; after the beta the team chose to run the study guide without "
+     "accounts, see Results). Holding personal data without recorded consent "
      "or a way to delete it would expose candidates and ISSIP, a volunteer-run nonprofit whose reputation rests "
      "on trust, and privacy rules such as the EU General Data Protection Regulation may apply to some "
      "candidates. The NSPE Code of Ethics asks engineers to “hold paramount the safety, health, and welfare of "
@@ -141,8 +147,9 @@ PLAN = [
      "and a Chromium browser; the team's requirements table (VCRM V2.0). Cost: $0; no AI spending. Not used yet: a "
      "Firebase project and the Firebase emulator, which needs Java and the Firebase command-line tools."),
     ("Responsibilities", "Guilherme built the integration and ran the tests and analyses in this report, with "
-     "Claude (see the AI statement). Next steps: Ittehad (site owner) — consent text, consent time, deletion "
-     "path, Firestore emulator tests; Samridhi — Sponsor review of the requirement changes; Michael — schedule "
+     "Claude (see the AI statement). Next steps: Ittehad (site owner) — the no-account flow (progress kept in the "
+     "browser); consent text, consent time, deletion path and Firestore emulator tests only if the Sponsor wants "
+     "aggregate results; Samridhi — Sponsor review of the requirement changes; Michael — schedule "
      "and the Critical Design Review (CDR) demonstration; Guilherme — generator, exporter and checks."),
 ]
 RESULTS = [
@@ -167,7 +174,11 @@ RESULTS = [
      "profile; there is no deletion path for a candidate or an administrator other than the Firebase console; "
      "and the consent text is still marked as a draft for ISSIP and the Advisor to confirm. The Firestore rules "
      "were reviewed, not executed, because no Firebase project or emulator is set up yet; in that static review "
-     "all six properties tested are present in the rules."),
+     "all six properties tested are present in the rules. After the beta, the team decided to run the study "
+     "guide without accounts by default: the three routing questions select the version and progress and scores "
+     "stay on the candidate's device, as ISSIP's own HTML quiz does and as the team told the Sponsor at the PDR. "
+     "Accounts, the consent statement and a deletion path are needed only if ISSIP wants aggregate results, "
+     "which the team has asked the Sponsor."),
     (None, "R-13, Readability: not met by the Sponsor's bank itself. The team's implementation of the "
      "Flesch-Kincaid grade formula (not the textstat package that the VCRM names) scores the stem and each answer "
      "option as its own sentence: mean grade 14.8 (median 14.6, range 7.2 to 24.4); 92 of 100 questions are above "
@@ -200,9 +211,12 @@ RESULTS = [
      "in the target region, confirmed in subject-matter review; that named-organization questions stay identical "
      "in every branch; and that R-05 be changed to match. The alternatives are geographic framing of adaptable "
      "scenarios, or region-specific questions supplied by ISSIP."),
-    (None, "(2) Accounts against privacy: accounts let ISSIP track progress and analyse questions, but the team told the "
-     "Sponsor no personal data would be collected. The team proposes to keep accounts only with an approved consent "
-     "text, a recorded consent time and a deletion path, and will ask the Advisor whether IRB review applies."),
+    (None, "(2) Accounts against privacy: accounts give cross-device resume and would let ISSIP see results, but "
+     "the team told the Sponsor no personal data would be collected, and the Sponsor frames the quiz as a "
+     "candidate's self-check (ISSIP's own quiz shows the score on screen and sends nothing). The team chose no "
+     "accounts by default and asked the Sponsor whether ISSIP wants anything beyond a candidate's own feedback; "
+     "if it does, accounts return with a consent statement aligned with ISSIP's existing consent form, a "
+     "recorded consent time and a deletion path."),
     (None, "(3) Readability against reviewer capacity and answer-key risk: a grade-10 target would mean rewriting "
      "almost the whole bank (92 of 100 questions), which multiplies the variants ISSIP's volunteers must review "
      "(R-08) and puts the answer key at risk (R-11). The team chose grade 12 as the target: about 80 questions "
@@ -231,9 +245,9 @@ IMPACT = [
      "must confirm the number of adaptable "
      "scenarios: R-05 needs at least 20 adaptable scenarios or attached resources per persona or stage pair, and "
      "can also be met with persona-matched resources."),
-    (None, "Before any real candidate uses the site, the consent time "
-     "must be recorded, a deletion path added, the consent text approved, server-side consent checks added for "
-     "attempts and Firebase login accounts, and the security rules tested in the Firebase emulator. One design "
+    (None, "The next prototype drops accounts: progress and scores stay in the candidate's browser, so the "
+     "consent time, deletion path, server-side consent checks and Firebase emulator tests are needed only if "
+     "the Sponsor asks for aggregate results. One design "
      "decision is open: the site re-randomizes question order on every attempt, so the generator's "
      "persona-specific question ordering never reaches a candidate; the team will either drop that technique or "
      "have the site keep the stored order."),
@@ -264,13 +278,13 @@ TABLE1 = [
     ("R-21", "Each of the ten cultures questions shall exist in six regional variants (East Asia, South Asia, Middle East, Africa, South America, Western). A branch shall carry only the variant for its region.", "Functional",
      "Not met as written: 4 of 10 questions (Q030, Q031, Q033, Q034) ask for a named organization and cannot be reframed; 5 (Q035–Q039) may be reframable if a subject-matter reviewer confirms the answer holds in the target region; Q032 is a scenario that can be reframed. Proposed change: regional variants only for cultures questions whose correct answer holds in the target region, confirmed in SME review; named-organization questions stay identical in every branch. Open: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East."),
     ("R-22", "The site shall store personal data only with recorded consent and only in the listed account fields. Each record shall be visible only to that candidate and administrators, and shall be deletable on request.", "Public health, safety, and welfare (privacy)",
-     "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: R-22 names its field list (name, email, organization, country, persona, career stage, region, consent record, created and updated times) and says whether attempt data is covered. Reverses the earlier “no personal information” rule."),
+     "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). Accounts and a consent statement aligned with ISSIP's existing consent form only if the Sponsor wants aggregate results; Sponsor to confirm."),
 ]
 TABLE1_FOOTER = "Version 2.1, Last Modified 2026-10-06"
-SPONSOR_REVIEW = ("Requirement changes to R-11, R-21 and R-22 (R-22 reverses the PDR rule that the survey "
-                  "collects no personal information) are to be reviewed with the Sponsor; R-13 was changed by the "
-                  "team (target grade 12), which the Sponsor's permission to change any question (2026-09-13) "
-                  "already covers. "
+SPONSOR_REVIEW = ("Requirement changes to R-11, R-21 and R-22 (R-22 back to the PDR rule that the site stores no "
+                  "personal data, unless ISSIP wants aggregate results) are to be reviewed with the Sponsor; R-13 was "
+                  "changed by the team (target grade 12), which the Sponsor's permission to change any question "
+                  "(2026-09-13) already covers. "
                   "[TEAM: replace with the Sponsor's response and its date (Slack or meeting notes) before submission.]")
 AI_STATEMENT = [
     ("Generative AI use", "ISSIP places no restrictions on AI use (Sponsor, ISSIP Slack, 2026-09-11) and "

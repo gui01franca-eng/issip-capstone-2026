@@ -5,6 +5,9 @@ direction of Guilherme Franca. See 09 Repo/AI-USE.md. Existing notes are kept; b
 One V2.0 note is corrected (R-13: the Slack record does not show a grade-12 cap from the Sponsor).
 R-13 itself is changed (2026-10-06, team decision): the description now reads grade 12 or below; the change is
 recorded in the Notes, not in the description.
+R-22 position (2026-10-06 night, team decision): no accounts by default, back to the PDR rule that the site stores no
+personal data; accounts, a consent statement, consent time and a deletion path only if the Sponsor wants aggregate
+results. The R-22 note, Status and open item (1) carry it; the V2.0 R-22 note is kept as written.
 Usage: python make_vcrm_v21.py <V2.0.xlsx> <out.xlsx>
 """
 import shutil
@@ -58,7 +61,8 @@ notes = {
             "except the Firebase console; the consent text is still a draft. "
             "Static rules review: all six properties are present in the rules (users create requires consent.accepted == true). Rules reviewed, not executed. "
             "The test was changed from the V2.0 emulator tests to a static review, so the V2.0 criterion (4 of 4 rule tests pass; deletion leaves no user or attempt documents) is not yet met. "
-            "PROPOSED CHANGE: R-22 names its field list (name, email, organization, country, persona, career stage, region, consent record, created and updated times) and says whether attempt data is covered.",
+            "PROPOSED CHANGE: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). "
+            "Accounts and a consent statement aligned with ISSIP's existing consent form only if the Sponsor wants aggregate results; Sponsor to confirm.",
 }
 # Results (column H) and Status (column I) for the rows tested in the beta; the other rows stay "Pending".
 GREEN, YELLOW, RED = "C6EFCE", "FFEB9C", "FFC7CE"
@@ -137,19 +141,26 @@ if assigned != 23:
     raise SystemExit(f"expected 23 owners, assigned {assigned}")
 
 OLD_TAIL = "Results and Status will be filled in after testing."
+# R-22 (team decision, 2026-10-06 night): no accounts by default, so V2.0's open item (1) is restated.
+OLD_ITEM1 = "(1) R-22 privacy: the account-based site reverses the earlier no-personal-data requirement."
+NEW_ITEM1 = ("(1) R-22: after the beta the team returns to the no-personal-data rule (no accounts) unless the Sponsor "
+             "wants aggregate results; Sponsor to confirm.")
 for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
     v = str(row[0].value or "")
     if v.startswith("Open items"):
         if OLD_TAIL not in v:
             raise SystemExit("Open items row changed: check the tail sentence")
-        v = v.replace(OLD_TAIL, "Results and Status are filled in for the rows tested in the beta (PASS, PARTIAL or FAIL (beta)); untested rows stay Pending.")
+        if OLD_ITEM1 not in v:
+            raise SystemExit("Open items row changed: check item (1)")
+        v = v.replace(OLD_ITEM1, NEW_ITEM1)
+        v = v.replace(OLD_TAIL,"Results and Status are filled in for the rows tested in the beta (PASS, PARTIAL or FAIL (beta)); untested rows stay Pending.")
         row[0].value = v + (" Added by the beta (2026-10-06): (9) R-21 conflicts with R-11 for the 4 cultures questions that ask for a named organization "
                             "and is uncertain for 5 more (SME review); only Q032 is clearly reframable. "
                             "(10) R-13: the team changed the target from grade 10 to grade 12 (2026-10-06); the bank as supplied does not meet it "
                             "(80 of 100 questions above grade 12), and about 80 rewrites are planned, each SME-reviewed (R-08) with the answer unchanged (R-11). "
                             "(11) The site reshuffles every attempt, so the generator's "
                             "persona-specific question ordering (dimension blocks) never reaches a candidate: keep the shuffle or honour the file order? "
-                            "(12) R-22: record consent time in every backend, define the field list and the deletion-request path, and add server-side consent checks for attempts and login accounts. "
+                            "(12) R-22, only if the Sponsor wants aggregate results (accounts return): record consent time in every backend, define the field list and the deletion-request path, and add server-side consent checks for attempts and login accounts. "
                             "(13) R-21 region groupings: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East.")
     if v.startswith("Team ISSIP"):
         row[0].value = ("Team ISSIP | EDSGN 460W-013 | Fall 2026 | Version 2.1 | Last modified 2026-10-06 | "

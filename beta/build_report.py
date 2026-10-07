@@ -173,6 +173,7 @@ for label, text in C.IMPACT:
     a = labeled(a, label, text)._p
 cap = new_par_after(a, style="Caption")
 cap.add_run(C.TABLE1_CAPTION)
+cap.paragraph_format.keep_with_next = True  # the caption sits above the table: never leave it alone at a page end
 a = cap._p
 
 # requirements table: header row from the template, one row per item
