@@ -3,6 +3,8 @@
 AI-generated: written with Claude (Anthropic, Claude Opus 5.5 via Claude Code) on 2026-10-06 at the
 direction of Guilherme Franca. See 09 Repo/AI-USE.md. Existing notes are kept; beta text is appended.
 One V2.0 note is corrected (R-13: the Slack record does not show a grade-12 cap from the Sponsor).
+R-13 itself is changed (2026-10-06, team decision): the description now reads grade 12 or below; the change is
+recorded in the Notes, not in the description.
 Usage: python make_vcrm_v21.py <V2.0.xlsx> <out.xlsx>
 """
 import shutil
@@ -35,13 +37,9 @@ notes = {
     "R-11": BETA + "PARTLY verified: the single answer key is identical in all 54 branches (0 answer-letter and 0 option-text mismatches; the exporter builds one key for the bank). "
             "No personalized variant exists yet (0 differing stems in 1,431 pairs), so the competency clause, which the V2.0 procedure tests by inspecting the R-09 log, is untested.",
     "R-12": BETA + "partially verified: 54 of 54 files decode as strict UTF-8; 0 replacement characters in the bank. Multi-browser and phone rendering not yet run.",
-    "R-13": BETA + "FAILS on the Sponsor's bank itself. Mean Flesch-Kincaid grade 14.8, 92 of 100 above grade 10, 80 above grade 12 "
-            "(stem and each answer option scored as its own sentence; 16.1, 97 and 91 if the stem and options are scored as one passage). "
-            "Computed with the team's own implementation of the formula, not textstat as the procedure names. "
-            "Correction to the V2.0 note: the Slack record of 9/11 shows the Sponsor calling reading-level adaptation 'a good example of how AI "
-            "can be used for personalization to grade-level'; it does not show a grade-12 cap. "
-            "Rewriting most of the bank would multiply the review load (R-08) and put the answer key at risk (R-11). "
-            "PROPOSED CHANGE for Sponsor review: an AI-rewritten variant shall not raise the reading grade of its original.",
+    "R-13": BETA + "changed by the team from grade 10 to grade 12 or below (the Sponsor allowed changing any question, 2026-09-13). "
+            "Not met yet on the bank: mean grade 14.8, 80 of 100 above grade 12 (primary scoring; 16.1 / 91 if scored as one passage); "
+            "20 of 100 at or below 12. The team rewrites the questions above 12, each SME-reviewed (R-08) with the answer unchanged (R-11).",
     "R-16": BETA + "verified by test: 54 of 54 branches contain exactly the bank's Q001-Q100.",
     "R-20": BETA + "verified by test in the site (demo mode): 10 of 10 attempts on one profile recorded the same branch ID and version, with 10 distinct orders; "
             "the branch file hashed identically on two fetches (the hash was not taken once per attempt); save, full page reload and resume restored "
@@ -78,6 +76,10 @@ results = {
     "R-22": ("Consent gate works; 9 further attempt fields; no deletion path", "PARTIAL (beta)", YELLOW),
 }
 yellow = PatternFill("solid", fgColor="FFF2CC")
+FLAG_WORDS = ("PROPOSED CHANGE", "NOT met", "Not met", "FAILS")  # notes that carry a change or an unmet result get the yellow fill
+# R-13 (decision of the team Treasurer, 2026-10-06): the target is grade 12, set by the team, not a Sponsor question.
+R13_OLD_DESC = "Question and resource text shall be readable at a US grade 10 reading level or below."
+R13_NEW_DESC = "Question and resource text shall be readable at a US grade 12 reading level or below."
 hit = set()
 for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
     rid = str(row[0].value or "").strip()
@@ -90,8 +92,11 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
             if fixed == old:
                 raise SystemExit("R-13 V2.0 note changed: check the correction")
             old = fixed
+            if str(row[1].value or "").strip() != R13_OLD_DESC:
+                raise SystemExit("R-13 V2.0 description changed: check the new text")
+            row[1].value = R13_NEW_DESC  # value only; the cell keeps its V2.0 style
         cell.value = (old + "\n" if old else "") + notes[rid]
-        if "PROPOSED CHANGE" in notes[rid] or "NOT met" in notes[rid] or "FAILS" in notes[rid]:
+        if any(w in notes[rid] for w in FLAG_WORDS):
             cell.fill = yellow
         text, status, color = results[rid]
         row[7].value = text
@@ -140,12 +145,14 @@ for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
         v = v.replace(OLD_TAIL, "Results and Status are filled in for the rows tested in the beta (PASS, PARTIAL or FAIL (beta)); untested rows stay Pending.")
         row[0].value = v + (" Added by the beta (2026-10-06): (9) R-21 conflicts with R-11 for the 4 cultures questions that ask for a named organization "
                             "and is uncertain for 5 more (SME review); only Q032 is clearly reframable. "
-                            "(10) R-13 fails on the bank as supplied. (11) The site reshuffles every attempt, so the generator's "
+                            "(10) R-13: the team changed the target from grade 10 to grade 12 (2026-10-06); the bank as supplied does not meet it "
+                            "(80 of 100 questions above grade 12), and about 80 rewrites are planned, each SME-reviewed (R-08) with the answer unchanged (R-11). "
+                            "(11) The site reshuffles every attempt, so the generator's "
                             "persona-specific question ordering (dimension blocks) never reaches a candidate: keep the shuffle or honour the file order? "
                             "(12) R-22: record consent time in every backend, define the field list and the deletion-request path, and add server-side consent checks for attempts and login accounts. "
                             "(13) R-21 region groupings: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East.")
     if v.startswith("Team ISSIP"):
         row[0].value = ("Team ISSIP | EDSGN 460W-013 | Fall 2026 | Version 2.1 | Last modified 2026-10-06 | "
-                        "Verification plan approved: pending (Sponsor review of R-11, R-13, R-21, R-22) | Requirements owner: Ittehad Hasnat Sian")
+                        "Verification plan approved: pending (Sponsor review of R-11, R-21, R-22) | Requirements owner: Ittehad Hasnat Sian")
 wb.save(dst)
 print("updated", sorted(hit), "->", dst)

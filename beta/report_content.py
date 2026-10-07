@@ -6,6 +6,8 @@ records in 09 Repo/beta/results. The team reviews and edits before submission. S
 Every test result below comes from beta/results/2026-10-06-*.md. Planning figures (about 276 variants,
 18 adaptable scenarios) come from VCRM V2.1 and the alpha prototype. Reading-level numbers are the
 PRIMARY measurement of check_site_branches.py (stem and each option scored as its own sentence).
+Revised 2026-10-06 (evening): R-13 is no longer a Sponsor question. The team (Treasurer's decision) set
+the target at grade 12 and rewrites the questions above it; Section 1.4 keeps the requirement as selected.
 """
 
 TITLE = ("Exploring AI for Personalizing Multiple Choice Questions in the ISSIP Service Innovation "
@@ -75,7 +77,8 @@ NONTECH2 = [
      "read than to answer tests English proficiency rather than service-innovation competency, which is unfair "
      "across cultures and weakens what the certification measures. The SOW set grade 10 to support non-native "
      "readers. On 2026-09-11 the Sponsor called reading-level adaptation “a good example of how AI can be used "
-     "for personalization to grade-level”. The key priority is quality, meaning fairness to candidates."),
+     "for personalization to grade-level”. The key priority is quality, meaning fairness to candidates. After the "
+     "beta, the team set the target at grade 12 (see Results)."),
     ("Question or assumption", "We assumed that the Sponsor's question bank is already close to grade 10, so that "
      "only the rewritten variants would need attention. Is that true?"),
 ]
@@ -168,9 +171,12 @@ RESULTS = [
     (None, "R-13, Readability: not met by the Sponsor's bank itself. The team's implementation of the "
      "Flesch-Kincaid grade formula (not the textstat package that the VCRM names) scores the stem and each answer "
      "option as its own sentence: mean grade 14.8 (median 14.6, range 7.2 to 24.4); 92 of 100 questions are above "
-     "grade 10 and 80 are above grade 12. The result is sensitive to how the options are segmented: if the stem and "
-     "options are scored as one passage, the mean is 16.1 (97 above grade 10, 91 above grade 12). The target is "
-     "not met under either scoring."),
+     "grade 10 and 80 are above grade 12. Only 20 of 100 questions are at grade 12 or below. The result is "
+     "sensitive to how the options are segmented: if the stem and options are scored as one passage, the mean is "
+     "16.1 (97 above grade 10, 91 above grade 12). The target is not met under either scoring. The team changed "
+     "R-13 to grade 12 or below and will rewrite the questions above it (about 80), each rewrite reviewed by "
+     "ISSIP's subject-matter experts (R-08) with the correct answer and the competency unchanged (R-11); the "
+     "Sponsor allowed the team to change any question (2026-09-13)."),
     (None, "R-21, Regional variants: the team read all ten cultures questions "
      "(beta/results/2026-10-06-r21-cultures-inspection.md). 4 of the 10 (Q030 Fraunhofer, Q031 JST, Q033 and Q034 "
      "El Sistema) ask for a named organization and cannot be reframed without changing the answer. 5 (Q035–Q039) "
@@ -197,12 +203,12 @@ RESULTS = [
     (None, "(2) Accounts against privacy: accounts let ISSIP track progress and analyse questions, but the team told the "
      "Sponsor no personal data would be collected. The team proposes to keep accounts only with an approved consent "
      "text, a recorded consent time and a deletion path, and will ask the Advisor whether IRB review applies."),
-    (None, "(3) Readability against reviewer capacity and answer-key risk: with 92 of 100 questions above grade 10, "
-     "bringing the bank to grade 10 would mean rewriting most of it, which multiplies the variants ISSIP's "
-     "volunteers must review (R-08) and puts the answer key at risk (R-11). The Sponsor wants grade-level "
-     "adaptation illustrated in the whitepaper and in one or more personas (2026-09-11). The team proposes to "
-     "change R-13 so that a rewritten variant may not raise the reading grade of its original, and to demonstrate "
-     "grade-level rewriting in one persona."),
+    (None, "(3) Readability against reviewer capacity and answer-key risk: a grade-10 target would mean rewriting "
+     "almost the whole bank (92 of 100 questions), which multiplies the variants ISSIP's volunteers must review "
+     "(R-08) and puts the answer key at risk (R-11). The team chose grade 12 as the target: about 80 questions "
+     "still need rewriting, each under subject-matter review with the answer unchanged. Grade-level adaptation "
+     "below grade 12 remains available as a personalization for one persona, as the Sponsor suggested on "
+     "2026-09-11."),
     ("Visualization", "Figure 2 shows the beta running with the Sponsor's questions; Figures 3 and 4 show the "
      "measurements behind R-13 and R-06."),
 ]
@@ -220,7 +226,9 @@ IMPACT = [
      "VCRM plans about 276 variants (24 adaptable scenarios × 9 persona-stage versions + 60 regional). The "
      "heuristic labels 18 adaptable scenarios outside the cultures set, which gives 222 (162 + 60). If regional "
      "variants cover only the cultures questions whose answer holds (1 to 6 of 10), the regional share falls from "
-     "60 to 6–36, so about 168–198 variants in total. The first labeling run must confirm the number of adaptable "
+     "60 to 6–36, so about 168–198 variants in total. The R-13 rewrites add about 80 base-question revisions to "
+     "the review load; because every branch shares the base text, each is reviewed once. The first labeling run "
+     "must confirm the number of adaptable "
      "scenarios: R-05 needs at least 20 adaptable scenarios or attached resources per persona or stage pair, and "
      "can also be met with persona-matched resources."),
     (None, "Before any real candidate uses the site, the consent time "
@@ -247,8 +255,8 @@ TABLE1 = [
      "Partly verified: the single answer key is identical in all 54 branches (0 mismatches). No personalized variant exists yet, so the competency clause is untested."),
     ("R-12", "Branch files shall be UTF-8 encoded. Dates, currency and units shall be written in internationally unambiguous form. Non-Latin and right-to-left text shall display correctly.", "Global",
      "Partly verified: 54 of 54 files decode as strict UTF-8 and the bank has 0 replacement characters. Rendering in three browsers and on a phone has not been run."),
-    ("R-13", "Question and resource text shall be readable at a US grade 10 reading level or below.", "Cultural, social",
-     "Not met by the bank: mean grade 14.8, 92 of 100 questions above grade 10 and 80 above grade 12 (stem and each option scored as sentences; mean 16.1 if scored as one passage). Proposed change: a rewritten variant shall not raise the reading grade of its original."),
+    ("R-13", "Question and resource text shall be readable at a US grade 12 reading level or below.", "Cultural, social",
+     "Changed by the team from grade 10 to grade 12 after the beta. Not met yet: mean grade 14.8; 80 of 100 questions above grade 12 (stem and each option scored as sentences; mean 16.1 if scored as one passage). The team rewrites the questions above 12, SME-reviewed (R-08), answers unchanged (R-11)."),
     ("R-16", "Branches shall contain only questions supplied by ISSIP.", "Constraint",
      "Verified by test: 54 of 54 branches hold exactly Q001–Q100."),
     ("R-20", "The same profile (persona, career stage, region) shall always route to the same branch with identical content; only question order shall change between attempts.", "Reliability",
@@ -259,8 +267,10 @@ TABLE1 = [
      "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: R-22 names its field list (name, email, organization, country, persona, career stage, region, consent record, created and updated times) and says whether attempt data is covered. Reverses the earlier “no personal information” rule."),
 ]
 TABLE1_FOOTER = "Version 2.1, Last Modified 2026-10-06"
-SPONSOR_REVIEW = ("Requirement changes to R-11, R-13, R-21 and R-22 (R-22 reverses the PDR rule that the survey "
-                  "collects no personal information) are to be reviewed with the Sponsor. "
+SPONSOR_REVIEW = ("Requirement changes to R-11, R-21 and R-22 (R-22 reverses the PDR rule that the survey "
+                  "collects no personal information) are to be reviewed with the Sponsor; R-13 was changed by the "
+                  "team (target grade 12), which the Sponsor's permission to change any question (2026-09-13) "
+                  "already covers. "
                   "[TEAM: replace with the Sponsor's response and its date (Slack or meeting notes) before submission.]")
 AI_STATEMENT = [
     ("Generative AI use", "ISSIP places no restrictions on AI use (Sponsor, ISSIP Slack, 2026-09-11) and "

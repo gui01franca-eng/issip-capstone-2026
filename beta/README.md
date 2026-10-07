@@ -13,7 +13,7 @@ AI-assisted: built and tested with Claude at Guilherme Franca's direction. See `
 |---|---|
 | `site/` | the candidate site (demo backend). `js/config.js` carries the six T6 dimension labels instead of the placeholder tags. `data/branches/` is empty in git: see below. |
 | `results/` | the test records the Beta report cites: browser tests (R-20, R-22), branch checks (R-01, R-03, R-05, R-06, R-11, R-12, R-13, R-16, R-20), validator output, the privacy audit, the R-21 cultures-question inspection, and the independent review ledger with its dispositions. |
-| `deliverables/` | the Beta Prototype Report draft (docx + pdf) and the requirements table V2.1 (beta results, proposed test owners, proposed changes to R-05, R-11, R-13, R-21, R-22). |
+| `deliverables/` | the Beta Prototype Report draft (docx + pdf) and the requirements table V2.1 (beta results, proposed test owners, proposed changes to R-05, R-11, R-21, R-22; R-13 changed by the team to grade 12 or below). |
 | `figures/`, `screens/` | the report's figures and site screenshots (`make_figures.py` regenerates the charts). |
 | `check_site_branches.py` | the branch checks; prints a markdown report. |
 | `make_vcrm_v21.py`, `build_report.py`, `report_content.py` | build the requirements table and the report from the CoE template. |

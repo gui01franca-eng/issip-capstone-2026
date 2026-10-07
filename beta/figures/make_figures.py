@@ -256,14 +256,16 @@ def fig2():
 
     ax.axvline(10, color=GREEN, lw=2.0, ls=(0, (5, 3)), zorder=3)
     ax.axvline(12, color=VERM, lw=2.0, ls=(0, (5, 3)), zorder=3)
-    lab10 = ax.text(9.8, ymax * 0.965, "R-13 target" "\n" "≤ 10", ha="right", va="top", color=GREEN,
+    # 2026-10-06: the team set R-13 at grade 12 after the beta; the SOW V23 grade-10 target stays on the chart
+    lab10 = ax.text(9.8, ymax * 0.965, "SOW V23 target" "\n" "≤ 10", ha="right", va="top", color=GREEN,
                     fontsize=10.5, fontweight="bold", linespacing=1.25)
-    lab12 = ax.text(12.25, ymax * 0.965, "Grade 12", ha="left", va="top", color=VERM,
+    lab12 = ax.text(12.25, ymax * 0.965, "Team target ≤ 12 (V2.1)", ha="left", va="top", color=VERM,
                     fontsize=10.5, fontweight="bold")
-    # mean
+    # mean: its line stops at its own label so the longer target labels above it stay clear
     m = stats["mean"]
-    ax.axvline(m, color=INK, lw=1.6, zorder=3)
-    ann = ax.annotate(f"Mean {m:.1f}", xy=(m, ymax * 0.80), xytext=(m + 2.2, ymax * 0.80), ha="left", va="center",
+    MEAN_TOP = 0.80
+    ax.axvline(m, ymax=MEAN_TOP, color=INK, lw=1.6, zorder=3)
+    ann = ax.annotate(f"Mean {m:.1f}", xy=(m, ymax * MEAN_TOP), xytext=(m + 2.2, ymax * MEAN_TOP), ha="left", va="center",
                       fontsize=10.5, fontweight="bold", color=INK,
                       arrowprops=dict(arrowstyle="-", color=INK, lw=1.0, shrinkA=2, shrinkB=0))
     info = ax.text(0.985, 0.60, f"{stats['above10']} of 100 questions above grade 10\n"
@@ -285,6 +287,14 @@ def fig2():
     for i in range(len(texts)):
         for j in range(i + 1, len(texts)):
             assert not texts[i].overlaps(texts[j]), (i, j)
+    # no label may sit on a vertical line: the two target lines run the full height, the mean line
+    # stops at MEAN_TOP of the axes height (the target labels must start above it)
+    for t in (lab10, lab12):
+        bb = t.get_window_extent(r)
+        for lx, top_frac in ((10, 1.0), (12, 1.0), (m, MEAN_TOP)):
+            px = ax.transData.transform((lx, 0))[0]
+            line_top = box.y0 + top_frac * box.height
+            assert not (bb.x0 - 2 < px < bb.x1 + 2 and bb.y0 < line_top), (t.get_text(), lx)
     return save(fig, "fig2-readability.png"), counts
 
 
