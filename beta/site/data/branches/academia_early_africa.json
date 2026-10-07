@@ -1,0 +1,1822 @@
+{
+  "branch_id": "academia_early_africa",
+  "persona": "academia",
+  "career_stage": "early",
+  "region": "africa",
+  "version": "beta-2",
+  "content_sha": "d13a3a1c902706776265906ea6076d66b056df76226d9accd19d67c1ca6ffbf3",
+  "generated": {
+    "exporter": "site-export/2",
+    "bank_sha": "eb08b66c980411e42cc8530f47467d2a9727a69b3989ac89a4f014656ef6897e",
+    "key_sha": "dfd12834e8ead05da2456e10ba8c2b075521064a88ca9f82237c47124876777b",
+    "key_inputs": {
+      "bank_sha": "eb08b66c980411e42cc8530f47467d2a9727a69b3989ac89a4f014656ef6897e",
+      "exporter": "site-export/2",
+      "seed": 0
+    },
+    "variants_used": 0,
+    "note": "Beta build. Stems are the Sponsor's original text unless source != original; any AI-rewritten stem must be SME-approved (R-08/R-09) before delivery."
+  },
+  "questions": [
+    {
+      "id": "Q002",
+      "dimension": "disciplines",
+      "subtopic": "Marketing",
+      "stem": "Which of the following actions demonstrates the core discipline of marketing during the design phase of a new business-to-business (B2B) service innovation?",
+      "options": {
+        "A": "Deploying multi-channel messaging frameworks to build immediate brand equity among secondary user personas before the service goes live.",
+        "B": "Formulating dynamic pricing models that automatically calculate client service fees based on real-time capacity and resource constraints.",
+        "C": "Designing structural incentives that encourage clients to actively contribute their own data and expertise to maximize the final outcomes of the service.",
+        "D": "Mapping internal front-line workflows to eliminate operational delivery variances and minimize human error across distinct service channels."
+      },
+      "answer": "C",
+      "explanation": "Marketing as education shapes customer behavior through incentives to act (see Coursera https://www.coursera.org/learn/service-marketing-relationship-strategies)",
+      "resource_url": "https://www.coursera.org/learn/service-marketing-relationship-strategies",
+      "source": "original",
+      "review_status": "",
+      "qhash": "23df08328d72100d"
+    },
+    {
+      "id": "Q001",
+      "dimension": "disciplines",
+      "subtopic": "Design",
+      "stem": "A department is experiencing delays in delivering monthly reports. During the kickoff meeting, several team members immediately propose automating templates, adopting new analytics tools, or reorganizing responsibilities. As the person facilitating the session, what is the most appropriate first step?",
+      "options": {
+        "A": "Recommend an approach that has worked in another context to give the team a familiar starting point and reduce uncertainty.",
+        "B": "Invite participants to explain the reasoning behind their ideas so the group can understand the basis for each proposed direction.",
+        "C": "Have the group outline the current reporting process to clarify how work currently flows and where issues may be occurring before considering any changes.",
+        "D": "Organize the suggestions already offered into categories such as effort, cost, and timing to help the group compare possible directions."
+      },
+      "answer": "C",
+      "explanation": "Don't jump to solutions, before understanding the problems (see Coursera https://www.coursera.org/articles/service-design)",
+      "resource_url": "https://www.coursera.org/articles/service-design",
+      "source": "original",
+      "review_status": "",
+      "qhash": "573502063fe960f0"
+    },
+    {
+      "id": "Q015",
+      "dimension": "disciplines",
+      "subtopic": "Marketing",
+      "stem": "Marketing: Ray Fisk became an ISSIP Fellow in 2023. What is the name of service-focussed marketing professional association started by Ray Fisk in 1993?",
+      "options": {
+        "A": "ServSIG",
+        "B": "ServCollab",
+        "C": "INFORMS",
+        "D": "IEEE"
+      },
+      "answer": "A",
+      "explanation": "ServSIG (reference: https://www.servsig.org/wordpress/history/) (see Coursera https://www.coursera.org/learn/service-marketing-relationship-strategies)",
+      "resource_url": "https://www.servsig.org/wordpress/history/",
+      "source": "original",
+      "review_status": "",
+      "qhash": "a3f2fe25b3ba1f17"
+    },
+    {
+      "id": "Q011",
+      "dimension": "disciplines",
+      "subtopic": "GameTheory",
+      "stem": "A regional health network is piloting a shared appointment scheduling service that depends on clinics reporting their available capacity. Several clinics have begun under reporting slots to avoid receiving more new patients, which shifts load onto other clinics and reduces overall system performance. Leadership asks you to recommend the next step. Which action is most likely to produce a stable improvement in how clinics report capacity and in the performance of the shared system?",
+      "options": {
+        "A": "Require clinics to report all available slots and conduct periodic reviews to identify and address under reporting.",
+        "B": "Adjust how new and overflow appointments are assigned so that clinics’ future patient load depends on the capacity they report, making it more attractive to report accurately.",
+        "C": "Increase promotion of the shared scheduling service so that more patients use it and clinics see greater benefit from participating fully.",
+        "D": "Provide a series of meetings and guidance for clinic managers on how accurate reporting supports the goals of the shared scheduling service."
+      },
+      "answer": "B",
+      "explanation": "Not sure any game theory rule applies here (See Coursera https://www.coursera.org/learn/game-theory-1)",
+      "resource_url": "https://www.coursera.org/learn/game-theory-1",
+      "source": "original",
+      "review_status": "",
+      "qhash": "5528a4fded3e8bca"
+    },
+    {
+      "id": "Q014",
+      "dimension": "disciplines",
+      "subtopic": "ServiceScience",
+      "stem": "What are the six areas of knowledge in the ISSIP T6-Model of T-shaped Skills?",
+      "options": {
+        "A": "ISSIP prefers the Pi-shaped model (breadth and depth in two areas), not the T-shaped model of skills",
+        "B": "ISSIP does not have a T6-Model, only a T2-model of disciplines and systems (also known as industry sectors)",
+        "C": "The six areas of knowledge are disciplines, systems, cultures, technnologies, practices, mindsets",
+        "D": "ISSIP does not have a T6-Model, only a T3-models of disciplines, systems, and cultures (also known as geographies and national language groups)"
+      },
+      "answer": "C",
+      "explanation": "The original T2 model (disciplines and systems)  is still most often referenced, but based on an ISSIP-NSF workshop in 1998 with whitepaper a T6-Model was introduced. (See Coursera https://www.coursera.org/learn/futures-thinking)",
+      "resource_url": "https://www.coursera.org/learn/futures-thinking",
+      "source": "original",
+      "review_status": "",
+      "qhash": "d06ff748b6315cec"
+    },
+    {
+      "id": "Q016",
+      "dimension": "disciplines",
+      "subtopic": "OperationsResearch",
+      "stem": "Operations Research:  Richard Larson became an ISSIP Fellow in 2023. What is the name of the operations research professional association for which Richard Larson was President in 2005, and which also has an active service science subsection and journal?",
+      "options": {
+        "A": "ACM",
+        "B": "IEEE",
+        "C": "POMS",
+        "D": "INFORMS"
+      },
+      "answer": "D",
+      "explanation": "INFORMS (reference: https://pubsonline.informs.org/editorscut/informs-25-anniversary/presidents)  (see Coursera https://www.coursera.org/learn/research-humanitarian)",
+      "resource_url": "https://pubsonline.informs.org/editorscut/informs-25-anniversary/presidents",
+      "source": "original",
+      "review_status": "",
+      "qhash": "e19b039712976a0d"
+    },
+    {
+      "id": "Q018",
+      "dimension": "disciplines",
+      "subtopic": "ServiceScience",
+      "stem": "ISSIP Ambassadors Jim Spohrer and Paul Maglio co-founded the IBM Research - Almaden Service Research Group in 2002 and began working with industry, academic, and governments on the topic of service science.  What was the acronym and name that IBM gave to the new transdiscipline to study service systems from multiple disciplinary perspectives?",
+      "options": {
+        "A": "SREP (Service Research Education and Practice)",
+        "B": "SSME (Service Science Management and Engineering)",
+        "C": "SDPP (Service Design and Public Policy)",
+        "D": "SCED (Service Computing Engineering and Design)"
+      },
+      "answer": "B",
+      "explanation": "Service science is short for Service Science Management and Engineering (SSME) (https://www.coursera.org/specializations/engineering-project-management)",
+      "resource_url": "https://www.coursera.org/specializations/engineering-project-management",
+      "source": "original",
+      "review_status": "",
+      "qhash": "79ab74f270751cc1"
+    },
+    {
+      "id": "Q017",
+      "dimension": "disciplines",
+      "subtopic": "ServiceDesign",
+      "stem": "Design: Brigit Mager became an ISSIP Fellow in 2025. What is the name of the service design professional community co-founded by Brigit Mager in 2004? The Service Design Network (reference: https://service-design-network.org)",
+      "options": {
+        "A": "SDN",
+        "B": "ServSIG",
+        "C": "INFORMS",
+        "D": "IEEE"
+      },
+      "answer": "A",
+      "explanation": "The Service Design Network (SDN) (reference: https://service-design-network.org) (see Coursera https://www.coursera.org/articles/service-design)",
+      "resource_url": "https://service-design-network.org",
+      "source": "original",
+      "review_status": "",
+      "qhash": "2bdb92b7e1e6c522"
+    },
+    {
+      "id": "Q003",
+      "dimension": "disciplines",
+      "subtopic": "OperationsResearch",
+      "stem": "A hospital outpatient clinic wants to redesign physician scheduling to push \"doctor utilization\" as close to 100% as possible, applying the same logic a factory manager would use to maximize machine uptime on a production line. An OR-trained service innovation consultant pushes back on this target. From an operations research perspective, which explanation most accurately accounts for why driving utilization toward 100% is problematic in this service setting?",
+      "options": {
+        "A": "Primarily because scheduling at 100% utilization treats demand as a fixed average, since real arrivals fluctuate around that average, implying the real fix is more granular demand forecasting, not a lower utilization target.",
+        "B": "Primarily because near-100% scheduling concentrates demand into overtime blocks, since physician labor contracts price extra hours at a premium, eroding the cost savings the clinic was targeting.",
+        "C": "Primarily because clinics face a hard capacity ceiling near full utilization, since beyond that point Little's Law attributes rising wait time to exceeding contracted physician capacity rather than to scheduling variability.",
+        "D": "Primarily because average patient wait time grows nonlinearly as utilization approaches 100%, since there is no slack capacity left to absorb natural variability in arrival times and consultation lengths."
+      },
+      "answer": "D",
+      "explanation": "Human-centered operations considerst the human factors of  provider, customer, and other stakeholders, not just any single-measure ot be optimized (see Coursera https://www.coursera.org/learn/research-humanitarian)",
+      "resource_url": "https://www.coursera.org/learn/research-humanitarian",
+      "source": "original",
+      "review_status": "",
+      "qhash": "2d17e9203e778774"
+    },
+    {
+      "id": "Q008",
+      "dimension": "disciplines",
+      "subtopic": "ComputerScience",
+      "stem": "A team is preparing to launch a new digital service capability that generates individualized recommendations from continuously growing records of user activity. Early testing shows acceptable results under current conditions, but projected adoption and data volume are expected to increase substantially over time. Before proceeding, which question is most important to investigate from a Computer Science perspective?",
+      "options": {
+        "A": "How the solution's resource requirements and response behavior are likely to change as demand and data volume increase.",
+        "B": "How different stakeholder groups are expected to perceive the usefulness of the recommendations.",
+        "C": "How strongly the recommendations are expected to contribute to organizational performance indicators.",
+        "D": "How operational procedures may need to be revised to support the new service capability."
+      },
+      "answer": "A",
+      "explanation": "Computational resources during scaling can vary depending on algorithmic complexity if there are any architectural bottlenecks (see Courera https://www.coursera.org/specializations/introduction-computer-science-programming)",
+      "resource_url": "https://www.coursera.org/specializations/introduction-computer-science-programming",
+      "source": "original",
+      "review_status": "",
+      "qhash": "e40b98494191cea3"
+    },
+    {
+      "id": "Q004",
+      "dimension": "disciplines",
+      "subtopic": "ManagementofInformationSystems(MIS)",
+      "stem": "A service organization is reviewing information generated through customer interactions, operational activities, and employee observations. Leadership has requested recommendations for improving service performance while maintaining resource constraints. Which approach would most effectively support decision-making for service innovation?",
+      "options": {
+        "A": "Focus analysis on the information source that has historically produced the most reliable indicators of service performance and derive improvement priorities from that source.",
+        "B": "Establish common reporting structures across information sources so that future service improvement discussions are based on comparable information.",
+        "C": "Integrate information from the available sources to examine relationships among findings and evaluate which improvement opportunities are most strongly supported by the combined evidence.",
+        "D": "Identify recurring patterns within each information source separately and prioritize improvement opportunities that appear most consistently across the sources."
+      },
+      "answer": "C",
+      "explanation": "Improving operations often requires integrating factors from multiple information sources rather than over optimizing on a single factor (see Cousera https://www.coursera.org/articles/management-information-system)",
+      "resource_url": "https://www.coursera.org/articles/management-information-system",
+      "source": "original",
+      "review_status": "",
+      "qhash": "36c90d33de0a455b"
+    },
+    {
+      "id": "Q005",
+      "dimension": "disciplines",
+      "subtopic": "BehavioralSciences",
+      "stem": "An integrated healthcare network launches a preventative health portal. The onboarding workflow is structured as follows: Phase 1: The system dynamically populates the user interface with data showing that (72%) of age-matched citizens within the user's municipal district complete their annual diagnostic screenings. Phase 2: The configuration menu features a single, centralized option labeled \"Standard Care Schedule\" that automatically manages all future clinical bookings. This option is active upon account generation, though users may navigate to a secondary settings tab to deactivate it. Which combination of behavioral concepts identifies the exact psychological mechanisms leveraged in Phase 1 and Phase 2 respectively?",
+      "options": {
+        "A": "Descriptive social norms and default architecture.",
+        "B": "Injunctive social norms and active choice framing.",
+        "C": "Salience bias and friction reduction.",
+        "D": "Social proofing and sunk cost conditioning."
+      },
+      "answer": "A",
+      "explanation": "Descriptive statistics and architectural choices (see Coursera https://www.coursera.org/learn/behavior-architecture-understanding-human-behavior)",
+      "resource_url": "https://www.coursera.org/learn/behavior-architecture-understanding-human-behavior",
+      "source": "original",
+      "review_status": "",
+      "qhash": "7d3d1f79cb2ba2f4"
+    },
+    {
+      "id": "Q009",
+      "dimension": "disciplines",
+      "subtopic": "Law",
+      "stem": "An enterprise launches a multi-provider digital platform that relies on automated, real-time data exchanges among independent commercial partners. Which initiative represents the distinct responsibility of a service innovation professional specializing in the law discipline, rather than the primary function of a senior corporate technology counsel?",
+      "options": {
+        "A": "Filing structural system utility patents to protect the enterprise against proprietary software replication by platform partners.",
+        "B": "Negotiating a multi-party operational agreement that contains automated financial penalties triggered by partner data-handling failures.",
+        "C": "Authoring standardized corporate compliance disclosures that adjust to shifting regional definitions of consumer data ownership.",
+        "D": "Configuring systemic data-tagging parameters within the data pipeline to enforce continuous, rule-based permission governance."
+      },
+      "answer": "D",
+      "explanation": "Data governance has nuanced requirements that impact architectural choices in digital platforms used across multiple jurisdictions (see Coursera https://www.coursera.org/learn/property-law-and-economics)",
+      "resource_url": "https://www.coursera.org/learn/property-law-and-economics",
+      "source": "original",
+      "review_status": "",
+      "qhash": "480fcb14648b6c0c"
+    },
+    {
+      "id": "Q012",
+      "dimension": "disciplines",
+      "subtopic": "ServiceScience",
+      "stem": "What is the definition of service most often used by ISSIP community participants familiar with service science?",
+      "options": {
+        "A": "Before the 1970's most marketing scholars would have defined service as an intangible product",
+        "B": "Economists define service narrowly as an economic sector distinct from manufacturing and agriculture",
+        "C": "Service-Dominant (S-D) logic define service as the application of resources (e.g., knowledge) for the benefit of another",
+        "D": "Computer scientists define service narrowly as a modular computational capability such as a online digital service"
+      },
+      "answer": "C",
+      "explanation": "Service science is based on Service-Dominant (S-D) logic. (See Coursera https://www.coursera.org/learn/uva-darden-bizsociety)",
+      "resource_url": "https://www.coursera.org/learn/uva-darden-bizsociety",
+      "source": "original",
+      "review_status": "",
+      "qhash": "2f9f824c3a5252a9"
+    },
+    {
+      "id": "Q007",
+      "dimension": "disciplines",
+      "subtopic": "OrganizationalDevelopment",
+      "stem": "A service‑innovation team delivers inconsistent results across functions. Leadership asks a practitioner to respond. Which response is most likely to address the underlying causes of this inconsistency over time?",
+      "options": {
+        "A": "Schedule a series of energizing sessions to reinforce commitment and enthusiasm before upcoming service‑design cycles.",
+        "B": "Review and adjust how teams are organized, how decisions are made, and how responsibilities are defined across functions involved in service work.",
+        "C": "Refine the service blueprint to make cross‑channel customer pain points more visible to the teams involved.",
+        "D": "Standardize the team’s ideation templates and workshop formats so service concepts are generated in a consistent way."
+      },
+      "answer": "B",
+      "explanation": "Look for team differences that might give rise to anomalies before jumping to a solution (see Coursera https://www.coursera.org/enterprise/articles/what-is-organizational-development)",
+      "resource_url": "https://www.coursera.org/enterprise/articles/what-is-organizational-development",
+      "source": "original",
+      "review_status": "",
+      "qhash": "fa9eb20cb49bffe4"
+    },
+    {
+      "id": "Q013",
+      "dimension": "disciplines",
+      "subtopic": "ServiceScience",
+      "stem": "What are three characteristics of service innovations most often discussed by ISSIP community participants familiar with service science?",
+      "options": {
+        "A": "Capabilities (including technologies), Harms (including regulatory institutions), Education (including universities)",
+        "B": "Capabilities (including technologies), Benefits (including business models), Investors (including venture capitalists)",
+        "C": "Capabilities (including technologies), Benefits (including business models), Harms (including regulatory institutions)",
+        "D": "Benefits (including business models), Harms (including regulatory institutions), Innovators (including entrepreneurs)"
+      },
+      "answer": "C",
+      "explanation": "Service science is an emerging transdicsiplines spanning engineering, management, and the social sciences. (See Coursera https://www.coursera.org/learn/strategic-innovation-innovation-at-the-frontier)",
+      "resource_url": "https://www.coursera.org/learn/strategic-innovation-innovation-at-the-frontier",
+      "source": "original",
+      "review_status": "",
+      "qhash": "36948377bc529071"
+    },
+    {
+      "id": "Q010",
+      "dimension": "disciplines",
+      "subtopic": "PublicPolicy",
+      "stem": "A city replaced call-center triage for non-emergency health services with an AI chatbot. Wait times improved substantially. An equity audit shows that elderly residents and those without home internet —formerly 38% of users — now account for fewer than 9% of interactions. Interviews indicate many have stopped seeking non-emergency care rather than use the new system. The public health director must recommend a course of action to council under a budget freeze. Which course of action best manages the tension between the system-wide efficiency gain and the access gap?",
+      "options": {
+        "A": "Maintain the chatbot and fund phone-based navigation support for digitally excluded groups, offset by redeploying a share of the staffing savings the chatbot has generated.",
+        "B": "Suspend the chatbot and restore previous call-center staffing levels until a revised deployment plan guarantees equal access across all resident groups.",
+        "C": "Maintain the chatbot and expand access through a library tablet-lending program, funded by reallocating a share of the staffing savings to device procurement and coaching.",
+        "D": "Present council with two costed options and recommend a district-level pilot before committing to a city-wide response."
+      },
+      "answer": "A",
+      "explanation": "Equity may require different systems for different populations (see Coursera https://www.coursera.org/learn/using-public-policy-for-social-change)",
+      "resource_url": "https://www.coursera.org/learn/using-public-policy-for-social-change",
+      "source": "original",
+      "review_status": "",
+      "qhash": "548753be48c75b9c"
+    },
+    {
+      "id": "Q006",
+      "dimension": "disciplines",
+      "subtopic": "Economics",
+      "stem": "A courier firm's value-added is unchanged year-on-year in the national accounts, yet an internal report shows a new sequencing protocol raised parcels per labour-hour by 38%. Prices, headcount, and capital expenditure are all flat. A colleague says the discrepancy reflects a known limitation in how service-sector accounts are constructed. Which statement most accurately describes that limitation?",
+      "options": {
+        "A": "When a firm produces multiple services from a shared resource base, standard value-added decompositions conflate output-mix effects with efficiency gains, distorting single-service productivity benchmarks.",
+        "B": "When labour-intensive sector wages rise faster than capital-intensive ones, deflators compress recorded productivity, widening the gap between reported and actual value-added over time.",
+        "C": "Because complementary investments and network effects lag adoption, macroeconomic accounts record no gain until an innovation diffuses broadly enough to shift aggregate price and wage indices.",
+        "D": "Because service output is proxied by input volume or deflated revenue, a process change that raises physical throughput without altering prices, headcount, or capital leaves the accounting identities unchanged."
+      },
+      "answer": "D",
+      "explanation": "Heuristics must be re-evaluated frequently to better model system changes that impact input and output relationships (see Coursera https://www.coursera.org/specializations/principles-of-economics)",
+      "resource_url": "https://www.coursera.org/specializations/principles-of-economics",
+      "source": "original",
+      "review_status": "",
+      "qhash": "2b4578a59e19369c"
+    },
+    {
+      "id": "Q088",
+      "dimension": "mindsets",
+      "subtopic": "EcosystemOrchestration",
+      "stem": "A logistics director is establishing a regional cold-storage network where local trucks, warehouses, and energy hubs are highly fragmented. To maximize asset coordination across these independent entities, which structural strategy should the director prioritize?",
+      "options": {
+        "A": "Implementing an open data-sharing protocol that allows independent regional vendor networks to dynamically synchronize routing and split transaction revenues.",
+        "B": "Enforcing a strict regulatory compliance framework backed by substantial financial penalties for any third-party providers violating core operational standards.",
+        "C": "Acquiring dominant regional freight carriers to build an internally owned supply chain that keeps operational customer data entirely proprietary.",
+        "D": "Retaining a specialized global consulting firm to select a single enterprise distributor capable of managing all secondary logistics channels."
+      },
+      "answer": "A",
+      "explanation": "Aligning around open standards that are cocreated is one way to align ecosystem actors.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "ee9aab654e9113a3"
+    },
+    {
+      "id": "Q078",
+      "dimension": "mindsets",
+      "subtopic": "EthicalInnovation",
+      "stem": "An innovation team is developing a \"dynamic pricing\" service for an essential public utility. To align with an Ethical Innovation Mindset, which of the following should be their primary concern?",
+      "options": {
+        "A": "Comparing the new pricing model against the industry leader to ensure it is competitively \"market-rate.\"",
+        "B": "Automating the billing process to reduce the number of human customer service agents required.",
+        "C": "Ensuring the algorithm is optimized to maximize the utility's peak-hour revenue.",
+        "D": "Assessing if the pricing fluctuations disproportionately penalize vulnerable populations who cannot shift their usage times."
+      },
+      "answer": "D",
+      "explanation": "Consider possible harms to stakeholders",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "cf430e3193fdd2b7"
+    },
+    {
+      "id": "Q081",
+      "dimension": "mindsets",
+      "subtopic": "BlueOcean",
+      "stem": "Which of the following strategic actions best demonstrates a Blue Ocean Mindset for a team innovating a traditional hotel service?",
+      "options": {
+        "A": "Implementing a loyalty program that offers a 10% discount to match the rewards programs of major competitors.",
+        "B": "Eliminating the front desk and room service to significantly lower costs, while creating a high-energy social lounge and \"self-serve\" luxury amenities that attract a new segment of younger travelers.",
+        "C": "Hiring a celebrity chef to revamp the hotel restaurant menu to better compete with local high-end dining establishments.",
+        "D": "Installing high-end marble bathrooms and premium linens to justify a higher room rate than the local average."
+      },
+      "answer": "B",
+      "explanation": "Radical departure from the traditional cometitors are doing to compete - something new and unieue",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "40cd545ae29fa441"
+    },
+    {
+      "id": "Q080",
+      "dimension": "mindsets",
+      "subtopic": "HolisticValue",
+      "stem": "A service innovation professional adopting a holistic value mindset would evaluate the success of a new sustainable ride-sharing service based on:",
+      "options": {
+        "A": "The technical efficiency of the algorithm in matching drivers with passengers.",
+        "B": "The total number of rides completed and the quarterly revenue growth of the company.",
+        "C": "Ensuring the service is priced lower than all competitors to maximize market share.",
+        "D": "The collective impact on urban congestion, driver well-being, passenger safety, and the reduction of carbon emissions."
+      },
+      "answer": "D",
+      "explanation": "Holistic value is derived from many stakeholder perspectives",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "11f12da715f68074"
+    },
+    {
+      "id": "Q076",
+      "dimension": "mindsets",
+      "subtopic": "CocreationMindset",
+      "stem": "Which statement best reflects a Co-creation Mindset when designing a new digital banking service?",
+      "options": {
+        "A": "Conducting internal brainstorming sessions to predict which features customers will find most useful.",
+        "B": "Offering a standardized set of features to ensure every customer receives the exact same service experience.",
+        "C": "Designing a platform that allows users to customize their own dashboard and integrate third-party apps to solve their unique financial needs.",
+        "D": "Analyzing historical transaction data to push pre-determined loan offers to specific customer segments."
+      },
+      "answer": "C",
+      "explanation": "The customer becomes a partner in design, building,and operating the solution with the provider (\"with\" not \"to\")",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "f66e6c54c42ee406"
+    },
+    {
+      "id": "Q074",
+      "dimension": "mindsets",
+      "subtopic": "GrowthMindset",
+      "stem": "For a service innovation professional, which behavior most clearly demonstrates a Growth Mindset during the iterative testing phase of a new service concept?",
+      "options": {
+        "A": "Focusing exclusively on successful metrics and \"easy wins\" to demonstrate immediate ROI to stakeholders.",
+        "B": "Viewing a \"failed\" pilot as a personal lack of skill rather than a step in the experimental process",
+        "C": "Actively seeking constructive criticism and using it to refine and iterate on the service offering.",
+        "D": "Avoiding the collection of negative feedback to protect the team’s confidence in the initial concept."
+      },
+      "answer": "C",
+      "explanation": "Growth requires iterative learning, including trial-and-error learning from mistakes",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "3f309e70949aea97"
+    },
+    {
+      "id": "Q099",
+      "dimension": "mindsets",
+      "subtopic": "ResilientEngineering/Antifragility",
+      "stem": "Resilient Engineering and Antifragility in Services: When designing mission-critical technology services, why is \"Antifragility\" preferred over mere \"Robustness\"?",
+      "options": {
+        "A": "Robust systems focus on redundancy, which is the only requirement for service resilience.",
+        "B": "Antifragile systems are designed to resist any change or stress.",
+        "C": "Antifragile systems improve under stress and recover gracefully by learning from shocks.",
+        "D": "Robust systems are more expensive to build and maintain over time."
+      },
+      "answer": "C",
+      "explanation": "Stress and shocks can make antifragile systems stronger over time.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "1e6def7584117bc4"
+    },
+    {
+      "id": "Q077",
+      "dimension": "mindsets",
+      "subtopic": "Responsible",
+      "stem": "Which initiative best exemplifies a Responsible Mindset when developing a new AI-driven personal health coaching service?",
+      "options": {
+        "A": "Anonymizing user data and selling it to third-party marketing firms to subsidize the cost of the service for low-income users.",
+        "B": "Designing the interface to be highly addictive to ensure users check their health metrics multiple times per hour.",
+        "C": "Prioritizing the fastest possible market launch to gain a competitive advantage, while deferring data privacy audits until the next fiscal year.",
+        "D": "Conducting a \"Pre-mortem\" analysis to identify how the service might inadvertently exclude non-tech-savvy seniors or reinforce negative body image."
+      },
+      "answer": "D",
+      "explanation": "Consider possible harms to stakeholders",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "8247143a1822a1bb"
+    },
+    {
+      "id": "Q070",
+      "dimension": "mindsets",
+      "subtopic": "CustomerCentric",
+      "stem": "A service organization moving from an \"Inside-Out\" to a Customer Centric \"Outside In\" mindset would prioritize which of the following when evaluating service performance?",
+      "options": {
+        "A": "Adherence to internal Standard Operating Procedures and departmental Key Performance Indicators.",
+        "B": "educing the cost per transaction by automating all human-to-human touchpoints.",
+        "C": "How effectively the service integrates into the customer's specific life or business context to solve a problem.",
+        "D": "The optimization of backend server architecture to ensure 99.9% system uptime."
+      },
+      "answer": "C",
+      "explanation": "Focus on customer problem solutions.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "47b172d5ed2568df"
+    },
+    {
+      "id": "Q091",
+      "dimension": "mindsets",
+      "subtopic": "AmbiguityTolerance",
+      "stem": "A project manager leads a software integration project where global regulatory compliance laws, technical standards, and user expectations shift weekly. Which adaptive leadership strategy best ensures consistent project progression under these highly volatile conditions?",
+      "options": {
+        "A": "Establishing fluid, outcome-focused milestones that address immediate user requirements while allowing the underlying system architecture to evolve incrementally.",
+        "B": "Enforcing a fixed system baseline during the initial week to provide development stability and eliminate structural ambiguity for the engineering team.",
+        "C": "Decomposing the delivery roadmap into hyper-granular micro-tasks so individual team members can focus exclusively on immediate execution without macro-level distractions.",
+        "D": "Suspending primary architectural development until international governing bodies ratify definitive regulatory frameworks to completely eliminate redundant engineering re-work loops."
+      },
+      "answer": "A",
+      "explanation": "Not prematuring optimizing on any single constraint or factor is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "e81132ff41c865a8"
+    },
+    {
+      "id": "Q086",
+      "dimension": "mindsets",
+      "subtopic": "Data-DrivenLearning",
+      "stem": "A project manager completes a project that failed to meet its intended outcomes. The team has already gathered stakeholder feedback and performance data. Which action should the project manager take next to effectively conduct the lessons-learned session?",
+      "options": {
+        "A": "Distribute the gathered data to team members for isolated individual review prior to scheduling any group discussion or collaborative meetings.",
+        "B": "Facilitate a collaborative team review to analyze how execution decisions contributed to results and document actionable adjustments for future projects.",
+        "C": "Compare the final project metrics against external industry benchmarks to evaluate if the negative outcomes were typical for similar initiatives.",
+        "D": "Submit a concise summary of the performance data to senior leadership and await their directive on remediation priorities for follow-up."
+      },
+      "answer": "B",
+      "explanation": "Teams can use data to make informed decisions to improve processes",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "8e13cb6369fef7cb"
+    },
+    {
+      "id": "Q063",
+      "dimension": "mindsets",
+      "subtopic": "FuturesThinking",
+      "stem": "Quantum Risk and the Confidentiality Horizon: A CISO at a financial institution manages records with a 15-year confidentiality requirement. Recent research indicates that the Pinnacle architecture could potentially break RSA-2048 encryption using fewer than 100,000 physical qubits. What represents a \"Futures Thinking\" response?",
+      "options": {
+        "A": "Double the length of current RSA keys, assuming linear protection against quantum algorithms.",
+        "B": "Prepare for multiple plausible future scenarios by conducting a cryptographic inventory and piloting Post-Quantum Cryptography (PQC) today.",
+        "C": "Focus on \"robustness\" by building a rigid defense system designed for current conditions only.",
+        "D": "Delay action until hardware manufacturers reach the 100,000-qubit threshold experimentally."
+      },
+      "answer": "B",
+      "explanation": "In futures thinking, generating multiple possible scenarios is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "6c43e2f3377a41c1"
+    },
+    {
+      "id": "Q062",
+      "dimension": "mindsets",
+      "subtopic": "Responsible/Ethical Innovation",
+      "stem": "Responsible Innovation and Algorithmic Bias: An IT team is developing an AI-driven hiring platform. An internal audit discovers it inadvertently penalizes candidates with certain regional accents. Following the \"Responsible/Ethical Innovation\" mindset, what is the required action?",
+      "options": {
+        "A": "Launch the product since the bias is an unintended byproduct and the model is profitable.",
+        "B": "Halt the deployment to audit the system for fairness and transparency, recognizing that technical success is insufficient if the service lacks equity.",
+        "C": "Implement \"dark patterns\" in the UI to discourage appeals from low-scoring candidates.",
+        "D": "Redefine the target demographic to exclude regions that trigger model anomalies."
+      },
+      "answer": "B",
+      "explanation": "Being watchful and reducing harms is key to responsible/ethical innovation.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "fd93dd29b99109e5"
+    },
+    {
+      "id": "Q087",
+      "dimension": "mindsets",
+      "subtopic": "Product-ServiceThinking",
+      "stem": "A commercial equipment manufacturer wants to transition its business model into a pure Product-as-a-Service paradigm for a major airport client. Which operational initiative best achieves this specific business model transformation?",
+      "options": {
+        "A": "Supplying a fleet of modular scrubbing units that the client's internal technicians can independently maintain using on-site additive manufacturing blueprints.",
+        "B": "Deploying equipment integrated with predictive IoT telematics that automatically dispatch factory field technicians before hardware components experience mechanical failure.",
+        "C": "Charging the client a recurring monthly service fee based entirely on verified square footage maintained at a standardized cleanliness index.",
+        "D": "Upgrading the client's cleaning hardware fleet bundled alongside an ongoing subscription fee for proprietary, cloud-based workflow scheduling optimization software."
+      },
+      "answer": "C",
+      "explanation": "How charging is done and  for what outcomes is key",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "b333dd3f6739c3f0"
+    },
+    {
+      "id": "Q084",
+      "dimension": "mindsets",
+      "subtopic": "Experimentation/LeanDesign",
+      "stem": "A product manager needs to validate if users will pay a premium subscription fee for a planned, resource-intensive automated dashboard before engineering begins. Which initial validation experiment provides the strongest evidence of monetization intent?",
+      "options": {
+        "A": "Adding a feature button to the current portal and tracking user click-through rates to gauge general interest.",
+        "B": "Embedding a manual, static data report in user portals to measure how many clients request the data.",
+        "C": "Building a simulated staging sandbox environment to test dashboard load performance under heavy traffic spikes.",
+        "D": "Launching a landing page with a pricing table and a live checkout flow to track completed sign-up attempts."
+      },
+      "answer": "D",
+      "explanation": "Minimal viable changes to directly test hypotheses",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "b90437b27bf6eabe"
+    },
+    {
+      "id": "Q075",
+      "dimension": "mindsets",
+      "subtopic": "AgileCollaboration",
+      "stem": "In the development of a new service, which approach best characterizes an agile collaboration mindset?",
+      "options": {
+        "A": "Centralizing decision-making within a dedicated innovation department to avoid the \"noise\" of conflicting opinions from other business units.",
+        "B": "elaying the launch of a service until every potential technical and operational risk has been documented and resolved internally.",
+        "C": "Working in cross-functional teams that release \"Minimum Viable Services\" to gather user feedback and iterate in short, frequent cycles.",
+        "D": "Following a detailed, multi-year project plan with strict departmental hand-offs to ensure specialized quality control at every stage."
+      },
+      "answer": "C",
+      "explanation": "Rapid iterations of working systems from simpler to more complete",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "88da2933372ccb2e"
+    },
+    {
+      "id": "Q069",
+      "dimension": "mindsets",
+      "subtopic": "Entrepreneurial",
+      "stem": "Experimentation in FinTech Services: A bank wants to launch a Quantum-Classical hybrid service but is paralyzed by the \"perfect information fallacy\". How should an expert innovator proceed?",
+      "options": {
+        "A": "Focus on a single breakthrough innovation rather than incremental improvements.",
+        "B": "Test assumptions quickly with a \"Minimum Viable Service\" (MVS) to fail fast and learn cheaply.",
+        "C": "Wait for a \"Big Bang\" revolutionary launch once all hardware is optimized.",
+        "D": "Brainstorm more creative ideas until the hardware roadmaps are 100% certain."
+      },
+      "answer": "B",
+      "explanation": "",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "b15b7d51496760c7"
+    },
+    {
+      "id": "Q096",
+      "dimension": "mindsets",
+      "subtopic": "Shoshin/BeginnersMind",
+      "stem": "An operational consultant with extensive industry experience is brought in to optimize an established workflow managed by a tenured team. To maximize initial technical discovery while preserving team trust and minimizing resistance, which action should the consultant take first?",
+      "options": {
+        "A": "Deploying a standardized operational optimization playbook that has successfully resolved similar structural processing bottlenecks across prior corporate advisory assignments.",
+        "B": "Analyzing high-level historical performance data from isolated software dashboards to identify systemic process anomalies before interviewing operational staff.",
+        "C": "Executing a comprehensive training seminar to align the tenured team on global best practices before reviewing their current methodologies.",
+        "D": "Observing frontline operators directly during active shifts to document hidden workflow friction points while gathering feedback on execution constraints."
+      },
+      "answer": "D",
+      "explanation": "Be open to starting at the very beginning without prematurely jumping to soutions.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "6ef76fafe23fe6c0"
+    },
+    {
+      "id": "Q068",
+      "dimension": "mindsets",
+      "subtopic": "Data-DrivenLearning",
+      "stem": "Data-Driven Learning and \"Vanity Metrics\": An e-commerce practitioner sees a 20% spike in website traffic but flat conversion rates. A \"Data-Driven Learning\" mindset would lead them to:",
+      "options": {
+        "A": "Assume the data is 100% accurate and stop all manual A/B testing.",
+        "B": "Use the metrics as a discovery mechanism to challenge assumptions and close learning loops.",
+        "C": "Ignore the conversion rate and focus on \"vanity metrics\" that show growth.",
+        "D": "Use the traffic spike to justify more marketing spend to the executive team."
+      },
+      "answer": "B",
+      "explanation": "Expectation violations (anomalies) are great opportunities to gather relevant data and learn better models that can inform changes and improved performance.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "ed4cbf2ae74c8914"
+    },
+    {
+      "id": "Q060",
+      "dimension": "mindsets",
+      "subtopic": "Co-Intelligence",
+      "stem": "AI-Augmented Diagnostic Workflows: A regional healthcare network is deploying a deep learning model to assist in radiology services. The model achieves a 99% accuracy rate in detecting pneumonia in simulation, but the clinician workload increases due to manual data entry into legacy EHR systems. Following the \"Co-Intelligence\" mindset, how should the service lead proceed?",
+      "options": {
+        "A": "Automate the final diagnostic report to bypass the clinician and reduce time-to-delivery.",
+        "B": "Redesign the workflow so clinicians use AI for rapid synthesis and diverse prototyping, using their judgment to guide AI capabilities.",
+        "C": "De-prioritize the AI tool until the EHR vendor provides a native, fully automated integration.",
+        "D": "Focus exclusively on internal efficiency metrics to justify the AI investment to the board."
+      },
+      "answer": "B",
+      "explanation": "Experts can use AI tools as a speedy collaborator,  but must always take responsibility in making final decisions based on their own cricial-thinking and work to avoid confirmation bias.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "78a069469ca300a0"
+    },
+    {
+      "id": "Q072",
+      "dimension": "mindsets",
+      "subtopic": "SystemsThinking",
+      "stem": "In service innovation, adopting a systems thinking mindset requires a professional to move beyond analyzing individual touchpoints and instead focus on:",
+      "options": {
+        "A": "The interconnected actors, resources, and institutional rules that form a service ecosystem.",
+        "B": "Identifying a single \"root cause\" for service failure without considering environmental factors.",
+        "C": "The linear progression of a customer through a single sales funnel.",
+        "D": "Maximizing the efficiency of one specific department to reduce overall operational costs."
+      },
+      "answer": "A",
+      "explanation": "Systems are made up of multiple parts and how they are connected",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "8973279e56f9b9ea"
+    },
+    {
+      "id": "Q097",
+      "dimension": "mindsets",
+      "subtopic": "Data-DrivingLearning",
+      "stem": "Big Data and Data-Driven Learning Loops: In a service innovation context, how should \"Big Data\" be utilized according to the \"Data-Driven Learning\" mindset?",
+      "options": {
+        "A": "To collect \"vanity metrics\" that show growth without explaining why it occurred.",
+        "B": "As a discovery mechanism to challenge assumptions and close learning loops through course correction.",
+        "C": "As a political tool to justify business decisions that have already been made.",
+        "D": "To replace the need for experimental prototyping or real-user testing."
+      },
+      "answer": "B",
+      "explanation": "Learning from unsuccessful experiences and outcomes (trial & error) is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "7b395993c3d36032"
+    },
+    {
+      "id": "Q095",
+      "dimension": "mindsets",
+      "subtopic": "Kaizen/ContinuousEvolution",
+      "stem": "An operations manager oversees a stable process that consistently meets quarterly performance targets with zero recorded errors. Adhering to a lean continuous improvement framework, which action should the manager take?",
+      "options": {
+        "A": "Maintain the exact process configuration to protect its current equilibrium until a system error or performance drop explicitly occurs.",
+        "B": "Establish daily feedback loops where frontline workers implement minor, localized adjustments to eliminate micro-friction points in their active workflows.",
+        "C": "Increase production quotas by fifteen percent across the board to deliberately push system components to their maximum capacity limits.",
+        "D": "Structure a massive process re-engineering blueprint to be executed by external management consulting partners over the next calendar year."
+      },
+      "answer": "B",
+      "explanation": "Many small easily absorbed microimprovements from those doing the work is best.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "6672ba9f7e98bf97"
+    },
+    {
+      "id": "Q061",
+      "dimension": "mindsets",
+      "subtopic": "SystemsThinking",
+      "stem": "Systems Thinking in Supply Chain Disruption: A logistics provider implements a new IoT-enabled tracking system at a specific hub. While the hub’s KPIs improve, the downstream distribution centers experience a 15% increase in bottlenecking because the upstream hub is pushing cargo faster than the network can absorb. According to \"Systems Thinking\", what was the primary failure?",
+      "options": {
+        "A": "The team fixed a single failing department in isolation without mapping the ripple effects across the full network of actors and feedback loops.",
+        "B": "The IT team failed to optimize the individual touchpoint at the failing hub.",
+        "C": "The project lacked sufficient \"perfect information\" before the initial hub optimization.",
+        "D": "The team used a \"fixed ability\" assumption rather than a growth mindset."
+      },
+      "answer": "A",
+      "explanation": "Large-scale local optimization rarely leads to global optimization in complex service systems and networks - bottlenecks and interaction friction points may result.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "77a2fe08898e2658"
+    },
+    {
+      "id": "Q064",
+      "dimension": "mindsets",
+      "subtopic": "Service-Dominant_Logic/S-D_Logic",
+      "stem": "S-D Logic and Industrial \"Servitization\" : A manufacturer of aircraft engines adds edge-computing sensors to its hardware. Under Service-Dominant (S-D) Logic, how should the firm reframe its value proposition?",
+      "options": {
+        "A": "Focus on internal manufacturing efficiency as the primary driver of customer value.",
+        "B": "Treat the sensors as a \"residual\" add-on to the physical product to boost margins.",
+        "C": "Define the engine as an \"intangible product\" because it contains software.",
+        "D": "View the engine and data as resources applied through specialized skills for the benefit of the airline's \"uptime\"."
+      },
+      "answer": "D",
+      "explanation": "Value is uniquely determined by the beneficiary. Technologies/products are resources/vehicles for service provision and service is the application of resources (e.g., knowledge,competences, skills, etc.) for the benefit of another ( in a win-win, nocoercive way)",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "bbeea95add3e11ff"
+    },
+    {
+      "id": "Q083",
+      "dimension": "mindsets",
+      "subtopic": "AI-Augmented/Cointelligence",
+      "stem": "You are responsible for completing a project that requires careful analysis and several decisions that affect the outcome. Your organization provides a software tool that can examine data, generate options, and point out patterns you might not notice on your own. How should you use this tool in your work?",
+      "options": {
+        "A": "Use the tool to generate options and check your reasoning, while retaining personal accountability for final project decisions.",
+        "B": "Postpone using the tool until your department establishes standard procedures to ensure consistency across all ongoing team projects.",
+        "C": "Use the tool to automate the analytical steps, allowing you to focus your time entirely on implementing final outputs.",
+        "D": "Restrict the tool's use to baseline data processing to prevent software bias from affecting your complex project decisions."
+      },
+      "answer": "A",
+      "explanation": "Human-in-the-loop critical thinking and taking responsibility for outcomes is a prority",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "93fcba658d0d8679"
+    },
+    {
+      "id": "Q066",
+      "dimension": "mindsets",
+      "subtopic": "Product-ServiceThinking",
+      "stem": "Product-Service Thinking and IoT Lifecycles: A smart-home startup treats the \"smart hub\" as its primary value. To adopt a \"Product-Service Thinking\" mindset and reduce churn, what change is necessary?",
+      "options": {
+        "A": "Focus exclusively on hardware specs and chip speed to differentiate the product.",
+        "B": "Integrate the product, data streams, and human interaction into a unified experience across the full lifecycle.",
+        "C": "Treat the service as an \"afterthought\" to the primary manufacturing process.",
+        "D": "Move customer support to an automated-only model to protect internal efficiency."
+      },
+      "answer": "B",
+      "explanation": "Products are a vehicle to achieve a service outcome - customers value most the beneficial outcome.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "d2c177a60c039866"
+    },
+    {
+      "id": "Q067",
+      "dimension": "mindsets",
+      "subtopic": "EcosystemOrchestration",
+      "stem": "Ecosystem Orchestration for Smart Cities: An IT practitioner tasked with reducing city traffic realizes that data for transit modes are in disconnected silos. What is the \"Expert Distinction\" in managing this service?",
+      "options": {
+        "A": "Orchestrating a network of complementary capabilities from partners, platforms, and regulators.",
+        "B": "Building a city-owned ride-share app to bring all technology in-house.",
+        "C": "Treating private suppliers as passive subjects rather than active collaborators.",
+        "D": "Believing the city alone is responsible for every commuter outcome."
+      },
+      "answer": "A",
+      "explanation": "The evolving ecology os service system entities (people, businesses, nations) has many type of responsible actors searching  for win-win collaborations.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "9c1888145cc3cebe"
+    },
+    {
+      "id": "Q100",
+      "dimension": "mindsets",
+      "subtopic": "Service-Dominant_Logic/S-D_Logic",
+      "stem": "S-D Logic and Robotics in Services: Under Service-Dominant (S-D) logic, how is a robotic arm in a warehouse defined in terms of its role in a service?",
+      "options": {
+        "A": "As a \"resource\" applied (through specialized skills/tools) for the benefit of another.",
+        "B": "As a \"commodity\" that cannot be dropped on your foot.",
+        "C": "As a \"residual\" asset of the manufacturing sector.",
+        "D": "As a \"tangible product\" that represents the final value to the firm."
+      },
+      "answer": "A",
+      "explanation": "Products/technologies are a vehicle/resource for service provision.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "3465305cb79dd72b"
+    },
+    {
+      "id": "Q090",
+      "dimension": "mindsets",
+      "subtopic": "FuturesThinking",
+      "stem": "An infrastructure strategist is designing a 15-year development strategy for a municipal utility network facing erratic regional migration and climate volatility. Which strategic planning methodology should the strategist prioritize to manage this long-term environmental uncertainty?",
+      "options": {
+        "A": "Engineering a singular capital deployment blueprint optimized specifically to satisfy the most stringent state regulatory environmental mandates expected next quarter.",
+        "B": "Mapping out multiple divergent socioeconomic futures to systematically evaluate how robustly current infrastructure choices perform across all potential environments.",
+        "C": "Projecting historical regional consumption trends forward using multi-variable linear regression to establish a single, fixed engineering infrastructure capacity target.",
+        "D": "Deferring major long-term structural assets to isolate available capital resources exclusively on resolving high-certainty municipal utility issues over the next year."
+      },
+      "answer": "B",
+      "explanation": "Generating and exploring implications of multiple possible futures is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "7c699dd675ed3265"
+    },
+    {
+      "id": "Q092",
+      "dimension": "mindsets",
+      "subtopic": "ResilientEngineering/Antifragility",
+      "stem": "A systems architect is designing a transaction engine that processes critical healthcare data. To maximize fault tolerance and system availability during a localized data corruption event, which core system architecture choice should the architect prioritize?",
+      "options": {
+        "A": "Engineering a high-performance monolithic codebase that eliminates distributed network latency to prioritize transaction processing speed over distributed system synchronization.",
+        "B": "Establishing a mirrored secondary data repository that maintains real-time replication, requiring manual operations team intervention to initiate failover procedures.",
+        "C": "Deploying perimeter firewalls and strict security access controls designed to isolate the entire processing environment from external software communication anomalies.",
+        "D": "Designing a decoupled microservices architecture where localized data anomalies trigger automated containment, allowing surrounding processing nodes to function uninterrupted."
+      },
+      "answer": "D",
+      "explanation": "When a subsystem fails it should not bring down the whole system.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "61a638ee55bc171a"
+    },
+    {
+      "id": "Q093",
+      "dimension": "mindsets",
+      "subtopic": "Abundance/Possibilities",
+      "stem": "A chief executive officer face a well-capitalized competitor that has cloned the platform's core differentiator. To maximize long-term enterprise valuation by expanding market reach rather than engaging in margin-depleting price competition, which strategic response should the officer prioritize?",
+      "options": {
+        "A": "Leveraging the competitor's entry as market validation that increases category awareness, while shifting strategic resources to target unserved consumer demographics.",
+        "B": "Launching an aggressive patent litigation campaign to delay the rival while systematically cutting subscription rates to compress their immediate operating margins.",
+        "C": "Securing vulnerable client accounts by executing exclusive, multi-year contract renewals backed by substantial financial penalties for any early client termination.",
+        "D": "Reallocating the engineering roadmap to build a rapid software counter-feature explicitly designed to neutralize the rival enterprise product rollout functionality."
+      },
+      "answer": "A",
+      "explanation": "There is always room for everyone to grow if serving future customers transformation journey is the primary focus.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "9df39f085ab3f224"
+    },
+    {
+      "id": "Q071",
+      "dimension": "mindsets",
+      "subtopic": "RadicalEmpathy",
+      "stem": "Which action best demonstrates a radical empathy mindset during the early stages of a service innovation project?",
+      "options": {
+        "A": "Reviewing historical customer support logs to categorize the most frequent technical complaints for the engineering team.",
+        "B": "Immersing the design team in the customer’s environment to experience the service \"as them,\" specifically looking for emotional triggers and unvoiced frustrations.",
+        "C": "Hosting a focus group where customers are asked to rank their top five desired technical improvements from a provided list.",
+        "D": "Distributing a large-scale quantitative survey to identify which existing service features have the highest satisfaction ratings."
+      },
+      "answer": "B",
+      "explanation": "To actual feel the customer experiences will require actually walking in their shoes",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "20a8b77032a8b015"
+    },
+    {
+      "id": "Q065",
+      "dimension": "mindsets",
+      "subtopic": "ResilientEngineering/Antifragility",
+      "stem": "Antifragility in Mission-Critical Cloud Services: A government agency’s cloud infrastructure suffers a major regional outage. The IT team's goal is to transition from a \"robust\" system to an \"antifragile\" one. Which design philosophy aligns with this?",
+      "options": {
+        "A": "Reducing operational costs to ensure the system is as lean as possible for ideal conditions.",
+        "B": "Designing for \"graceful failure\" where the system improves and strengthens by learning from the shocks of the outage.",
+        "C": "Increasing redundancy to ensure the system is more rigid and resistant to any change.",
+        "D": "Implementing strict protocols that avoid any stress or \"shocks\" to the environment."
+      },
+      "answer": "B",
+      "explanation": "Antifragile systems learn and improve even as they are stressed or are hit by external shocks.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "1f5a9003a783d8eb"
+    },
+    {
+      "id": "Q085",
+      "dimension": "mindsets",
+      "subtopic": "OutcomeDriven(Jobs-to-be-done)",
+      "stem": "An enterprise consultant needs to align project stakeholders around a new strategic directive to improve customer retention through faster product fulfillment. Which initial action by the consultant best establishes this alignment?",
+      "options": {
+        "A": "Implementing a cross-functional agile delivery framework to track the team velocity of weekly feature milestone software releases.",
+        "B": "Publishing a comprehensive solution architecture blueprint that maps out the integration dependencies of all backend data systems.",
+        "C": "Formulating a clear, target business requirement metric centered on reducing the end-to-end delivery cycle time for customers.",
+        "D": "Negotiating a multi-year vendor service level agreement that guarantees a percentage reduction in server hardware maintenance costs."
+      },
+      "answer": "C",
+      "explanation": "Outcome clarity among all stakeholders is key",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "6f4b03b5ed02f0d7"
+    },
+    {
+      "id": "Q089",
+      "dimension": "mindsets",
+      "subtopic": "Entrepreneurial/Intrapreneurial",
+      "stem": "An innovation director discovers an unbudgeted, high-potential customer need that sits completely outside the department’s current strategic mandate. To maximize validation speed while minimizing capital expenditure, which action should the director prioritize?",
+      "options": {
+        "A": "Convene a cross-functional workshop with neighboring department heads to negotiate a shared resource-allocation framework before initiating any exploratory development work.",
+        "B": "Construct a low-fidelity, manual simulation of the solution using existing operational resources to test value metrics with three target clients.",
+        "C": "Secure intellectual property protection for the conceptual framework to preserve long-term market share while waiting for broader macroeconomic conditions to stabilize.",
+        "D": "Draft a comprehensive business case with a multi-year financial projection model to submit to executives during the next annual funding cycle."
+      },
+      "answer": "B",
+      "explanation": "Rapid creation and testing of minimal viable ideas is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "a06bfe2c6131b519"
+    },
+    {
+      "id": "Q079",
+      "dimension": "mindsets",
+      "subtopic": "HolisticExperience",
+      "stem": "When applying a Holistic Experience Mindset to the innovation of a hospital’s outpatient service, which approach would a professional most likely take?",
+      "options": {
+        "A": "Focusing exclusively on reducing the medical wait times to improve operational throughput.",
+        "B": "Optimizing the digital check-in app to ensure it has the fastest loading speed in the industry.",
+        "C": "Prioritizing the purchase of the most advanced diagnostic equipment to ensure technical superiority.",
+        "D": "Mapping the entire journey, including the patient’s emotional state at home, the physical hospital environment, and the clarity of follow-up communication."
+      },
+      "answer": "D",
+      "explanation": "Beyond activities considering the thoughts and feelings of customer,  provider, and other stakeholders",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "59f4fdae444eb369"
+    },
+    {
+      "id": "Q098",
+      "dimension": "mindsets",
+      "subtopic": "EcosystemOrchestration",
+      "stem": "Ecosystem Orchestration in Platform Services: Emerging technologies often require \"Ecosystem Orchestration.\" What is a \"Better/Expert Distinction\" of this mindset compared to a novice view?",
+      "options": {
+        "A": "Treating suppliers and customers as passive recipients rather than active collaborators.",
+        "B": "Believing the company is solely responsible for all customer outcomes.",
+        "C": "Recognizing that customer outcomes emerge from networks of partners, platforms, and regulators.",
+        "D": "Favoring an \"insourcing bias\" to keep all technology development in-house."
+      },
+      "answer": "C",
+      "explanation": "The evolving ecology of service system entities (people, businesses, nations) aims to increase win-win interactions between all responsible actors, while recognizing increasing capabilities can also create harms that need to be addressed and mitigated.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "73b6e84c3c0d602f"
+    },
+    {
+      "id": "Q094",
+      "dimension": "mindsets",
+      "subtopic": "Positive/ConstructiveResilience",
+      "stem": "A director leads a flagship initiative that fails publicly during a live demonstration, causing severe client criticism. To maximize future operational quality while maintaining internal team psychological safety, which leadership action should the director prioritize?",
+      "options": {
+        "A": "Attributing the performance failure to unpredictable external technical dependencies to shield the engineering team from immediate external client scrutiny.",
+        "B": "Utilizing the failure data as a diagnostic baseline to reform internal testing workflows, converting the operational crisis into process improvement.",
+        "C": "Suspending the active development lifecycle to prevent further brand liability while migrating engineering resources toward low-risk, established corporate initiatives.",
+        "D": "Launching an immediate internal performance audit to identify technical capability gaps and reassign underperforming personnel to non-critical development streams."
+      },
+      "answer": "B",
+      "explanation": "Find a way to learn and improve - turning lemons into lemonade.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "a543201fb269369d"
+    },
+    {
+      "id": "Q073",
+      "dimension": "mindsets",
+      "subtopic": "ServiceDominantLogic",
+      "stem": "According to the principles of Service-Dominant Logic, how should a service innovation professional view the relationship between \"goods\" and \"service\"?",
+      "options": {
+        "A": "Goods and services should be treated as separate economic categories with distinct innovation pipelines.",
+        "B": "Service is a specialized type of intangible good that is produced and then consumed by the user.",
+        "C": "Goods are distribution mechanisms for service provision, acting as \"appliances\" for the delivery of competences.",
+        "D": "Goods are the primary unit of exchange, while service is an add-on used to increase the product's value."
+      },
+      "answer": "C",
+      "explanation": "Goods are a vehicle for service delivery",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "e82ab42a92e4730d"
+    },
+    {
+      "id": "Q082",
+      "dimension": "mindsets",
+      "subtopic": "ValueInnovation",
+      "stem": "Which decision-making process best reflects a Value Innovation mindset when redesigning a budget airline service?",
+      "options": {
+        "A": "Reducing the number of flight attendants on each flight to the absolute legal minimum to maximize profit per seat.",
+        "B": "Adding premium snacks and extra legroom to the existing service model to better compete with full-service carriers.",
+        "C": "Implementing a more aggressive digital marketing campaign to highlight that the airline is 5% cheaper than its closest rival.",
+        "D": "Eliminating traditional seating assignments and meal services to slash overhead, while investing in secondary airports and a \"point-to-point\" route system that dramatically reduces travel time for passengers."
+      },
+      "answer": "D",
+      "explanation": "Core value from the customers perspective is key while cutting provider costs",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "aa3c07d1184bfdb4"
+    },
+    {
+      "id": "Q046",
+      "dimension": "technologies",
+      "subtopic": "AI/ArtificialIntelligence",
+      "stem": "Overfitting: What is overfitting in machine learning?",
+      "options": {
+        "A": "Model performs well on training and test data",
+        "B": "Model memorizes training data but performs poorly on new data",
+        "C": "Model uses too little data",
+        "D": "Model ignores training data entirely"
+      },
+      "answer": "B",
+      "explanation": "One of the most common mistakes is when people use the same data to train and test a model.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "969b305560207722"
+    },
+    {
+      "id": "Q045",
+      "dimension": "technologies",
+      "subtopic": "AI/ArtificialIntelligence",
+      "stem": "Natural Language Processing (NLP) Models: What is sentiment analysis?",
+      "options": {
+        "A": "Tokenization",
+        "B": "Data cleaning",
+        "C": "Translation",
+        "D": "Detecting emotional tone in text"
+      },
+      "answer": "D",
+      "explanation": "For example, sentiment analysis capability is used to analyze custoimer feedback that is positive, negative, or neutral",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "03f6ed54a82880a0"
+    },
+    {
+      "id": "Q047",
+      "dimension": "technologies",
+      "subtopic": "AI/ArtificialIntelligence",
+      "stem": "Natural Language Processing (NLP): What is tokenization in NLP?",
+      "options": {
+        "A": "Removing stop words",
+        "B": "Translating text to another language",
+        "C": "Breaking text into smaller units like words or subwords",
+        "D": "Assigning sentiment scores"
+      },
+      "answer": "C",
+      "explanation": "A sequence of characters is a token - for example in the text\"example\" the character strings \"ex\" and \"amp\" and \"le\" could be breaking the word into three tokens",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "4eddca6c15c56a9f"
+    },
+    {
+      "id": "Q042",
+      "dimension": "technologies",
+      "subtopic": "IoT/Internet_of_Things",
+      "stem": "Hybrid Cloud and Digital Transformation: According to digital transformation curriculum from the University of Virginia or University of Illinois, what is a key driver for adopting Hybrid Cloud in service delivery?",
+      "options": {
+        "A": "Eliminating the need for any on-premise IT infrastructure.",
+        "B": "Moving all service deeds to a manual, non-digital process for better security.",
+        "C": "Reducing the complexity of the service ecosystem by using only one provider.",
+        "D": "Navigating disruptions by balancing flexibility, security, and legacy system integration."
+      },
+      "answer": "D",
+      "explanation": "Digital transformation with hybrid cloud has multi-factor benefits to consider - see Coursera Digital Transformation (https://www.coursera.org/learn/bcg-uva-darden-digital-transformation) and  (https://www.coursera.org/learn/illinois-tech-digital-transformation)",
+      "resource_url": "https://www.coursera.org/learn/bcg-uva-darden-digital-transformation",
+      "source": "original",
+      "review_status": "",
+      "qhash": "bcd33c75d7da8ab6"
+    },
+    {
+      "id": "Q049",
+      "dimension": "technologies",
+      "subtopic": "IoT/Internet_of_Things",
+      "stem": "Product-Service Thinking and IoT: How does the \"Product-Service Thinking\" mindset change the approach to value when dealing with IoT (Internet of Things) devices?",
+      "options": {
+        "A": "It views value as an integrated experience of product, service, data, and human interaction.",
+        "B": "It focuses on the physical device as the primary value being sold to the customer.",
+        "C": "It isolates data collection from the customer lifecycle to protect internal efficiency.",
+        "D": "It treats service as a \"support\" function that only begins after the product fails."
+      },
+      "answer": "A",
+      "explanation": "Value is uniquely determined by the beneficiary and is a multi-factor perspective.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "8934a0ba2e1a677f"
+    },
+    {
+      "id": "Q044",
+      "dimension": "technologies",
+      "subtopic": "AI/ArtificialIntelligence",
+      "stem": "Bias in AI: What is algorithmic bias?",
+      "options": {
+        "A": "Improved accuracy",
+        "B": "Faster computation",
+        "C": "Systematic unfairness in model outputs",
+        "D": "Random noise"
+      },
+      "answer": "C",
+      "explanation": "Because large language models are trained on data containing human bias, models may generate output that is also biased and unfair",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "f3330bc4fd0b7d73"
+    },
+    {
+      "id": "Q041",
+      "dimension": "technologies",
+      "subtopic": "AI",
+      "stem": "Responsible Innovation and Automated Services: When deploying AI-driven services, what distinction does an expert make regarding \"Responsible/Ethical Innovation\"?",
+      "options": {
+        "A": "Anti-dark-patterns are only relevant for consumer-facing retail services.",
+        "B": "If a service is technically successful and profitable, it is ready for deployment.",
+        "C": "Ethics are secondary to the speed of innovation and \"moving fast and breaking things.\"",
+        "D": "Technical success is necessary but insufficient; fairness, transparency, and governance must be audited."
+      },
+      "answer": "D",
+      "explanation": "Auditing and taking responsibility for avoiding harms is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "5b13a95232aa0abe"
+    },
+    {
+      "id": "Q043",
+      "dimension": "technologies",
+      "subtopic": "QuantumComputing",
+      "stem": "Quantum Computing and \"Harvest Now, Decrypt Later\" Strategy: For a service organization managing data with a ten-year confidentiality horizon, what is the most critical implication of the \"Harvest Now, Decrypt Later\" (HNDL) threat in 2026?",
+      "options": {
+        "A": "Encrypted data currently being stored is safe until the first 20 million qubit computer is built.",
+        "B": "Existing RSA-2048 encryption should be replaced with longer RSA keys to maintain long-term security.",
+        "C": "State actors are already collecting encrypted data today with the expectation of decrypting it when quantum hardware reaches the necessary qubit thresholds.",
+        "D": "Only financial transactions are at risk; medical records do not require quantum-resistant upgrades."
+      },
+      "answer": "C",
+      "explanation": "If/when quantum computers are available to break current-generation encrypted data, the data may prove to still be of great value.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "fbb9d45b799d2f60"
+    },
+    {
+      "id": "Q048",
+      "dimension": "technologies",
+      "subtopic": "AI/ArtificialIntelligence",
+      "stem": "Ethics: What is explainability in AI?",
+      "options": {
+        "A": "Larger datasets",
+        "B": "Faster training",
+        "C": "Ability to interpret model decisions",
+        "D": "Better hardware"
+      },
+      "answer": "C",
+      "explanation": "\"Black box models\" (opaque)  just give an answer, but you do not know why. \"Glass box models\" (interpretable)  allow you to see inside and how the output was generated from the inputs.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "152b9dbbaff5b44a"
+    },
+    {
+      "id": "Q040",
+      "dimension": "technologies",
+      "subtopic": "AI",
+      "stem": "The \"Co-Intelligence\" Mindset in AI Services: Within the ISSIP framework for service innovation, how does the \"Co-Intelligence\" mindset treat the relationship between AI and human workers?",
+      "options": {
+        "A": "As a means to achieve pure internal efficiency without regard for customer outcomes.",
+        "B": "As a tool primarily used to replace high-cost human labor with automation.",
+        "C": "As a faster, more efficient search engine for retrieving static information.",
+        "D": "As a collaborative partner that enhances human creativity and manages complexity through guided judgment."
+      },
+      "answer": "D",
+      "explanation": "Co-intelligence is AI as a collaborator",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "b1d57901a598c7ea"
+    },
+    {
+      "id": "Q024",
+      "dimension": "systems",
+      "subtopic": "Healthcare",
+      "stem": "Holistic Wellness in Healthcare: Which of the following represents an \"Expert Distinction\" in the Healthcare system identified by the ISSIP matrix?",
+      "options": {
+        "A": "Expanding access to specialized medical technologies so that healthcare organizations can improve diagnostic precision.",
+        "B": "Standardizing medical procedures so that every patient receives identical evidence-based treatment regardless of personal context.",
+        "C": "Delivering efficient episodes of care by improving clinical workflows and reducing treatment costs for individual patients.",
+        "D": "Coordinating the co-creation of health outcomes across patients, caregivers, communities, and life stages with an emphasis on long-term wellness."
+      },
+      "answer": "D",
+      "explanation": "Large-scale local optimization rarely leads to global optimization, but typically instead create bottlenecks and friction points.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "1cdec3b6b30d56f9"
+    },
+    {
+      "id": "Q026",
+      "dimension": "systems",
+      "subtopic": "Information&CommunicationTechnologies",
+      "stem": "Customer-Centricity and Market Research: What strategic risk do organizations face when they fail to apply \"Human-Centered Design\" principles?",
+      "options": {
+        "A": "They find themselves \"strategically running full-steam in complete darkness\" without understanding the customer.",
+        "B": "They focus too much on demographics rather than internal efficiency.",
+        "C": "They achieve market dominance too quickly, leading to regulatory scrutiny.",
+        "D": "They spend too many resources on prototyping instead of final production."
+      },
+      "answer": "A",
+      "explanation": "CU Boulder Coursera Course: Market Research and Analysis for Tech Industries",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "7e9bc54e9fe2acb0"
+    },
+    {
+      "id": "Q029",
+      "dimension": "systems",
+      "subtopic": "Healthcare",
+      "stem": "AI for medical diagnosis (imaging): What is a common application of deep learning in medical imaging?",
+      "options": {
+        "A": "Generating synthetic billing codes for insurance claims",
+        "B": "Automatically assigning hospital staff schedules",
+        "C": "Encrypting all PACS images for long term storage only",
+        "D": "Detecting pneumonia from chest X rays and tumors from MRI scans"
+      },
+      "answer": "D",
+      "explanation": "Coursera - AI for Medicine Specialization (https://www.coursera.org/specializations/ai-for-medicine)",
+      "resource_url": "https://www.coursera.org/specializations/ai-for-medicine",
+      "source": "original",
+      "review_status": "",
+      "qhash": "3df495826d40f90b"
+    },
+    {
+      "id": "Q028",
+      "dimension": "systems",
+      "subtopic": "Healthcare",
+      "stem": "Foundations of AI in healthcare: Which of the following best describes a key way AI is transforming clinical workflows in healthcare?",
+      "options": {
+        "A": "Restricting access to patient data to only non clinical staff",
+        "B": "Supporting diagnosis, treatment planning, and documentation through data driven tools",
+        "C": "Eliminating the need for regulatory oversight in digital health",
+        "D": "Replacing all clinician decision making with automated systems"
+      },
+      "answer": "B",
+      "explanation": "Coursera course on Foundations and Potential of AI in Healthcare (https://www.coursera.org/learn/foundation-and-potential-of-ai-in-healthcare)",
+      "resource_url": "https://www.coursera.org/learn/foundation-and-potential-of-ai-in-healthcare",
+      "source": "original",
+      "review_status": "",
+      "qhash": "8c3a4bceb342d17c"
+    },
+    {
+      "id": "Q020",
+      "dimension": "systems",
+      "subtopic": "Retail&Hospitality",
+      "stem": "A company operating retail and hospitality services has improved the performance of individual functions, yet overall customer satisfaction remains unchanged. Which action best demonstrates a systems discipline?",
+      "options": {
+        "A": "Analyze interactions among functions to identify leverage points that improve overall organizational performance.",
+        "B": "Standardize practices across functions to improve consistency before expanding broader organizational improvements.",
+        "C": "Increase investment across customer-facing functions to strengthen overall organizational performance.",
+        "D": "Prioritize improvements in the function with the greatest customer impact to maximize overall organizational performance."
+      },
+      "answer": "A",
+      "explanation": "Customer satisfaction is strongly correlated with employee satisfaction and quality of employee interactions across functions.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "adb21329e65e3bcf"
+    },
+    {
+      "id": "Q023",
+      "dimension": "systems",
+      "subtopic": "Banking&Finance",
+      "stem": "For socio-technical systems in finance according to the ISSIP T-Shaped systems misconception matrix, what is the \"Expert Distinction\" for professionals in banking & finance?",
+      "options": {
+        "A": "Managing socio-technical systems of trust, risk, and resource exchange that enable liquidity and sustainable value creation across the economy.",
+        "B": "Building secure financial platforms that prioritize regulatory compliance and fraud prevention as the primary measure of system success.",
+        "C": "Applying predictive analytics primarily to maximize investment returns through accurate forecasting of stock and currency movements.",
+        "D": "Designing highly efficient banking operations by optimizing branch networks and transaction processing while minimizing operating costs."
+      },
+      "answer": "C",
+      "explanation": "Improving investment returns is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "2a9828cc0dc134d4"
+    },
+    {
+      "id": "Q025",
+      "dimension": "systems",
+      "subtopic": "Manufacturing",
+      "stem": "Smart Factory Initiatives: Which objective is a primary goal of a \"Smart Factory\" as defined in the context of Industry 4.0?",
+      "options": {
+        "A": "Using connected devices, cyber-physical systems, and continuous data exchange to optimize production through real-time intelligence.",
+        "B": "Improving manufacturing quality by centralizing production planning while limiting operational data sharing across facilities",
+        "C": "Operating highly automated production lines that function independently to reduce communication overhead between machines.",
+        "D": "Maximizing production efficiency by replacing most human workers with traditional industrial automation technologies."
+      },
+      "answer": "A",
+      "explanation": "Connected devices communicating more intelligently.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "44da249cf4c77cd8"
+    },
+    {
+      "id": "Q027",
+      "dimension": "systems",
+      "subtopic": "FlowOfThings",
+      "stem": "Categorizing Industry \"Flow\" Systems In the Systems Disciplines Matrix (T2-Model): Which group of systems specifically focuses on the \"Flows of things\"?",
+      "options": {
+        "A": "ICT & Cloud, Education & Work because they enable knowledge exchange and digital collaboration across organizations.",
+        "B": "Banking & Finance, Healthcare, Retail & Hospitality, and Education because they coordinate interactions among service participants.",
+        "C": "Cities, States, and Nations because they establish governance structures that regulate infrastructure and economic activity.",
+        "D": "Transportation & Supply Chain, Water & Waste, Food & Products, and Energy & Electricity because they manage the movement of physical resources"
+      },
+      "answer": "D",
+      "explanation": "The things in this question include physical products and people in vehicles as well as energy flows.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "02bbefc83bb2af9e"
+    },
+    {
+      "id": "Q022",
+      "dimension": "systems",
+      "subtopic": "Food&Product",
+      "stem": "A food products company receives recurring customer complaints about inconsistent product freshness across several distribution channels. Internal teams recommend different improvement actions based on their areas of responsibility. Before selecting an improvement action, which approach best supports an effective understanding of the problem?",
+      "options": {
+        "A": "Examine inspection and quality-control activities throughout the product flow to determine where additional controls could reduce freshness variation.",
+        "B": "Analyze how sourcing, production scheduling, inventory policies, logistics activities, retail handling, and customer demand influence one another to determine the factors driving freshness performance.",
+        "C": "Compare performance measures across operational functions to determine where process improvements are most likely to increase overall operational results.",
+        "D": "Review operating practices used by organizations with stronger freshness performance to determine which methods could be incorporated into current operations."
+      },
+      "answer": "B",
+      "explanation": "Building a better model of the overall end-to-end system is key.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "706c2376e796a2fa"
+    },
+    {
+      "id": "Q019",
+      "dimension": "systems",
+      "subtopic": "Education/WorkTransition",
+      "stem": "A regional workforce development authority is building a cross-functional team to transition its local public education model from a front-loaded, terminal degree system into an iterative, lifelong learning ecosystem. To cultivate the systemic team mindset necessary to operationalize this shift, which strategic directive should the innovation director prioritize?",
+      "options": {
+        "A": "Guiding the team to establish the predictive demand-modeling instruments that standardize multi-year competency benchmarks across regional university networks.",
+        "B": "Tasking the team with deploying the cross-sector credit-transfer networks that integrate historical vocational training pathways across municipal college systems.",
+        "C": "Directing the team to architect the automated skill-currency clearinghouses that validate modular learning blocks based on real-time employer demand triggers.",
+        "D": "Instructing the team to launch the outcome-based institutional funding formulas that incentivize mid-career enrollment targets across public training centers."
+      },
+      "answer": "C",
+      "explanation": "Relevance of learning outcomes to actual work is key to employers facing hiring challenges. (see Coursera https://www.coursera.org/specializations/transforming-education)",
+      "resource_url": "https://www.coursera.org/specializations/transforming-education",
+      "source": "original",
+      "review_status": "",
+      "qhash": "0beddd509a85288e"
+    },
+    {
+      "id": "Q021",
+      "dimension": "systems",
+      "subtopic": "Transportation&SupplyChain",
+      "stem": "A transportation and supply chain organization experiences recurring service disruptions even though every operational function consistently meets its performance targets. A cross-functional innovation team is asked to improve overall service performance. Which initiative is most likely to improve overall service performance?",
+      "options": {
+        "A": "Deploy predictive decision-support technologies across existing operations before redesigning cross-functional operating relationships.",
+        "B": "Increase performance targets for each operational function so that local efficiency improvements collectively improve overall service performance.",
+        "C": "Improve coordination, information exchange, resource movement, and decision handoffs across functions and external partners before changing individual operating practices.",
+        "D": "Standardize operating practices within each business unit before expanding integration efforts across the broader transportation network."
+      },
+      "answer": "C",
+      "explanation": "Local optimization may be causing bottlenecks between interacting functions or ecosystem partners.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "f9fe7a54f18d3693"
+    },
+    {
+      "id": "Q058",
+      "dimension": "practices",
+      "subtopic": "ChangeManagement",
+      "stem": "Change Management & Transformation: Why do many service transformation initiatives fail even when the change is communicated well?",
+      "options": {
+        "A": "Transformation always succeeds when led by senior leadership",
+        "B": "Employees are resistant to all forms of organizational change",
+        "C": "Successful transformation requires behavioral, cultural, and incentive alignment — not just communication",
+        "D": "Communication is the only required element for successful change"
+      },
+      "answer": "C",
+      "explanation": "Coursera <packt> - Change Management (https://www.coursera.org/learn/packt-change-management-rutve)",
+      "resource_url": "https://www.coursera.org/learn/packt-change-management-rutve",
+      "source": "original",
+      "review_status": "",
+      "qhash": "68daf4342b1bbf3a"
+    },
+    {
+      "id": "Q059",
+      "dimension": "practices",
+      "subtopic": "People&TeamManagement",
+      "stem": "People & Team Management: Which best describes the expert distinction in leading service teams, compared to a novice manager?",
+      "options": {
+        "A": "Leaders develop people, enable collaboration, and build conditions for team autonomy and growth",
+        "B": "Management is primarily about task assignment and workload tracking",
+        "C": "Effective managers closely monitor every deliverable to ensure quality",
+        "D": "Team management is separate from service innovation strategy"
+      },
+      "answer": "A",
+      "explanation": "Courera - Leading People and Teams Specialization (https://www.coursera.org/specializations/leading-teams)",
+      "resource_url": "https://www.coursera.org/specializations/leading-teams",
+      "source": "original",
+      "review_status": "",
+      "qhash": "6805e86373c48d40"
+    },
+    {
+      "id": "Q055",
+      "dimension": "practices",
+      "subtopic": "ServiceBlueprinting",
+      "stem": "Customer Journey Mapping & Service Blueprinting: How does service blueprinting go beyond simply drawing customer journey diagrams?",
+      "options": {
+        "A": "It replaces the need for customer research",
+        "B": "It is a visual presentation tool for executive stakeholders",
+        "C": "It focuses only on customer touchpoints visible to the end user",
+        "D": "It provides tools for diagnosing and redesigning both frontstage and backstage service systems"
+      },
+      "answer": "D",
+      "explanation": "Coursera - What is a service blueprint? (https://www.coursera.org/articles/service-blueprint)",
+      "resource_url": "https://www.coursera.org/articles/service-blueprint",
+      "source": "original",
+      "review_status": "",
+      "qhash": "0045a6759e4f4cad"
+    },
+    {
+      "id": "Q053",
+      "dimension": "practices",
+      "subtopic": "SystemsThinking",
+      "stem": "Systems Thinking Practice\": A service team proposes fixing a single bottleneck in their process. What would a systems thinker add to this approach?",
+      "options": {
+        "A": "Automate the bottleneck step using AI",
+        "B": "Redesign interactions and interdependencies across the full ecosystem to avoid unintended consequences",
+        "C": "Hire more staff at the bottleneck point",
+        "D": "Fix the bottleneck quickly and move on to the next issue"
+      },
+      "answer": "B",
+      "explanation": "Systems thinking as a work practice includes understanding \"The Theory of Constraints\" and that large scale local optimizations rarely lead to global opti mizations, and instead may  create bottlenecks and interaction friction points. See LinkedIn Course on Constraint and Bottleneck Management (https://www.linkedin.com/learning/constraint-and-bottleneck-management)",
+      "resource_url": "https://www.linkedin.com/learning/constraint-and-bottleneck-management",
+      "source": "original",
+      "review_status": "",
+      "qhash": "65136e880a8bcd2e"
+    },
+    {
+      "id": "Q052",
+      "dimension": "practices",
+      "subtopic": "DataAnalytics",
+      "stem": "Data & Analytics-Driven Decision Making: Which best represents the expert-level use of data analytics in service improvement?",
+      "options": {
+        "A": "Data challenges assumptions, drives experiments, and creates continuous learning loops",
+        "B": "Data is collected to confirm decisions already made by leadership",
+        "C": "Dashboards and KPIs are sufficient for service improvement",
+        "D": "Data analytics primarily validates prior decisions"
+      },
+      "answer": "A",
+      "explanation": "Coursera from Google - Google Data Analytics Professional Certificate (https://www.coursera.org/professional-certificates/google-data-analytics)",
+      "resource_url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+      "source": "original",
+      "review_status": "",
+      "qhash": "d4527f2ea26cc29d"
+    },
+    {
+      "id": "Q056",
+      "dimension": "practices",
+      "subtopic": "Experimentation",
+      "stem": "Experimentation & A/B Testing: A team says they ran one successful A/B test and are ready to scale the winner. What does an expert know that this team may be missing?",
+      "options": {
+        "A": "Continuous experimentation reduces risk, improves outcomes, and requires ongoing iteration — not just one test then scale",
+        "B": "Scaling fast is always the priority after any positive test",
+        "C": "A single test result is statistically reliable enough to scale",
+        "D": "A/B testing is only relevant for digital marketing campaigns"
+      },
+      "answer": "A",
+      "explanation": "Coursera - What is A/B Testing (https://www.coursera.org/articles/ab-testing)",
+      "resource_url": "https://www.coursera.org/articles/ab-testing",
+      "source": "original",
+      "review_status": "",
+      "qhash": "4a4a0e2fc7e693d3"
+    },
+    {
+      "id": "Q050",
+      "dimension": "practices",
+      "subtopic": "Agile",
+      "stem": "Agile Project & Product Management: Which statement best describes the Agile practice in service innovation?",
+      "options": {
+        "A": "Agile replaces all planning with spontaneous team decisions",
+        "B": "Agile is primarily about daily standup meetings",
+        "C": "Agile enables continuous value delivery through iterative cycles with adaptive prioritization and stakeholder alignment",
+        "D": "Agile means moving fast through tasks without documentation"
+      },
+      "answer": "C",
+      "explanation": "Coursera from Google - Agile Project Management  (https://www.coursera.org/learn/agile-project-management)",
+      "resource_url": "https://www.coursera.org/learn/agile-project-management",
+      "source": "original",
+      "review_status": "",
+      "qhash": "886033b1ec8a8cef"
+    },
+    {
+      "id": "Q057",
+      "dimension": "practices",
+      "subtopic": "Platforms",
+      "stem": "Platform & Ecosystem Design: What distinguishes a platform business from a traditional software product company?",
+      "options": {
+        "A": "A platform is a more advanced software product with additional features",
+        "B": "Platforms orchestrate multi-sided ecosystems and co-create value across participant",
+        "C": "Platforms focus on internal efficiency while products focus on external users",
+        "D": "Platform companies do not build their own software"
+      },
+      "answer": "B",
+      "explanation": "Coursera - Platform Thinking: Designing a Platform (https://www.coursera.org/learn/platform-thinking-designing-a-platform)",
+      "resource_url": "https://www.coursera.org/learn/platform-thinking-designing-a-platform",
+      "source": "original",
+      "review_status": "",
+      "qhash": "772d3ca0eebec567"
+    },
+    {
+      "id": "Q054",
+      "dimension": "practices",
+      "subtopic": "OpenInnovation",
+      "stem": "Open Innovation & Open Source Collaboration: Which statement reflects the expert understanding of open innovation in service organizations?",
+      "options": {
+        "A": "Open source only applies to software development teams",
+        "B": "Innovation must stay internal to protect intellectual property",
+        "C": "Sharing knowledge externally always reduces competitive advantage",
+        "D": "Value in open innovation emerges from ecosystems, shared platforms, and external community knowledge"
+      },
+      "answer": "D",
+      "explanation": "Coursera DGTL - From Basics to Open Innovation  (https://www.coursera.org/learn/open-innovation-entrepreneurship)",
+      "resource_url": "https://www.coursera.org/learn/open-innovation-entrepreneurship",
+      "source": "original",
+      "review_status": "",
+      "qhash": "ee937025da7158b2"
+    },
+    {
+      "id": "Q051",
+      "dimension": "practices",
+      "subtopic": "Human-CenteredServiceDesign",
+      "stem": "Human-Centered Service Design Thinking: A novice says \"Design thinking is just brainstorming.\" What does an expert know that the novice misses?",
+      "options": {
+        "A": "Brainstorming is the most important phase of design thinking",
+        "B": "Design thinking skips user research to focus on rapid delivery",
+        "C": "Design thinking is only applicable to physical product design",
+        "D": "Design thinking is a structured process of empathy, prototyping, testing, and iteration"
+      },
+      "answer": "D",
+      "explanation": "Coursera from UC San Diego - Human-Centered Design: An Introduction (https://www.coursera.org/learn/human-computer-interaction)",
+      "resource_url": "https://www.coursera.org/learn/human-computer-interaction",
+      "source": "original",
+      "review_status": "",
+      "qhash": "df22fe3ed525920f"
+    },
+    {
+      "id": "Q031",
+      "dimension": "cultures",
+      "subtopic": "Japan",
+      "stem": "Kazu Shimada became an ISSIP Ambassador in 2024. What is Japan's largest funder of science and technology that has included support for service innovation-related projects?",
+      "options": {
+        "A": "JST (Japan Science and Technology)",
+        "B": "T-Tech (Tokyo Tech)",
+        "C": "Kyoto University",
+        "D": "Future University (Hokkaido)"
+      },
+      "answer": "A",
+      "explanation": "Japan Science & Technology (JST)",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "4acfb5627c0a0bd0"
+    },
+    {
+      "id": "Q033",
+      "dimension": "cultures",
+      "subtopic": "Spanish_ElSistema1",
+      "stem": "Which organization matches the following official mission? \"To systematize music instruction and collective practice through symphony orchestras and choruses as instruments of social organization and humanistic development, aimed at rescuing vulnerable children and youth.\"",
+      "options": {
+        "A": "El Sistema",
+        "B": "Suzuki Association",
+        "C": "EU Orchestra",
+        "D": "Juilliard Advancement"
+      },
+      "answer": "A",
+      "explanation": "Cultural excellence - a great exemplar service innovation",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "82e98056da8fbf65"
+    },
+    {
+      "id": "Q034",
+      "dimension": "cultures",
+      "subtopic": "Spanish_ElSistema2",
+      "stem": "Which organization was established in Venezuela in 1975 with the pioneering mission to combat poverty by utilizing intensive, community-based orchestral and choral training as a primary vehicle for social reform and youth development?",
+      "options": {
+        "A": "YOLA",
+        "B": "El Sistema",
+        "C": "Orechestra Cateura",
+        "D": "Big Noise"
+      },
+      "answer": "B",
+      "explanation": "Cultural excellence - a great exemplar service innovation",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "0a42076f1ee33b2a"
+    },
+    {
+      "id": "Q039",
+      "dimension": "cultures",
+      "subtopic": "China",
+      "stem": "Live-Stream Commerce as an Interactive Service: What transition in consumer behavior did live-stream commerce facilitate in the Chinese market?",
+      "options": {
+        "A": "Shifting from static, search-based shopping to real-time interactive entertainment.",
+        "B": "Moving from active social engagement to static, search-based digital marketplaces.",
+        "C": "Minimizing the interaction between the product host and the digital consumer.",
+        "D": "Encouraging consumers to rely on wholesale middlemen for all retail transactions."
+      },
+      "answer": "A",
+      "explanation": "Shopping to entertainment.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "6d4c481958ce2000"
+    },
+    {
+      "id": "Q032",
+      "dimension": "cultures",
+      "subtopic": "Spanish_Confianza",
+      "stem": "An international service design firm is launching a collaborative, multi-stakeholder health-tech initiative across Spain, Colombia, and Mexico. The lead innovator needs to secure the commitment of local hospital directors and community health leads. To build the necessary confianza (relational trust) required to move the co-creation phase forward, which strategy should the innovator prioritize?",
+      "options": {
+        "A": "Host an initial, informal dialogue to discuss shared organizational values and mutual community goals before introducing rigid project performance metrics.",
+        "B": "Present a quantitative business case with regional market data during the first meeting to demonstrate the service's operational viability and minimize perceived financial risk.",
+        "C": "Initiate the partnership by delivering a comprehensive legal framework and non-disclosure agreements to establish a baseline of security and formal seriousness.",
+        "D": "Establish a centralized, shared digital workspace immediately to document all initial communication and project expectations transparently."
+      },
+      "answer": "A",
+      "explanation": "Cultural sensitivity - doing business with confidence requires relationship building informal before formal",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "9ad599f6d2989bbd"
+    },
+    {
+      "id": "Q035",
+      "dimension": "cultures",
+      "subtopic": "Japan",
+      "stem": "Service Excellence in Japanese Culture: Within the ISSIP T-Shaped framework for culture, what defines the expert distinction regarding Japan’s contribution to service excellence?",
+      "options": {
+        "A": "Focusing primarily on the development of physical products through heavy industrialization.",
+        "B": "Implementing large-scale structural transformations to achieve rapid organizational change.",
+        "C": "Utilizing high-speed automation to reduce human involvement in hospitality interactions.",
+        "D": "Embedding small frontline improvements into daily routines to drive continuous excellence."
+      },
+      "answer": "D",
+      "explanation": "Japan is the home of Kaizen - continuous small improvement by those doing the work.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "04da57314f9a83cc"
+    },
+    {
+      "id": "Q030",
+      "dimension": "cultures",
+      "subtopic": "Germany",
+      "stem": "Jens Neuhiuttler became an ISSIP Board Member in 2026. What is Germany’s largest applied research organization, which includes service systems innovation work?",
+      "options": {
+        "A": "TUM Berlin",
+        "B": "VTT",
+        "C": "SAP Research",
+        "D": "Fraunhofer"
+      },
+      "answer": "D",
+      "explanation": "Fraunhofer (reference: https://en.wikipedia.org/wiki/Fraunhofer-Gesellschaft)",
+      "resource_url": "https://en.wikipedia.org/wiki/Fraunhofer-Gesellschaft",
+      "source": "original",
+      "review_status": "",
+      "qhash": "749978ddea5420d8"
+    },
+    {
+      "id": "Q036",
+      "dimension": "cultures",
+      "subtopic": "India",
+      "stem": "Scalable Service Systems in India: In the context of India’s service geography, what does an expert view as the primary driver of innovation beyond customer-facing interfaces?",
+      "options": {
+        "A": "The creation of isolated software applications for specific regional consumer markets.",
+        "B": "The focus on hardware manufacturing as the foundation for all service interactions.",
+        "C": "The management of global delivery models and scalable digital talent ecosystems.",
+        "D": "The replacement of digital infrastructure with traditional human-centered processes."
+      },
+      "answer": "C",
+      "explanation": "Historically India played a major role in global scaling of Information Technology help desk outsourcing in the early 2000s.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "674923f14583e337"
+    },
+    {
+      "id": "Q038",
+      "dimension": "cultures",
+      "subtopic": "China",
+      "stem": "The Impact of QR Code Payments in Chinese Geography: What was a primary benefit of China’s adoption of QR code mobile payments compared to traditional card-based systems?",
+      "options": {
+        "A": "It enabled instant transactions for merchants of all sizes without specialized hardware.",
+        "B": "It mandated the use of expensive point-of-sale hardware for all small businesses.",
+        "C": "It restricted digital transfers to high-value transactions within large corporate banks.",
+        "D": "It encouraged a shift back to cash-heavy transactions for improved financial privacy."
+      },
+      "answer": "A",
+      "explanation": "Smartphone standards for small, medium, and large ecosystem partners that share a common language and culture can scale rapidly.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "704ac1f23a52bff0"
+    },
+    {
+      "id": "Q037",
+      "dimension": "cultures",
+      "subtopic": "China",
+      "stem": "China's Integrated \"Super-App\" Ecosystems: How did the \"Super-App\" innovation in China, such as WeChat, fundamentally change service delivery for the consumer?",
+      "options": {
+        "A": "By focusing solely on messaging features while ignoring other daily utility services.",
+        "B": "By embedding third-party mini-programs into a single interface for seamless access.",
+        "C": "By requiring users to download multiple specialized apps for every daily transaction.",
+        "D": "By replacing all digital interactions with physical storefronts to enhance security."
+      },
+      "answer": "B",
+      "explanation": "Integration architectures for small, medium, and large ecosystem partners that share a common language and culture can scale rapidly.",
+      "resource_url": "",
+      "source": "original",
+      "review_status": "",
+      "qhash": "12bcdb87bafff314"
+    }
+  ]
+}
