@@ -28,6 +28,10 @@ longer counts revision rounds, speaks of independent reviews and names the 2026-
 named" the textstat package (N3); Changes to the plan records the beta-2 exporter and the re-run branch checks (N4);
 routing and resume (R-20) are checked in the browser (N5); Responsibilities points to "Generative AI use, p. 13" (N7);
 the plan and the R-21 paragraph no longer present AI-made work as the team's alone (M10).
+Revised 2026-10-09: the Sponsor answered the requirement questions on ISSIP Slack on 2026-10-08 (Jim Spohrer,
+18:24 ET): R-21/R-05 proposal accepted, R-22 accounts not needed at this stage, R-11 kept as a firm rule, a fixed
+or growing bank both acceptable. The Sponsor-review paragraph, Table 1 notes and the text that asked him now report
+his answers. R-13 statements are unchanged.
 """
 
 TITLE = ("Exploring AI for Personalizing Multiple Choice Questions in the ISSIP Service Innovation "
@@ -196,7 +200,8 @@ RESULTS = [
      "stay on the candidate's device, as ISSIP's own HTML quiz does; the site then collects nothing personal, "
      "which is what the team told the Sponsor at the PDR. "
      "Accounts, the consent statement and a deletion path are needed only if ISSIP needs to verify a candidate's "
-     "quiz score before the interview or wants aggregate results, which the team is asking the Sponsor."),
+     "quiz score before the interview or wants aggregate results; the Sponsor answered that ISSIP needs neither "
+     "at this stage (ISSIP Slack, 2026-10-08)."),
     (None, "R-13, Readability: not met by the Sponsor's bank itself. The project's Flesch-Kincaid implementation "
      "(AI-written, in the personalize package), not the textstat package that VCRM V2.0 named, scores the stem and "
      "each answer option as its own sentence: mean grade 14.8 (median 14.6, range 7.2 to 24.4); 92 of 100 questions are above "
@@ -230,15 +235,17 @@ RESULTS = [
      "guidance at the PDR, as recorded in the team's notes of 2026-10-03, is that regional framing be geographic "
      "rather than cultural. If only the cultures questions whose answer holds in the target region receive "
      "variants (1 to 6 of the 10), region-only branches would differ in only 1 to 6 of 100 questions. The team "
-     "will propose to the Sponsor that regional variants cover only cultures questions whose correct answer holds "
+     "proposed to the Sponsor that regional variants cover only cultures questions whose correct answer holds "
      "in the target region, confirmed in subject-matter review; that named-organization questions stay identical "
-     "in every branch; and that R-05 be changed to match. The alternatives are geographic framing of adaptable "
-     "scenarios, or region-specific questions supplied by ISSIP."),
+     "in every branch; and that R-05 be changed to match. The Sponsor accepted the proposal (ISSIP Slack, 2026-10-08). "
+     "The alternatives were geographic framing of adaptable scenarios, or region-specific questions supplied "
+     "by ISSIP."),
     (None, "(2) Accounts against privacy: accounts give cross-device resume and would let ISSIP see results, but "
      "the team told the Sponsor at the PDR that no personal data would be collected, and the Sponsor frames the quiz as a "
      "candidate's self-check (ISSIP's own quiz shows the score on screen and sends nothing). The team chose no "
-     "accounts by default and is asking the Sponsor whether ISSIP wants anything beyond a candidate's own feedback; "
-     "if it does, accounts return with a consent statement aligned with ISSIP's existing consent form, a "
+     "accounts by default and asked the Sponsor whether ISSIP wants anything beyond a candidate's own feedback; "
+     "he answered that ISSIP needs neither score verification nor aggregate results at this stage "
+     "(ISSIP Slack, 2026-10-08). If that changes, accounts return with a consent statement aligned with ISSIP's existing consent form, a "
      "recorded consent time and a deletion path."),
     (None, "(3) Readability against reviewer capacity and answer-key risk: a grade-10 target would mean rewriting "
      "92 of 100 questions and a grade-12 target 80; the team chose grade 12 because every rewrite risks the answer "
@@ -260,7 +267,7 @@ IMPACT = [
      "resume (R-20) are checked in the browser, not by these scripts, and Firebase mode is untested. AI-generated "
      "variants can be added "
      "in the next prototype and checked by the same scripts."),
-    (None, "Generation work narrows if the Sponsor agrees. The "
+    (None, "Generation work narrows, because the Sponsor accepted the R-21 change (ISSIP Slack, 2026-10-08). The "
      "VCRM plans about 276 variants (24 adaptable scenarios × 9 persona-stage versions + 60 regional). The "
      "heuristic labels 18 adaptable scenarios outside the cultures set, which gives 222 (162 + 60). If regional "
      "variants cover only the cultures questions whose answer holds (1 to 6 of 10), the regional share falls from "
@@ -286,11 +293,11 @@ TABLE1 = [
     ("R-03", "Fifty-four branch question sets (3 personas × 3 career stages × 6 regions) shall be delivered, each containing exactly 100 questions, in JSON, CSV and HTML form.", "Functional",
      "Partly verified: validator in full mode, 54 of 54 JSON files with 100 questions each, 0 errors. CSV and HTML exports are not yet counted as site deliverables."),
     ("R-05", "Any two branches that differ in persona or in career stage shall differ in at least 20 rewritten scenarios or attached resources. Any two branches that differ only in region shall differ in all ten cultures questions and in nothing else.", "Performance",
-     "Not met, as expected: 0 differing stems in all 1,431 branch pairs, because no rewritten variant exists yet. Proposed change: region-only pairs differ exactly in the cultures questions that have regional variants. Open: whether 20 adaptable scenarios or resources exist (the heuristic finds 18 scenarios outside the cultures set)."),
+     "Not met, as expected: 0 differing stems in all 1,431 branch pairs, because no rewritten variant exists yet. Change accepted by the Sponsor (ISSIP Slack, 2026-10-08): region-only pairs differ exactly in the cultures questions that have regional variants. Open: whether 20 adaptable scenarios or resources exist (the heuristic finds 18 scenarios outside the cultures set)."),
     ("R-06", "No single answer position (A–D) shall hold the correct answer for more than 30% of the questions in any branch.", "Performance",
      "Verified by test: 25% for each letter in all 54 branches (bank as supplied: correct choice listed first for 100 of 100)."),
     ("R-11", "No personalized variant shall change the correct answer or the competency a question tests. The correct answer for each question ID shall be identical in all 54 branches.", "Public health, safety, and welfare",
-     "V2.0 raised R-11 from a desired outcome ('should') to a requirement ('shall'); the SOW had kept it as desired at the Sponsor's request on 2026-09-14. The team asks the Sponsor to confirm the firm rule. Partly verified: the single answer key is identical in all 54 branches (0 mismatches). No personalized variant exists yet, so the competency clause is untested."),
+     "V2.0 raised R-11 from a desired outcome ('should') to a requirement ('shall'); the SOW had kept it as desired at the Sponsor's request on 2026-09-14. The Sponsor confirmed the firm rule (ISSIP Slack, 2026-10-08). Partly verified: the single answer key is identical in all 54 branches (0 mismatches). No personalized variant exists yet, so the competency clause is untested."),
     ("R-12", "Branch files shall be UTF-8 encoded. Dates, currency and units shall be written in internationally unambiguous form. Non-Latin and right-to-left text shall display correctly.", "Global",
      "Partly verified: 54 of 54 files decode as strict UTF-8 and the bank has 0 replacement characters. Rendering in three browsers and on a phone has not been run."),
     ("R-13", "Question and resource text shall be readable at a US grade 12 reading level or below.", "Cultural, social",
@@ -300,16 +307,18 @@ TABLE1 = [
     ("R-20", "The same profile (persona, career stage, region) shall always route to the same branch with identical content; only question order shall change between attempts.", "Reliability",
      "Largely verified by test in demo mode: 10 of 10 attempts recorded the same branch ID and version with 10 distinct orders; resume restored answers, flag and the first six order positions; branch file hashed identically on two fetches; 54 of 54 files identical across two from-scratch builds. Firebase mode not tested. Two gaps remain: resume was compared on the first six positions of the order, and the file hash was taken on two fetches rather than once per attempt."),
     ("R-21", "Each of the ten cultures questions shall exist in six regional variants (East Asia, South Asia, Middle East, Africa, South America, Western). A branch shall carry only the variant for its region.", "Functional",
-     "Not met as written: 4 of 10 questions (Q030, Q031, Q033, Q034) ask for a named organization and cannot be reframed; 5 (Q035–Q039) may be reframable if a subject-matter reviewer confirms the answer holds in the target region; Q032 is a scenario that can be reframed. Proposed change: regional variants only for cultures questions whose correct answer holds in the target region, confirmed in SME review; named-organization questions stay identical in every branch. Open: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East."),
+     "Not met as written: 4 of 10 questions (Q030, Q031, Q033, Q034) ask for a named organization and cannot be reframed; 5 (Q035–Q039) may be reframable if a subject-matter reviewer confirms the answer holds in the target region; Q032 is a scenario that can be reframed. Change accepted by the Sponsor (ISSIP Slack, 2026-10-08): regional variants only for cultures questions whose correct answer holds in the target region, confirmed in SME review; named-organization questions stay identical in every branch. Open: the site's Africa card includes North Africa, while the Sponsor's examples put Egypt under the Middle East."),
     ("R-22", "The site shall store personal data only with recorded consent and only in the listed account fields. Each record shall be visible only to that candidate and administrators, and shall be deletable on request.", "Public health, safety, and welfare (privacy)",
-     "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Proposed change: the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). Accounts and a consent statement aligned with ISSIP's existing consent form only if ISSIP needs to verify a candidate's quiz score before the interview or wants aggregate results; Sponsor to confirm."),
+     "Partly verified: the client-side consent gate works and the account record holds the 10 fields the rules allow. Not met: attempt records store 9 further fields not named in the consent text; demo mode stores no consent time; Firebase login accounts and attempts are not consent-gated on the server; in demo mode any signed-in user can read any profile; there is no deletion path; rules reviewed, not executed. Change accepted by the Sponsor (ISSIP Slack, 2026-10-08): the site shall store no personal data: the routing answers select the version and progress and scores stay on the candidate's device (the PDR rule). Accounts and a consent statement aligned with ISSIP's existing consent form only if ISSIP needs to verify a candidate's quiz score before the interview or wants aggregate results; the Sponsor answered that ISSIP needs neither at this stage."),
 ]
 TABLE1_FOOTER = "Version 2.1, Last Modified 2026-10-06"
-SPONSOR_REVIEW = ("Requirement changes to R-05, R-11, R-21 and R-22 (R-22 back to the PDR rule that the site stores no "
-                  "personal data, unless ISSIP needs to verify quiz scores or wants aggregate results) are to be "
-                  "reviewed with the Sponsor; R-13 was changed by the team (target grade 12) and is reported to the "
-                  "Sponsor for information. "
-                  "[TEAM: replace with the Sponsor's response and its date (Slack or meeting notes) before submission.]")
+SPONSOR_REVIEW = ("The Sponsor reviewed the requirement changes on ISSIP Slack on 2026-10-08 (Jim Spohrer, 18:24 ET), "
+                  "asking the team to keep the design simple so that it finishes on time. R-21 and R-05 (regional "
+                  "variants only for cultures questions whose answer holds in the target region): accepted. R-22 (no "
+                  "personal data; accounts only if ISSIP needs to verify quiz scores or wants aggregate results): ISSIP "
+                  "needs neither at this stage. R-11: kept as a firm rule. He added that the design may assume a "
+                  "growing question bank if that is easier, and that a fixed bank is fine. R-13 was changed by the team "
+                  "(target grade 12) and was not among the questions sent to the Sponsor.")
 AI_STATEMENT = [
     ("Generative AI use", "ISSIP places no restrictions on AI use (Sponsor, ISSIP Slack, 2026-09-11) and "
      "encouraged the team to use AI tools (ISSIP Slack, 2026-09-26). The exporter, the check scripts, the beta test "
