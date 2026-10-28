@@ -1,4 +1,4 @@
-# Personalized question set, draft-1 (2026-10-27)
+# Personalized question set, draft-1 (2026-10-27, revised 2026-10-28)
 
 Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude-opus-5-5, drafted in conversation, no API calls, $0.
 **Status: draft. Nothing here is SME-approved yet (R-08, R-09).** Every question carries `review_status: "unreviewed"`.
@@ -8,7 +8,7 @@ Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude
 - The 49 workplace-scenario questions have 9 versions each, one for every sector × career stage combination (441 versions).
 - Q032 has 6 regional versions. Q035–Q039 have a regional version only where a well-known local example keeps the answer true (R-21, ISSIP ruling of 2026-10-08), which gives 10 regional versions in total.
 - Every hint has a Coursera link. ISSIP's 33 original links are kept, and 69 questions gained one.
-- Sector-specific answer options appear in Q009, Q010, Q022, Q064, Q067 and Q090. In Q022 and Q064 the wording of the correct option changes; the letter does not.
+- Sector-specific wrong options appear in Q009, Q010, Q064, Q067 and Q090. The correct option has the same wording in all 54 branches (R-11). In Q022 and Q064 the correct option was made sector-neutral on 2026-10-28, and the sector detail stays in the question and the wrong options.
 
 ## Files
 | File | What it is |
@@ -29,9 +29,9 @@ Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude
   - R-12: clean.
   - R-11: 0 answer-letter mismatches.
   - R-05: persona or stage pairs differ in 49 or more stems.
-  - R-13: 0 questions above grade 12 by both the primary method and the one-passage method; mean 10.1 for the first branch, 9.8 to 10.1 across all 54.
+  - R-13: 0 questions above grade 12 by both the primary method and the one-passage method; mean 10.0 for the first branch, 9.8 to 10.1 across all 54.
 - Expected deviations:
-  - **R-11** reports 216 option-text mismatches. These are the declared sector options listed above.
+  - **R-11** reports 180 option-text mismatches. These are the sector-specific wrong options listed above; no correct option differs.
   - **R-05**: region-only pairs differ in 1–3 questions, not 10, because of the R-21 ruling.
   - **R-13**: the script's "mean ≤ 10.0" text is the V2.0 criterion. V2.2 requires no question above 12.0, with the mean reported.
 

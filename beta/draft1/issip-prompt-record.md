@@ -16,7 +16,7 @@ Each record in `issip-provenance.jsonl` points to one section of this file by it
    - early: analyst or coordinator
    - mid: manager or director
    - late: executive
-3. Change an answer option only where it names the original workplace. Each such change is listed as a sector-specific option and flagged for reviewers.
+3. Change an answer option only where it names the original workplace. Each such change is listed as a sector-specific option and flagged for reviewers. Never reword the correct option by sector. It stays word-for-word the same in all 54 branches (R-11, a firm rule for ISSIP). On 2026-10-28 the correct options of Q022 and Q064 were made sector-neutral after Gui's check.
 4. Where the options depend on a domain (healthcare, airlines, hotels), keep that domain and change only who owns the setting.
 5. Leave hints unchanged in wording, apart from the plain-language pass.
 
