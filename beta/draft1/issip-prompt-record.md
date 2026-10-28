@@ -59,3 +59,17 @@ Each record in `issip-provenance.jsonl` points to one section of this file by it
 3. Where a link ISSIP already chose fits the topic, reuse it. Otherwise use a course found in Coursera's own pages by web search on 2026-10-27.
 4. Swap out a course when its page shows it is a poor fit. "Introduction to Service Innovation and Management" turned out to be about healthcare process improvement, so it was replaced.
 5. Hints must still read at grade 12 or below.
+
+## leadin
+
+**Request from the operator**
+- 2026-10-28: "We need to make the personalised version of all these questions not just simple". The operator chose a workplace lead-in for each sector × career stage before the fact questions, and sector × stage personalization for the cultures questions too.
+
+**Rules applied to the 51 questions whose answer is a fact (45 knowledge questions, Q032 and Q035–Q039)**
+1. Build each version as the sector and stage's role sentence, then one task sentence for that sector and the question, then the plain-language question.
+   - The roles: analyst, product manager or executive at a technology services company; graduate assistant, research center director or dean at a university; policy analyst, program manager or head of a public agency.
+   - The task sentence names who the reader works with at that stage: manager, team or board; advisor, faculty or provost; supervisor, staff or elected officials.
+2. Never change the options, the correct answer or the hint (R-11).
+3. A lead-in sets the scene only. It must not hint at the answer, rule out an option, or add a fact the question depends on.
+4. In regional sets, the lead-in goes before that region's version, so the cultures questions vary by sector, stage and region.
+5. Each version must read at grade 12 or below by every method the team uses. The source is `leadins.py`.

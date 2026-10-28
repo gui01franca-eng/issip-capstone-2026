@@ -14,10 +14,15 @@ def content_sha(questions):   # same as personalize/site_export.py
 
 def pick(q, sec, st, reg):
     if q["kind"] == "scenario":
-        v = next(v for v in q["variants"] if v.get("sector") == sec and v.get("stage") == st); return v, "variant-sector-stage"
+        v = next(v for v in q["variants"] if v.get("sector") == sec and v.get("stage") == st and not v.get("leadIn")); return v, "variant-sector-stage"
+    lead = next((v for v in q["variants"] if v.get("leadIn") and v["sector"] == sec and v["stage"] == st), None)
     if q["kind"] in ("regional", "regional-maybe"):
         v = next((v for v in q["variants"] if v.get("region") == reg and not v.get("keepOriginal") and not v.get("plainBase")), None)
-        if v: return v, "variant-region"
+        if v:
+            if lead:   # the region's version with this sector and stage's lead-in in front
+                return {"stem": lead["leadIn"] + " " + v["stem"], "options": v["options"], "sha": v["sha"] + "+" + lead["sha"]}, "variant-region+leadin"
+            return v, "variant-region"
+    if lead: return lead, "variant-leadin"
     return {"stem": q["plain"]["stem"], "options": q["plain"]["options"], "sha": next((v["sha"] for v in q["variants"] if v.get("plainBase")), "")}, "plain-rewrite"
 
 n = 0
@@ -37,13 +42,14 @@ for f in sorted(src.glob("*.json")):
                   "source": source, "review_status": "unreviewed", "variant_sha": v.get("sha", "")})
         qs.append(y)
     b["questions"] = qs
-    b["version"] = "draft-1"
+    b["version"] = "draft-2"
     b["content_sha"] = content_sha(qs)
     g = b.setdefault("generated", {})
     g["exporter"] = "make_branches.py (Ittehad, 2026-10-27) over " + str(g.get("exporter", ""))
     g["variants_used"] = sum(1 for y in qs if y["source"] != "original")
-    g["note"] = ("Draft for ISSIP review. Every question is a plain-language rewrite (grade 12 or below) or a "
-                 "sector/stage or regional version, drafted with Claude; none is SME-approved yet (R-08/R-09). "
+    g["note"] = ("Draft for ISSIP review. Every question is personalized: a sector/stage version, or a "
+                 "workplace lead-in for this sector and stage before the plain-language question, plus regional versions where "
+                 "the answer holds. All at grade 12 or below, drafted with Claude; none is SME-approved yet (R-08/R-09). "
                  "Answer letters and question IDs are unchanged from beta-2.")
     (out / f.name).write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8"); n += 1
 print("wrote", n, "branch files to", out)
