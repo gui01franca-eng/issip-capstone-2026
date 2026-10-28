@@ -1,0 +1,309 @@
+<title>ISSIP Variant Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: sticky toolbar; question list on the left, one question at a time on the right (original on top, 3x3 grid of versions below). */
+:root{
+  --bg:#FBFAF8; --panel:#FFFFFF; --ink:#1E2A2E; --muted:#5E6A6C; --line:#DDD8D0; --soft:#F1EEE9;
+  --accent:#1F6F6A; --accent-soft:#E3F0EE; --mark:#F7E0D8; --mark-ink:#7A2E1E;
+  --ok:#2F7D4F; --ok-soft:#E4F2E9; --warn:#A35F12; --warn-soft:#FBEEDB; --bad:#B23A2B; --bad-soft:#F8E3DF;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141A1C; --panel:#1B2326; --ink:#E7ECEC; --muted:#9AA7A8; --line:#2F3A3D; --soft:#222C2F;
+  --accent:#5BB3AC; --accent-soft:#1E3533; --mark:#4A2A22; --mark-ink:#F5C9BB;
+  --ok:#6CC28E; --ok-soft:#1D3326; --warn:#E3A55A; --warn-soft:#3A2C17; --bad:#EE8A7C; --bad-soft:#3B211D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141A1C; --panel:#1B2326; --ink:#E7ECEC; --muted:#9AA7A8; --line:#2F3A3D; --soft:#222C2F;
+  --accent:#5BB3AC; --accent-soft:#1E3533; --mark:#4A2A22; --mark-ink:#F5C9BB;
+  --ok:#6CC28E; --ok-soft:#1D3326; --warn:#E3A55A; --warn-soft:#3A2C17; --bad:#EE8A7C; --bad-soft:#3B211D; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:10px;max-width:1400px;margin:0 auto}
+.brand{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+.brand h1{font:600 20px/1.2 var(--display);margin:0;text-wrap:balance}
+.brand span{font-size:12.5px;color:var(--muted)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ctl input,.ctl select{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 8px;min-width:0}
+#reviewer{width:11rem}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.track{width:120px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);width:0}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;max-width:1400px;margin:0 auto;padding-block:20px 60px}
+nav.qs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;max-height:calc(100vh - 100px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+nav.qs h3{font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;padding:12px 12px 6px}
+nav.qs button{display:flex;width:100%;gap:8px;align-items:baseline;text-align:left;border:0;border-top:1px solid var(--soft);background:none;padding:7px 12px;cursor:pointer}
+nav.qs button:hover{background:var(--soft)}
+nav.qs button[aria-current="true"]{background:var(--accent-soft)}
+nav.qs .id{font:500 12.5px var(--mono);min-width:3.2em}
+nav.qs .sk{flex:1;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.qs .n{font:12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+nav.qs .n.done{color:var(--ok)}
+.mobilepick{display:none}
+main{min-width:0;display:flex;flex-direction:column;gap:18px}
+details.how{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 16px}
+details.how summary{cursor:pointer;font-weight:600}
+details.how ol{margin:8px 0 4px;padding-left:20px;max-width:75ch}
+details.how li{margin:4px 0}
+.orig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.eyebrow b{font:600 22px/1 var(--display);color:var(--ink)}
+.chip{font:500 11.5px var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip.reg{background:var(--warn-soft);color:var(--warn)}
+.skill{font-size:15px}
+.skill em{font-style:normal;color:var(--muted)}
+.stem{max-width:80ch}
+.opts{display:grid;gap:4px;margin:0;padding:0;list-style:none;max-width:80ch}
+.opts li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;font-size:14px;padding:3px 6px;border-radius:5px}
+.opts li .L{font:600 13px var(--mono);color:var(--muted)}
+.opts li.ans{background:var(--ok-soft)}
+.opts li.ans .L{color:var(--ok)}
+.hint{font-size:13px;color:var(--muted);max-width:80ch}
+.sector{display:flex;flex-direction:column;gap:8px}
+.sector h4{margin:6px 0 0;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sector h4 span{font:400 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card[data-d="approved"]{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.card[data-d="revise"]{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
+.card[data-d="rejected"]{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.card .who{font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.card .txt{font-size:14px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+.edit{border:1px dashed var(--warn);border-radius:6px;padding:6px 8px;font-size:13px;background:var(--warn-soft)}
+.edit b{color:var(--warn);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;display:block}
+.note-src{font-size:12.5px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:auto}
+.seg button{border:0;border-left:1px solid var(--line);background:var(--bg);padding:6px 4px;cursor:pointer;font-size:13px;font-weight:500}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"][data-v="approved"]{background:var(--ok);color:var(--panel)}
+.seg button[aria-pressed="true"][data-v="revise"]{background:var(--warn);color:var(--panel)}
+.seg button[aria-pressed="true"][data-v="rejected"]{background:var(--bad);color:var(--panel)}
+.why{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.why label{display:flex;gap:6px;align-items:center}
+.why textarea{width:100%;min-height:54px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--bg);resize:vertical}
+.grid.one{grid-template-columns:minmax(0,1fr);max-width:860px}
+details.issip{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+details.issip summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+details.issip .stem,details.issip .opts{color:var(--muted)}
+.plainbox{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.lab{font:600 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.flagnote{background:var(--warn-soft);border-radius:6px;padding:8px 12px;font-size:13.5px;max-width:80ch}
+.card .opts li{font-size:13.5px}
+.kept{background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.kept b{color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+#copybox{width:100%;min-height:120px;font:12px var(--mono);border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.qs{display:none}.mobilepick{display:flex;gap:8px;align-items:center}.mobilepick select{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--panel)}.grid{grid-template-columns:minmax(0,1fr)}.track{width:70px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+
+<header class="bar"><div class="bar-in gut">
+  <div class="brand"><h1>ISSIP Variant Review</h1><span>Plain-language and personalized versions of the 100 study-guide questions · all at grade 12 or below · drafts for expert review · Penn State capstone, Oct 2026</span></div>
+  <div class="ctl">
+    <label for="reviewer">Reviewer</label><input id="reviewer" placeholder="Your name" autocomplete="name">
+    <label for="batch">Batch</label>
+    <select id="batch"><option value="0">All</option><option value="1">1 · Start here</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+    <label for="show">Show</label>
+    <select id="show"><option value="all">All items</option><option value="open">Not decided yet</option><option value="flag">Revise or reject</option></select>
+  </div>
+  <div class="prog"><span id="progtxt">0 of 0 decided</span><span class="track"><i id="progbar"></i></span></div>
+  <div class="ctl"><button class="btn primary" id="export">Download decisions (CSV)</button><button class="btn" id="copy">Copy CSV</button></div>
+</div></header>
+
+<div class="wrap gut">
+  <nav class="qs" id="qnav" aria-label="Questions"></nav>
+  <main id="main">
+    <div class="mobilepick"><label for="qpick" class="chip">Question</label><select id="qpick"></select></div>
+    <details class="how" id="how" open>
+      <summary>How to review (about 1½ minutes per item)</summary>
+      <ol>
+        <li>At the top is ISSIP's original question, then the same question in plain language. Every question and version now reads at US grade 12 or below (Flesch-Kincaid, as in the Common Core grade 11–12 band). The correct answer is in green.</li>
+        <li>For each item, check three things: the plain wording means the same as ISSIP's, and the same answer is still the only correct one; it still tests the same skill; and any workplace or region is realistic and respectful.</li>
+        <li>Choose <b>Approve</b>, <b>Revise</b> or <b>Reject</b>. For Revise or Reject, tick what went wrong and add a short note. Highlighted words differ from the text above them; an option that differs for one sector is shown in a dashed box.</li>
+        <li>Your decisions are saved in this browser as you go. When you finish, press <b>Download decisions (CSV)</b> and email the file to the student team.</li>
+      </ol>
+    </details>
+    <div id="q"></div>
+    <div class="pager"><button class="btn" id="prev">← Previous question</button><button class="btn" id="allok">Approve all undecided items of this question</button><button class="btn" id="next">Next question →</button></div>
+    <div id="copywrap" hidden><p class="hint">Copy didn't work in this browser. Select all the text below and copy it into a file named decisions.csv.</p><textarea id="copybox" readonly></textarea></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = /*DATA*/;
+const SECT = {industry:"Industry", academia:"Academia", government:"Government"};
+const STAGE = {early:"Early career", mid:"Mid career", late:"Late career"};
+const KEY = "issip-variant-review-v2";
+let S = {reviewer:"", d:{}, cur:0, batch:"0", show:"all"};
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.d) S = Object.assign(S, saved); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const vid = (q,v) => q.id + "|" + v.key;
+function mark(orig, text){
+  const words = new Set((orig.toLowerCase().match(/[a-z0-9'’-]+/g) || []));
+  const small = new Set(["a","an","the","at","in","on","of","to","for","and","or","is","are","as","by","it","its","you","your","that","this","has","have","been","be","who","with","from","their","they","i"]);
+  return text.split(/(\s+)/).map(t => {
+    const w = (t.toLowerCase().match(/[a-z0-9'’-]+/g) || []).filter(x => !small.has(x));
+    return w.length && w.some(x => !words.has(x)) ? "<mark>" + esc(t) + "</mark>" : esc(t);
+  }).join("");
+}
+const live = q => q.variants.filter(v => !v.keepOriginal);
+function list(){ return DATA.filter(q => S.batch === "0" || String(q.batch) === S.batch); }
+function counts(qs){ let n=0, d=0; qs.forEach(q => live(q).forEach(v => { n++; if (S.d[vid(q,v)] && S.d[vid(q,v)].o) d++; })); return [d,n]; }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),2200); }
+
+function renderNav(){
+  const qs = list(); if (S.cur >= qs.length) S.cur = 0;
+  let html = "", lastB = null;
+  qs.forEach((q,i) => {
+    if (q.batch !== lastB){ html += `<h3>Batch ${q.batch}${q.batch===1?" · start here":""}</h3>`; lastB = q.batch; }
+    const [d,n] = counts([q]);
+    html += `<button data-i="${i}" aria-current="${i===S.cur}"><span class="id">${q.id}</span><span class="sk">${esc(q.kind==="fixed" ? q.plain.stem : q.skill)}</span><span class="n ${d===n&&n?"done":""}">${d}/${n}</span></button>`;
+  });
+  $("#qnav").innerHTML = html;
+  $("#qpick").innerHTML = qs.map((q,i) => { const [d,n]=counts([q]); return `<option value="${i}" ${i===S.cur?"selected":""}>${q.id} · ${d}/${n} decided · ${esc(q.kind==="fixed" ? q.plain.stem.slice(0,60) : q.skill)}</option>`; }).join("");
+  const [d,n] = counts(qs);
+  $("#progtxt").textContent = `${d} of ${n} decided`;
+  $("#progbar").style.width = (n ? 100*d/n : 0) + "%";
+}
+
+function opts(q, o, cmp, editedOnly){
+  return `<ul class="opts">${Object.entries(o).filter(([L]) => !editedOnly || editedOnly.includes(L)).map(([L,t]) => `<li class="${L===q.answer?"ans":""}"><span class="L">${L}</span><span>${cmp ? mark(cmp[L], t) : esc(t)}</span></li>`).join("")}</ul>`;
+}
+function card(q, v){
+  const id = vid(q,v), dec = S.d[id] || {};
+  const head = v.plainBase ? `<span>Plain-language rewrite</span><span>Grade ${v.grade}</span>`
+    : v.sector ? `<span>${STAGE[v.stage]} · grade ${v.grade}</span><span>${esc(v.setting)}</span>` : `<span>${esc(v.regionName)} · grade ${v.grade}</span><span>${esc(v.setting)}</span>`;
+  let body;
+  if (v.plainBase){
+    body = `<div class="txt">${mark(q.issip.stem, v.stem)}</div>${opts(q, v.options, q.issip.options)}<div class="hint">Hint: ${mark(q.issip.hint, q.plain.hint)}</div>`;
+  } else {
+    const edits = (v.editedOptions||[]).map(L => `<div class="edit"><b>Option ${L} for this sector${L===q.answer?" · correct answer":""}</b>${mark(q.plain.options[L], v.options[L])}</div>`).join("");
+    body = `<div class="txt">${mark(q.plain.stem, v.stem)}</div>${edits}`;
+  }
+  const note = v.note ? `<div class="note-src">${esc(v.note)}</div>` : "";
+  const flagged = dec.o === "revise" || dec.o === "rejected";
+  return `<article class="card" data-id="${esc(id)}" data-d="${dec.o||""}">
+    <div class="who">${head}</div>${body}${note}
+    <div class="seg" role="group" aria-label="Decision for ${esc(q.id)} ${esc(v.key)}">
+      <button data-v="approved" aria-pressed="${dec.o==="approved"}">Approve</button>
+      <button data-v="revise" aria-pressed="${dec.o==="revise"}">Revise</button>
+      <button data-v="rejected" aria-pressed="${dec.o==="rejected"}">Reject</button>
+    </div>
+    <div class="why" ${flagged?"":"hidden"}>
+      <label><input type="checkbox" id="a-${esc(id)}" data-f="a" ${dec.a?"checked":""}> The answer is no longer right, or not the only right one</label>
+      <label><input type="checkbox" id="c-${esc(id)}" data-f="c" ${dec.c?"checked":""}> The meaning or the skill tested changed</label>
+      <textarea id="n-${esc(id)}" data-f="n" placeholder="What should change?">${esc(dec.n||"")}</textarea>
+    </div>
+  </article>`;
+}
+
+function renderQ(){
+  const qs = list(); const q = qs[S.cur]; if (!q){ $("#q").innerHTML = ""; return; }
+  const kind = {scenario:"Workplace scenario · 9 versions", regional:"Regional · 6 versions", "regional-maybe":"Culture · plain rewrite + regional where the answer holds", fixed:"Same in every set · plain rewrite"}[q.kind];
+  const keep = v => S.show === "all" || (S.show === "open" && !(S.d[vid(q,v)]||{}).o) || (S.show === "flag" && ["revise","rejected"].includes((S.d[vid(q,v)]||{}).o));
+  let body = "";
+  if (q.kind === "scenario"){
+    for (const sec of ["industry","academia","government"]){
+      const vs = q.variants.filter(v => v.sector === sec && keep(v)); if (!vs.length) continue;
+      body += `<section class="sector"><h4>${SECT[sec]} <span>${esc(vs[0].setting)}</span></h4><div class="grid">${vs.map(v => card(q,v)).join("")}</div></section>`;
+    }
+  } else {
+    const pb = q.variants.filter(v => v.plainBase && keep(v));
+    if (pb.length) body += `<section class="sector"><h4>Plain-language rewrite <span>shown to every candidate</span></h4><div class="grid one">${pb.map(v => card(q,v)).join("")}</div></section>`;
+    const vs = live(q).filter(v => !v.plainBase && keep(v));
+    if (vs.length) body += `<section class="sector"><h4>Regional versions</h4><div class="grid">${vs.map(v => card(q,v)).join("")}</div></section>`;
+    const kept = q.variants.filter(v => v.keepOriginal);
+    if (kept.length) body += `<section class="sector"><h4>Regions that keep the plain rewrite above</h4>${kept.map(v => `<div class="kept"><b>${esc(v.regionName)}</b> · ${esc(v.note)}</div>`).join("")}</section>`;
+  }
+  if (!body) body = `<div class="kept">No items match this filter for ${q.id}.</div>`;
+  const shared = (q.kind === "scenario" || q.kind === "regional") ? `<div class="plainbox"><div class="lab">Plain-language options, used in every version · highlighted words differ from ISSIP's</div>${opts(q, q.plain.options, q.issip.options)}<div class="hint">Hint: ${mark(q.issip.hint, q.plain.hint)}</div></div>` : "";
+  $("#q").innerHTML = `<section class="orig" aria-label="ISSIP original">
+      <div class="eyebrow"><b>${q.id}</b><span class="chip ${q.kind==="scenario"?"":"reg"}">${kind}</span><span>T6 dimension: ${esc(q.dimension)}</span><span>Batch ${q.batch}</span><span>ISSIP's grade ${q.issip.grade} → plain ${q.plain.grade}</span></div>
+      ${q.skill && q.kind!=="fixed" ? `<div class="skill"><em>Skill tested:</em> ${esc(q.skill)}</div>` : ""}
+      <details class="issip" ${q.kind==="scenario"||q.kind==="regional"?"":"open"}><summary>ISSIP's original wording</summary>
+        <div class="stem">${esc(q.issip.stem)}</div>${opts(q, q.issip.options)}<div class="hint">Hint: ${esc(q.issip.hint)}</div></details>
+      ${shared}
+      ${q.flag ? `<div class="flagnote"><b>Note for reviewers:</b> ${esc(q.flag)}</div>` : ""}
+    </section><div style="display:flex;flex-direction:column;gap:16px;margin-top:18px">${body}</div>`;
+}
+function render(){ renderNav(); renderQ(); }
+
+function setDecision(id, o){
+  const d = S.d[id] || {}; d.o = (d.o === o) ? "" : o; d.t = new Date().toISOString().slice(0,10);
+  if (d.o === "approved"){ d.a = false; d.c = false; }
+  S.d[id] = d; save();
+  const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (el){ el.dataset.d = d.o; el.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === d.o))); el.querySelector(".why").hidden = !(d.o === "revise" || d.o === "rejected"); }
+  renderNav();
+}
+$("#q").addEventListener("click", e => {
+  const b = e.target.closest(".seg button"); if (!b) return;
+  setDecision(b.closest(".card").dataset.id, b.dataset.v);
+});
+$("#q").addEventListener("input", e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const id = e.target.closest(".card").dataset.id; const d = S.d[id] || {};
+  d[f] = e.target.type === "checkbox" ? e.target.checked : e.target.value; S.d[id] = d; save();
+});
+$("#qnav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.cur = +b.dataset.i; save(); render(); window.scrollTo({top:0}); });
+$("#qpick").addEventListener("change", e => { S.cur = +e.target.value; save(); render(); });
+$("#prev").addEventListener("click", () => { if (S.cur > 0){ S.cur--; save(); render(); window.scrollTo({top:0}); } });
+$("#next").addEventListener("click", () => { if (S.cur < list().length-1){ S.cur++; save(); render(); window.scrollTo({top:0}); } });
+$("#allok").addEventListener("click", () => {
+  const q = list()[S.cur]; let n = 0;
+  live(q).forEach(v => { const id = vid(q,v); if (!(S.d[id]||{}).o){ S.d[id] = Object.assign(S.d[id]||{}, {o:"approved", a:false, c:false, t:new Date().toISOString().slice(0,10)}); n++; } });
+  save(); render(); toast(n ? `Approved ${n} version${n>1?"s":""} of ${q.id}` : `Every version of ${q.id} already has a decision`);
+});
+$("#batch").addEventListener("change", e => { S.batch = e.target.value; S.cur = 0; save(); render(); });
+$("#show").addEventListener("change", e => { S.show = e.target.value; save(); renderQ(); });
+$("#reviewer").addEventListener("input", e => { S.reviewer = e.target.value; save(); });
+$("#how").addEventListener("toggle", e => { S.howClosed = !e.target.open; save(); });
+
+const COLS = ["batch_id","qid","axis","key","provenance_id","variant_sha","reviewer","date","outcome","competency_changed","answer_changed","notes"];
+function csv(){
+  const q = s => /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+  const rows = [COLS.join(",")];
+  DATA.forEach(Q => live(Q).forEach(v => { const d = S.d[vid(Q,v)]; if (!d || !d.o) return;
+    rows.push([String(Q.batch), Q.id, v.axis, v.key, "", v.sha, S.reviewer||"", d.t||"", d.o, d.c?"yes":"no", d.a?"yes":"no", d.n||""].map(x => q(String(x))).join(",")); }));
+  return rows.join("\r\n") + "\r\n";
+}
+function fname(){ return "issip-review-" + (S.reviewer||"reviewer").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-") + ".csv"; }
+let downloads = null;
+(async () => { try { if (window.claude && window.claude.use) downloads = await window.claude.use("downloads"); } catch (e) { downloads = null; } })();
+$("#export").addEventListener("click", async () => {
+  if (!S.reviewer.trim()){ $("#reviewer").focus(); toast("Add your name first, so the team knows whose decisions these are"); return; }
+  const data = csv();
+  if (downloads){ try { await downloads.save({filename: fname(), data}); return; } catch (e) { toast("Download was cancelled"); return; } }
+  if (window.claude){ $("#copybox").value = data; $("#copywrap").hidden = false; toast("Use Copy CSV, or copy the text shown below"); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + data], {type:"text/csv"})); a.download = fname();
+  document.body.appendChild(a); a.click(); a.remove(); toast("Downloaded " + fname());
+});
+$("#copy").addEventListener("click", () => {
+  const data = csv();
+  navigator.clipboard.writeText(data).then(() => toast("Decisions copied as CSV")).catch(() => { $("#copybox").value = data; $("#copywrap").hidden = false; $("#copybox").select(); });
+});
+
+$("#reviewer").value = S.reviewer; $("#batch").value = S.batch; $("#show").value = S.show;
+if (S.howClosed) $("#how").open = false;
+render();
+</script>

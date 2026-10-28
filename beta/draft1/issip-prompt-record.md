@@ -1,0 +1,61 @@
+# ISSIP study guide: prompt record for AI-drafted versions (R-10)
+
+Tool: Claude (Anthropic), in a Claude Code cloud session, drafting in conversation. Configured model: claude-opus-5-5. No API calls, so nothing was charged and the spend ledger is unchanged.
+Operator: Ittehad Hasnat Sian (Team ISSIP, Penn State EDSGN 460W). Every item below is a draft until an ISSIP reviewer approves it (R-08, R-09).
+Each record in `issip-provenance.jsonl` points to one section of this file by its anchor, and to the source file that holds the exact text.
+
+## scenario
+
+**Requests from the operator**
+- 2026-10-15: "lets work on the workplace scenario questions and lets make all the permuation and combinations that will give me the sets". Pilot of 3 questions first; "stem plus options if needed".
+- 2026-10-27: "pull the last file from github we have to personalise all the questions now". Scope chosen: sector × career stage, 9 versions for each of the 49 scenario questions (441).
+
+**Rules applied to every version**
+1. Keep the competency the question tests and keep the correct answer letter (R-11).
+2. Rewrite the question for one sector (industry, academia, government) and one career stage:
+   - early: analyst or coordinator
+   - mid: manager or director
+   - late: executive
+3. Change an answer option only where it names the original workplace. Each such change is listed as a sector-specific option and flagged for reviewers.
+4. Where the options depend on a domain (healthcare, airlines, hotels), keep that domain and change only who owns the setting.
+5. Leave hints unchanged in wording, apart from the plain-language pass.
+
+## regional
+
+**Request from the operator**
+- 2026-10-27: draft regional versions of Q035–Q039 for reviewers to accept or reject, and keep the six Q032 versions.
+
+**Rules applied**
+1. Give a region a version only where a well-known local example keeps the correct answer true (R-21, as accepted by ISSIP on 2026-10-08). Every other region keeps the question, and the reason is recorded.
+2. Check each example on the web before use. The checks were Paytm Mini App Store (2020), Safaricom M-PESA Super App with mini apps (2021), UPI QR payments and Pix QR payments.
+3. Keep all four options unchanged.
+
+## plain
+
+**Request from the operator**
+- 2026-10-27: "make sure everyhting is a 12t grade english level", with the Common Core ELA standards attached.
+
+**Rules applied to all 100 questions and every version**
+1. Readability:
+   - Flesch-Kincaid grade 12.0 or below by the VCRM V2.2 method (the question and each option scored as their own sentences).
+   - Also 12.0 or below by `personalize/checks.py` (question, options and hint scored as one text, links removed).
+2. Language:
+   - Follow the Common Core grade 11–12 language standards: concise wording, no wordiness, parallel options and clear pronouns.
+   - Aim for sentences of about 15 words or fewer, and use the shorter common word where the meaning allows.
+3. Meaning:
+   - The meaning and the correct letter stay the same.
+   - Proper names, acronyms and terms of art stay as they are.
+   - Coursera and other reference links are kept.
+4. Where a fix goes beyond wording (a pasted answer, a misspelled name, a possible answer-key error, a paraphrased quotation), it is written as a note for reviewers on the question.
+
+## links
+
+**Request from the operator**
+- 2026-10-27: "Add the Coursera links to all the questions too".
+
+**Rules applied**
+1. Keep every link that ISSIP already put in a hint.
+2. For the 69 questions with no Coursera link, add one Coursera course or article that matches the question's topic. These are listed in `links.py`.
+3. Where a link ISSIP already chose fits the topic, reuse it. Otherwise use a course found in Coursera's own pages by web search on 2026-10-27.
+4. Swap out a course when its page shows it is a poor fit. "Introduction to Service Innovation and Management" turned out to be about healthcare process improvement, so it was replaced.
+5. Hints must still read at grade 12 or below.
