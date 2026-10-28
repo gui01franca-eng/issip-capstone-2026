@@ -127,8 +127,8 @@ details.issip .stem,details.issip .opts{color:var(--muted)}
   <div class="brand"><h1>ISSIP Variant Review</h1><span>Plain-language and personalized versions of the 100 study-guide questions · all at grade 12 or below · drafts for expert review · Penn State capstone, Oct 2026</span></div>
   <div class="ctl">
     <label for="reviewer">Reviewer</label><input id="reviewer" placeholder="Your name" autocomplete="name">
-    <label for="batch">Batch</label>
-    <select id="batch"><option value="0">All</option><option value="1">1 · Start here</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+    <label for="batch">Share</label>
+    <select id="batch"><option value="0">All</option><option value="1">1 · Ittehad</option><option value="2">2 · Gui</option><option value="3">3 · Michael</option><option value="4">4 · Samridhi</option></select>
     <label for="show">Show</label>
     <select id="show"><option value="all">All items</option><option value="open">Not decided yet</option><option value="flag">Revise or reject</option></select>
   </div>
@@ -141,7 +141,8 @@ details.issip .stem,details.issip .opts{color:var(--muted)}
   <main id="main">
     <div class="mobilepick"><label for="qpick" class="chip">Question</label><select id="qpick"></select></div>
     <details class="how" id="how" open>
-      <summary>How to review (about 1½ minutes per item)</summary>
+      <summary>How to review (about 1 minute per item)</summary>
+      <p style="margin:0 0 8px">Four reviewers share the work: pick your name under <b>Share</b> at the top to see your questions (about 240 items each). You can open anyone's share to give a second opinion.</p>
       <ol>
         <li>At the top is ISSIP's original question, then the same question in plain language. Every question and version now reads at US grade 12 or below (Flesch-Kincaid, as in the Common Core grade 11–12 band). The correct answer is in green.</li>
         <li>For each item, check three things: the plain wording means the same as ISSIP's, and the same answer is still the only correct one; it still tests the same skill; and any workplace or region is realistic and respectful.</li>
@@ -160,6 +161,7 @@ details.issip .stem,details.issip .opts{color:var(--muted)}
 
 <script>
 const DATA = /*DATA*/;
+const OWNER = {1:"Ittehad", 2:"Gui", 3:"Michael", 4:"Samridhi"};
 const SECT = {industry:"Industry", academia:"Academia", government:"Government"};
 const STAGE = {early:"Early career", mid:"Mid career", late:"Late career"};
 const KEY = "issip-variant-review-v2";
@@ -186,7 +188,7 @@ function renderNav(){
   const qs = list(); if (S.cur >= qs.length) S.cur = 0;
   let html = "", lastB = null;
   qs.forEach((q,i) => {
-    if (q.batch !== lastB){ html += `<h3>Batch ${q.batch}${q.batch===1?" · start here":""}</h3>`; lastB = q.batch; }
+    if (q.batch !== lastB){ html += `<h3>Share ${q.batch} · ${OWNER[q.batch]||""}</h3>`; lastB = q.batch; }
     const [d,n] = counts([q]);
     html += `<button data-i="${i}" aria-current="${i===S.cur}"><span class="id">${q.id}</span><span class="sk">${esc(q.kind==="fixed" ? q.plain.stem : q.skill)}</span><span class="n ${d===n&&n?"done":""}">${d}/${n}</span></button>`;
   });
@@ -253,7 +255,7 @@ function renderQ(){
   if (!body) body = `<div class="kept">No items match this filter for ${q.id}.</div>`;
   const shared = (q.kind === "scenario" || q.kind === "regional") ? `<div class="plainbox"><div class="lab">Plain-language options, used in every version · highlighted words differ from ISSIP's</div>${opts(q, q.plain.options, q.issip.options)}<div class="hint">Hint: ${mark(q.issip.hint, q.plain.hint)}</div></div>` : "";
   $("#q").innerHTML = `<section class="orig" aria-label="ISSIP original">
-      <div class="eyebrow"><b>${q.id}</b><span class="chip ${q.kind==="scenario"?"":"reg"}">${kind}</span><span>T6 dimension: ${esc(q.dimension)}</span><span>Batch ${q.batch}</span><span>ISSIP's grade ${q.issip.grade} → plain ${q.plain.grade}</span></div>
+      <div class="eyebrow"><b>${q.id}</b><span class="chip ${q.kind==="scenario"?"":"reg"}">${kind}</span><span>T6 dimension: ${esc(q.dimension)}</span><span>Share ${q.batch} · ${OWNER[q.batch]||""}</span><span>ISSIP's grade ${q.issip.grade} → plain ${q.plain.grade}</span></div>
       ${q.skill && q.kind!=="fixed" ? `<div class="skill"><em>Skill tested:</em> ${esc(q.skill)}</div>` : ""}
       <details class="issip" ${q.kind==="scenario"||q.kind==="regional"?"":"open"}><summary>ISSIP's original wording</summary>
         <div class="stem">${esc(q.issip.stem)}</div>${opts(q, q.issip.options)}<div class="hint">Hint: ${esc(q.issip.hint)}</div></details>
