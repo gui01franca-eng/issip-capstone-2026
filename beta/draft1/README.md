@@ -15,7 +15,7 @@ Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude
 ## Files
 | File | What it is |
 |---|---|
-| `issip-branches-draft-2.zip` | The 54 site branch files (`site/data/branches/*.json`, same schema as beta-2, version `draft-2`), plus `check-report.md` and `make_branches.py`. |
+| `beta/site/data/branches/*.json` (on `sponsor-content`) | The 54 site branch files, same schema as beta-2, version `draft-2`. |
 | `issip-variant-review.html` | Review page for Jim and the reviewers. It exports a review log in the team's LOG_COLUMNS. |
 | `issip-all-versions.csv` | Every version in one sheet (1,036 rows), with reading grades and notes for reviewers. |
 | `issip-provenance.jsonl` | One record per AI-drafted version (R-10): variant hash, date, prompt anchor and operator. |
@@ -41,4 +41,4 @@ Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude
 Unzip the archive and copy `site/data/branches/*.json` into `beta/site/data/branches/`. Then run `node tools/validate-branches.mjs` from `beta/site`, and rebuild the one-file guide with `node tools/build-standalone.mjs`.
 
 ## What is in git
-This folder (on `ittehad/personalized-draft-1`) holds only files without ISSIP's question text: this README, the check report, the build script, the prompt record, the provenance log the lead-in source (`leadins.py`) and the empty review-page template. The 54 branch files and `issip-all-versions.csv` carry the Sponsor's questions, so following Gui's 2026-10-06 ruling they are on the separate branch `sponsor-content-draft-2`, together with the filled review page `issip-variant-review.html`, ready to merge into `sponsor-content`. They are also in Teams under `Survey Site/Personalized Draft-1 (2026-10-27)`.
+This folder (on `ittehad/personalized-draft-1`) holds only files without ISSIP's question text: this README, the check report, the build script, the prompt record, the provenance log the lead-in source (`leadins.py`) and the empty review-page template. The 54 branch files, `issip-all-versions.csv` and the filled review page `issip-variant-review.html` carry the Sponsor's questions. Following Gui's 2026-10-06 ruling, they go only on the `sponsor-content` branch: see pull request #2 (`ittahadsian-ui:sponsor-content` into `sponsor-content`). The review page is live for the four reviewers as a shared Claude page; ask Ittehad for the link.
