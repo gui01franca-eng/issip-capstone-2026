@@ -319,3 +319,32 @@ APA: Anthropic. (2026, October 28). Review-page importer and converter [Generati
 APA: Anthropic. (2026, October 29). Review-page importer and converter, fix round [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
 
 APA: Anthropic. (2026, October 30). Review-page importer and converter, second fix round [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
+
+## 2026-10-30 — Branch-check script revision (Claude Sonnet 5.5 via Claude Code)
+
+At Guilherme Franca's direction, Claude (Anthropic; Claude Sonnet 5.5, a subagent of a Claude Code
+workflow) revised:
+
+- `beta/check_site_branches.py` — the three things it printed that went stale once the branch files carry
+  different text (draft-2). R-13 now scores every question in all 54 branches, not the first branch only,
+  and prints the per-branch mean, minimum and maximum and the count above grade 12.0 against the requirements
+  table V2.1/V2.2 target. R-05 judges the region-only pairs against the rule the Sponsor accepted on
+  2026-10-08, in the words the report records ("region-only pairs differ exactly in the cultures questions that
+  have regional variants"): it prints, per cultures question, how many region-only pairs differ, how many pairs
+  differ in a question outside the cultures set (target 0), and how many differing cultures questions have no
+  regional version, that is, neither sibling's `source` contains "region" (target 0). The label "carries the
+  Sponsor's original text only" is printed only when no question has a `source` other than `original`;
+  otherwise the script prints how many questions are rewritten, as a minimum and maximum in the label and for
+  each branch in a "rewritten" column of the per-branch table at the end. The R-01, R-03, R-06, R-07, R-11,
+  R-12, R-16 and R-20 lines and the file-size line are unchanged.
+- `tests/test_check_site_branches.py` — its tests, on invented data only (this work adds no ISSIP question
+  text to the repository).
+
+A second Claude subagent then re-ran the script and the tests on its own copies and mutation-tested the tests;
+its findings about the script and the tests are applied in this revision.
+
+Run against the 54 beta-2 files (the `sponsor-content` branch) and a scratch copy of the 54 draft-2 files;
+none of that output is committed here. The script prints measurements only: a person decides what they
+mean. No API key was used and nothing was spent.
+
+APA: Anthropic. (2026, October 30). Branch-check script revision [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
