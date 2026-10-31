@@ -9,6 +9,11 @@ personalization pipeline that builds one persona/region question set.
 Fixed pipeline order (spec section 6): variants join -> resource_match ->
 (difficulty_ramp | dimension_blocks, mutually exclusive) -> shuffle (answer positions,
 and full question order too when neither ordering technique ran).
+
+Revised 2026-10-28 by Claude Sonnet 5.5 (a workflow subagent, via Claude Code) at the
+direction of Guilherme Franca (Treasurer); see AI-USE.md. The variants join tries the
+"<persona>-<career stage>" key of a draft-2 import before the bare persona key; a variants
+directory without such records behaves exactly as before.
 """
 from __future__ import annotations
 
@@ -147,6 +152,15 @@ def _resolve_variant(
     BLOCKER, 2026-09-30 fix round)."""
     axis = _axis_for_question(q)
     key = placement.region if axis == "region" else placement.persona
+    # Draft-2 review page (2026-10-28): its persona records are keyed "<persona>-<career
+    # stage>" (review.build_draft2_records, rule R1). When the placement has a career stage and
+    # such a record exists it is the one used; with only bare persona keys -- everything the
+    # generator writes -- nothing changes, so Amendment A's "career stage never changes
+    # delivered content" still holds for every variants directory that has no staged records.
+    if axis == "persona" and key and placement.career_stage:
+        staged = f"{key}-{placement.career_stage}"
+        if (q.qid, axis, staged) in variants:
+            key = staged
     label = labels_by_qid.get(q.qid)
     eligible = (axis == "region") or (axis == "persona" and label is not None
                                         and label.effective_adaptable() == "adaptable")

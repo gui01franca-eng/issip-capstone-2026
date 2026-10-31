@@ -3,13 +3,33 @@
 # direction of Guilherme Franca (Treasurer). See AI-USE.md for the attribution record and
 # the course GenAI-policy note. Human review and SME sign-off are required before any
 # output of this software is delivered to ISSIP (SOW R-08, R-09, R-10).
-"""cli.py — `python -m personalize <subcommand> ...` (spec section 13)."""
+"""cli.py — `python -m personalize <subcommand> ...` (spec section 13).
+
+Revised 2026-10-28 by Claude Sonnet 5.5 (a workflow subagent, via Claude Code) at the
+direction of Guilherme Franca (Treasurer); see AI-USE.md. Added `import-review-page` and
+`convert-review-export` (the draft-2 review page -> variant records -> repo review log) and
+`kpi --draft2-keys`. No existing subcommand changed behaviour for a variants directory without
+draft-2 records (`build` and `check` read a draft-2 import's staged persona keys and key sets).
+Corrected 2026-10-29 (Claude Sonnet 5.5, a workflow subagent): `convert-review-export` refuses
+a `--summary` that is the same file as `--out`, and a directory as either, before it reads or
+writes anything (exit 2); it also reports the new `blocking_disagreements` and
+`blocked_by_component` lists.
+Corrected 2026-10-30 (Claude Sonnet 5.5, a workflow subagent): `import-review-page` writes
+`draft2-manifest.json` into the variants directory; `convert-review-export` checks every record
+against it and refuses to run without one unless `--no-manifest` is passed (the page-sha check
+cannot see a swapped correct answer); `kpi`, `check` and `build` withhold the logged decisions of
+a draft-2 record that departs from the manifest; `convert-review-export` also refuses (exit 2,
+before it reads or writes anything) an `--out` or `--summary` that is one of the `--export`
+files. A row rejected as a flagged approval is held as a shadow blocking voice (review.py, rule
+R6): it never becomes a log row but still withholds a co-reviewer's clean approval, and the
+CONFLICT line says which voice comes from such a row."""
 from __future__ import annotations
 
 import argparse
 import csv as _csv
 import hashlib
 import json
+import os
 import random
 import sys
 from datetime import datetime, timezone
@@ -27,7 +47,12 @@ from personalize.labels import (
 from personalize.llm import AnthropicProvider, MockProvider, ProviderError
 from personalize.provenance import write_competency_map
 from personalize.review import (
-    PERSONA_KEYS, REGION_KEYS, kpi, kpi_markdown, make_batches, read_log, write_batches,
+    DRAFT2_MANIFEST_NAME, DRAFT2_SOURCE, PERSONA_KEYS, REGION_KEYS, ReviewPageError,
+    build_draft2_records, composite_instances, convert_page_export, draft2_kpi_keys, kpi,
+    kpi_markdown, make_batches, manifest_departures, match_served_instances,
+    orphaned_draft2_files, qhashes_from_bank, qhashes_from_branches, read_draft2_manifest,
+    read_log, read_page_export, read_review_page, records_fingerprint, write_batches,
+    write_draft2_variants, write_review_log,
 )
 from personalize.survey import (
     CAREER_STAGE_KEYS, Placement, confirmation_table, load_questions, place, prompt_for_answers,
@@ -191,6 +216,8 @@ def cmd_build(args) -> int:
     review_log_sha = ""
     if args.review_log:
         log = read_log(args.review_log)
+        # A draft-2 record edited since the import carries no decision (see the helper).
+        log = _withhold_edited_decisions(variants, log, args.variants, "build")
         variants = join_review_status(variants, log)
         review_log_path = Path(args.review_log)
         if review_log_path.is_file():
@@ -302,9 +329,267 @@ def cmd_kpi(args) -> int:
     labels, _ = load_labels_csv(args.labels)
     variants = load_variants(args.variants)
     log = read_log(args.review_log)
+    log = _withhold_edited_decisions(variants, log, args.variants, "kpi")
     bank = load_bank(args.bank) if getattr(args, "bank", None) else None
-    result = kpi(labels, variants, log, bank=bank)
+    extra: dict = {}
+    if getattr(args, "draft2_keys", False):
+        # Draft-2 review page: nine "<sector>-<stage>" persona keys, and the regions each
+        # Cultures question actually has (see review.draft2_kpi_keys).
+        extra = draft2_kpi_keys(variants)
+        regional = ", ".join(f"{q} ({len(r)})" for q, r in extra["region_keys_by_qid"].items())
+        print(f"draft-2 keys: {len(extra['persona_keys'])} persona keys; regional questions: "
+              f"{regional or 'none'}")
+    result = kpi(labels, variants, log, bank=bank, **extra)
     print(kpi_markdown(result))
+    return 0
+
+
+# ------------------------------------------------------------------ import-review-page
+def cmd_import_review_page(args) -> int:
+    """Draft-2 review page -> variant records (review.build_draft2_records, rules R1-R3)."""
+    page_data = read_review_page(args.page)
+    qhashes: dict = {}
+    if args.branches:
+        qhashes.update(qhashes_from_branches(args.branches))
+    if args.bank:
+        qhashes.update(qhashes_from_bank(load_bank(args.bank)))
+    records = build_draft2_records(page_data, qhashes)
+    _mark_output_dir_ignored(args.variants)
+    written = write_draft2_variants(records, args.variants, overwrite=args.force)
+    by_axis: dict = {}
+    for (_qid, axis, _key) in records:
+        by_axis[axis] = by_axis.get(axis, 0) + 1
+    print(f"imported {written} records from {len(page_data)} questions into {args.variants} "
+          f"({', '.join(f'{a}: {n}' for a, n in sorted(by_axis.items()))})")
+    no_qhash = sorted({qid for (qid, _a, _k), rec in records.items() if not rec["qhash"]})
+    if no_qhash:
+        print(f"WARNING: no qhash for {len(no_qhash)} question(s) "
+              f"({', '.join(no_qhash[:8])}{' ...' if len(no_qhash) > 8 else ''}); `build` "
+              "drops a record that has none -- pass --bank or --branches", file=sys.stderr)
+    print(f"composite instances (lead-in + regional text, bound to no record): "
+          f"{len(composite_instances(records))}")
+    print(f"records fingerprint: {records_fingerprint(records)[:16]} (the convert summary repeats it)")
+    manifest = read_draft2_manifest(args.variants)  # read back: what convert will check against
+    print(f"import manifest: {Path(manifest['path'])} ({manifest['records']} records, sha256 "
+          f"{manifest['sha256'][:16]}); convert-review-export checks every record against it")
+    orphans = orphaned_draft2_files(records, args.variants)
+    if orphans:
+        print(f"WARNING: {len(orphans)} draft-2 record file(s) in {args.variants} are not in this page "
+              f"(an earlier import; left in place, delete them if the page dropped those items; "
+              f"the manifest does not list them, so convert-review-export treats them as edited): "
+              f"{', '.join(str(p) for p in orphans[:5])}{' ...' if len(orphans) > 5 else ''}",
+              file=sys.stderr)
+    if args.branches:
+        report = match_served_instances(records, args.branches)
+        print(f"served instances: {report['instances']} in {report['branch_files']} branch files; "
+              f"matched to exactly one record: {report['matched']}; composite (unbound): "
+              f"{len(report['unbound_composite'])}; unmatched: {len(report['unmatched'])}; "
+              f"ambiguous: {len(report['ambiguous'])}; identity disagreements: "
+              f"{len(report['identity_disagreements'])}; composite matching a record: "
+              f"{len(report['composite_matching_a_record'])}")
+        problems = (report["unmatched"] + report["ambiguous"] + report["identity_disagreements"]
+                    + report["composite_matching_a_record"])
+        if problems:
+            for ref in problems[:10]:
+                print(f"  {ref['branch_id']} {ref['qid']} {ref.get('variant_sha', '')}",
+                      file=sys.stderr)
+            print("ERROR: the import does not reproduce what the branch files serve",
+                  file=sys.stderr)
+            return 1
+    return 0
+
+
+# ---------------------------------------------------------------- convert-review-export
+def _say(text: str, *, err: bool = False) -> None:
+    """print() that survives a console or redirect whose encoding cannot hold a reviewer's name
+    (cp1252 on a Windows pipe): the characters it cannot encode print as backslash escapes
+    instead of raising after the log and summary were already written."""
+    stream = sys.stderr if err else sys.stdout
+    try:
+        print(text, file=stream)
+    except UnicodeEncodeError:
+        print(text.encode("ascii", "backslashreplace").decode("ascii"), file=stream)
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    """True if two paths name one file even when they are spelled differently (a `..`, letter
+    case on Windows, a link)."""
+    try:
+        if a.exists() and b.exists():
+            return os.path.samefile(a, b)
+    except OSError:
+        pass
+    return os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
+
+
+def _convert_target_error(out: Path, summary_path: Path, exports=()) -> Optional[str]:
+    """Why the two files `convert-review-export` would write cannot be used, or None. Checked
+    before anything is read or written: the two are not one file, neither is a directory, and
+    neither is one of the ``exports`` it reads (--force would overwrite the export with the log
+    or the summary, and the decisions in it would be gone)."""
+    if _same_file(out, summary_path):
+        return (f"--summary {summary_path} is the same file as --out {out}: the JSON summary "
+                "would overwrite the log. Give --summary another path (by default it is the "
+                "--out path with the suffix .summary.json).")
+    for flag, path in (("--out", out), ("--summary", summary_path)):
+        if path.is_dir():
+            return f"{flag} {path} is a directory; give the path of a file."
+    for flag, path in (("--out", out), ("--summary", summary_path)):
+        for export in exports:
+            if _same_file(path, Path(export)):
+                return (f"{flag} {path} is the same file as the export {export}: writing it "
+                        "would overwrite the decisions it holds (--force does not make that "
+                        "safe). Give --out and --summary paths that are not an --export (by "
+                        "default --summary is the --out path with the suffix .summary.json).")
+    return None
+
+
+def _withhold_edited_decisions(variants: dict, log: dict, variants_dir, command: str) -> dict:
+    """The review log `kpi`, `check` and `build` should use: ``log`` without the rows of any
+    draft-2 record that departs from the import manifest of ``variants_dir`` (its text, its page
+    sha or its component shas changed since the import, or the manifest does not list it). A
+    record without a row reads 'unreviewed': it is not covered by the KPI, not resolved, and
+    `build` does not deliver it as approved, so a decision cannot stand over text the reviewer
+    never saw. Prints one warning naming the count. Draft-2 records but no manifest (an import
+    from before the manifest existed): ``log`` is returned unchanged with a warning that edits
+    cannot be seen. No draft-2 records: unchanged and silent. A manifest that cannot be read is
+    a ReviewPageError (the command exits 1)."""
+    if not any(v.get("source") == DRAFT2_SOURCE for v in variants.values()):
+        return log
+    manifest = read_draft2_manifest(variants_dir)
+    if manifest is None:
+        print(f"WARNING: {command}: {variants_dir} holds draft-2 records but no "
+              f"{DRAFT2_MANIFEST_NAME} (import-review-page writes one): an edit to a record, a "
+              "swapped correct answer with its variant_sha recomputed included, cannot be told "
+              "from the import. Import the page again to get one.", file=sys.stderr)
+        return log
+    departed = manifest_departures(variants, manifest)
+    if not departed:
+        return log
+    shown = ", ".join("/".join(k) for k in sorted(departed)[:5])
+    print(f"WARNING: {command}: {len(departed)} draft-2 record(s) depart from the import manifest "
+          f"({shown}{' ...' if len(departed) > 5 else ''}); their review decisions are not "
+          "counted. Import the page again and convert the exports again.", file=sys.stderr)
+    return {k: v for k, v in log.items() if k not in departed}
+
+
+def _conflict_voice_text(d: dict) -> str:
+    """One voice of a conflict as the console line shows it: ``name: outcome``, plus ``(part of
+    the record only)`` for a voice on a part of the record. A shadow voice (a row rejected as a
+    flagged approval, review.py rule R6) says so: its outcome is 'approved' and would otherwise
+    read as agreement with the clean approval it holds back."""
+    if d.get("rejected_row"):
+        part = "" if d["complete"] else ", part of the record only"
+        return f"{d['reviewer']}: {d['outcome']} (rejected row, flagged approval{part})"
+    return f"{d['reviewer']}: {d['outcome']}" + ("" if d["complete"] else " (part of the record only)")
+
+
+def cmd_convert_review_export(args) -> int:
+    """Review-page CSV export(s) -> repo review log + summary JSON (review.convert_page_export,
+    rules R4-R8). Exit 0 unless the files cannot be used; exit 2 (nothing read or written) when
+    --summary is the same file as --out, either is a directory, or either is one of the --export
+    files; exit 1 (nothing written) when the variants directory has no import manifest and
+    --no-manifest was not given, or the manifest cannot be read; with --strict, also exit 1
+    when a row was rejected, a record is conflicted (no log row is written for it), an
+    imported record was edited after the import (it departs from the manifest) or a record the
+    manifest lists is gone. The log is written WHOLE: with --force an existing log is replaced,
+    and rows already in it are lost."""
+    out = Path(args.out)
+    summary_path = Path(args.summary) if args.summary else out.with_suffix(".summary.json")
+    problem = _convert_target_error(out, summary_path, args.export)
+    if problem:
+        print(f"ERROR: {problem}", file=sys.stderr)
+        return 2
+    variants = load_variants(args.variants)
+    manifest = None
+    if not args.no_manifest:
+        manifest = read_draft2_manifest(args.variants)
+        if manifest is None and any(v.get("source") == DRAFT2_SOURCE for v in variants.values()):
+            print(f"ERROR: {args.variants} has no {DRAFT2_MANIFEST_NAME}, so no record can be "
+                  "checked against what the import wrote: a record whose correct answer was "
+                  "swapped with a distractor and whose variant_sha was recomputed would convert "
+                  "as an approval of the swapped text (the page sha cannot see it). Run "
+                  "import-review-page again (it writes the manifest), or pass --no-manifest to "
+                  "convert without the check.", file=sys.stderr)
+            return 1
+    rows: list = []
+    inputs: list = []
+    for export in args.export:
+        got = read_page_export(export)
+        rows.extend(got)
+        inputs.append({"file": Path(export).name, "rows": len(got),
+                       "sha256": hashlib.sha256(Path(export).read_bytes()).hexdigest()})
+    log_rows, summary = convert_page_export(rows, variants, not_before=args.not_before,
+                                            manifest=manifest)
+    if args.no_manifest:
+        summary["manifest"]["waived"] = True  # asked for with --no-manifest, not merely absent
+    summary["inputs"] = inputs
+    existing = [str(p) for p in (out, summary_path) if p.exists()]
+    if existing and not args.force:
+        print(f"ERROR: refusing to overwrite {', '.join(existing)} (pass --force)",
+              file=sys.stderr)
+        return 1
+    write_review_log(log_rows, out)
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"read {summary['rows_read']} rows from {len(args.export)} file(s): converted "
+          f"{summary['rows_converted']} log rows, rejected {summary['rows_rejected']}, "
+          f"pending records {summary['records_pending']}, conflicts "
+          f"{summary['conflict_count']}, unbound composite "
+          f"{summary['unbound_composite_count']}, partial entries (a reviewer who decided part "
+          f"of a record) {summary['partial_count']}, edited records {summary['records_edited']}, "
+          f"blocking disagreements {summary['blocking_disagreement_count']}, records blocked by "
+          f"a component {summary['blocked_by_component_count']}")
+    for r in summary["rejected"][:5]:
+        _say(f"REJECTED {r['file']} row {r['row']} ({r['qid']} {r['axis']}/{r['key']}, "
+             f"{r['reviewer'] or 'no reviewer'}): {', '.join(r['reasons'])}", err=True)
+    if len(summary["rejected"]) > 5:
+        print(f"  ... and {len(summary['rejected']) - 5} more rejected row(s) (see the summary)",
+              file=sys.stderr)
+    for c in summary["conflicts"][:10]:
+        voices = "; ".join(_conflict_voice_text(d) for d in c["decisions"])
+        _say(f"CONFLICT {c['qid']} {c['axis']}/{c['key']}: {voices} -- no log row written",
+             err=True)
+    if len(summary["conflicts"]) > 10:
+        print(f"  ... and {len(summary['conflicts']) - 10} more conflict(s) (see the summary)",
+              file=sys.stderr)
+    for label, key, shown in (("BLOCKING-DISAGREEMENT", "blocking_disagreements", 5),
+                              ("BLOCKED-BY-COMPONENT", "blocked_by_component", 5)):
+        for e in summary[key][:shown]:
+            voices = "; ".join(f"{d['reviewer']}: {d['outcome']}"
+                               + ("" if d["complete"] else " (part of the record only)")
+                               for d in e["decisions"])
+            blocked = (" [" + ", ".join(f"{b[1]}/{b[2]}" for b in e["blocked"]) + "]"
+                       if "blocked" in e else "")
+            _say(f"{label} {e['qid']} {e['axis']}/{e['key']}: {voices}{blocked} -- one log row "
+                 f"written ({e['row']['outcome']})", err=True)
+        if len(summary[key]) > shown:
+            print(f"  ... and {len(summary[key]) - shown} more {label.lower()} record(s) (see "
+                  "the summary)", file=sys.stderr)
+    for warning in summary["warnings"]:
+        print(f"WARNING: {warning}", file=sys.stderr)
+    if manifest is not None:
+        print(f"manifest: checked {manifest['records']} records against {manifest['name']} "
+              f"(sha256 {manifest['sha256'][:16]}); records edited since the import: "
+              f"{summary['records_edited']}")
+    else:
+        print("manifest: NOT checked (--no-manifest)")
+    for e in summary["edited_detail"][:5]:
+        _say(f"EDITED {e['qid']} {e['axis']}/{e['key']} ({e['reason']}): {e['detail']} -- no log "
+             "row written", err=True)
+    if len(summary["edited_detail"]) > 5:
+        print(f"  ... and {len(summary['edited_detail']) - 5} more edited record(s) (see the "
+              "summary)", file=sys.stderr)
+    print(f"wrote {out} and {summary_path}")
+    if args.strict:
+        failing = [f"{n} {what}" for n, what in (
+            (summary["rows_rejected"], "rejected row(s)"),
+            (summary["conflict_count"], "conflicted record(s)"),
+            (summary["records_edited"], "edited record(s)"),
+            (summary["manifest_missing_count"], "record(s) of the manifest missing")) if n]
+        if failing:
+            print(f"ERROR (--strict): {', '.join(failing)}", file=sys.stderr)
+            return 1
     return 0
 
 
@@ -414,6 +699,9 @@ def cmd_check(args) -> int:
     review_log_provided = bool(getattr(args, "review_log", None))
     variants_raw = load_variants(args.variants) if variants_provided else {}
     review_log = read_log(args.review_log) if review_log_provided else {}
+    if review_log_provided and variants_provided:
+        # The same view `build` had: no decision stands over a draft-2 record edited since the import.
+        review_log = _withhold_edited_decisions(variants_raw, review_log, args.variants, "check")
     variants = join_review_status(variants_raw, review_log) if review_log_provided else variants_raw
 
     determinism: dict = {}
@@ -566,6 +854,58 @@ def _build_parser() -> argparse.ArgumentParser:
     # excludes an "approved" variant whose text never actually changed from the
     # bank's original stem (see review.kpi's `bank` parameter).
     p.add_argument("--bank")
+    # Draft-2 review page (2026-10-28): score with the nine "<sector>-<stage>" persona
+    # keys and the regions each Cultures question has (review.draft2_kpi_keys).
+    p.add_argument("--draft2-keys", action="store_true")
+
+    p = sub.add_parser("import-review-page")
+    p.add_argument("--page", required=True)
+    p.add_argument("--variants", required=True)
+    p.add_argument("--bank")
+    p.add_argument("--branches")
+    p.add_argument("--force", action="store_true")
+
+    p = sub.add_parser("convert-review-export")
+    p.add_argument("--export", required=True, nargs="+",
+                   help="one or more review-page CSV exports")
+    p.add_argument("--variants", required=True,
+                   help="the directory import-review-page filled")
+    p.add_argument("--out", required=True,
+                   help="the repo review log (a CSV file, never a directory) to write")
+    p.add_argument("--summary",
+                   help="the JSON summary to write (default: --out with the suffix "
+                        ".summary.json); it must not be the same file as --out, nor one of "
+                        "the --export files (exit 2, nothing read or written)")
+    p.add_argument("--force", action="store_true",
+                   help="replace an existing log and summary. The log is replaced WHOLE: rows "
+                        "already in it (an earlier conversion, rows typed in by hand) are lost, "
+                        "so convert every export you still want in one run. It never lets --out "
+                        "or --summary replace one of the --export files (exit 2, nothing "
+                        "written)")
+    p.add_argument("--strict", action="store_true",
+                     help="exit 1 if any export row was rejected, any record is conflicted "
+                          "(someone approves it and someone blocks it, or a clean approval stands "
+                          "against a row rejected as a flagged approval; no log row is written "
+                          "for it), any imported record was edited (it departs from the import "
+                          "manifest) or a record the manifest lists is gone (default: report "
+                          "only, exit 0)")
+    p.add_argument("--no-manifest", dest="no_manifest", action="store_true",
+                     help="convert without checking the records against the import manifest "
+                          "(draft2-manifest.json in --variants, written by import-review-page). "
+                          "Without this flag a variants directory that has no manifest is "
+                          "refused (exit 1), because the page sha cannot see a swapped correct "
+                          "answer: a record whose correct text was swapped with a distractor and "
+                          "whose variant_sha was recomputed would convert as an approval of the "
+                          "swapped text. Meant for a directory imported before the manifest "
+                          "existed; import the page again instead where you can")
+    p.add_argument("--not-before", dest="not_before", metavar="DATE",
+                     help="ISO date of the page build that was imported: a decision dated "
+                          "earlier (or undated) is rejected, because the page stamps the "
+                          "item's current sha at export time and cannot show which text a "
+                          "click was made on. The page stamps dates as UTC days "
+                          "(new Date().toISOString().slice(0, 10)), so this compares UTC "
+                          "days: a click made on a US evening carries the next day's date "
+                          "(default: no date check)")
 
     p = sub.add_parser("check")
     p.add_argument("--bank", required=True)
@@ -591,6 +931,7 @@ def _build_parser() -> argparse.ArgumentParser:
 _HANDLERS = {
     "inspect": cmd_inspect, "label": cmd_label, "generate": cmd_generate, "build": cmd_build,
     "review-batches": cmd_review_batches, "kpi": cmd_kpi, "check": cmd_check, "survey": cmd_survey,
+    "import-review-page": cmd_import_review_page, "convert-review-export": cmd_convert_review_export,
 }
 
 
@@ -615,6 +956,9 @@ def main(argv: Optional[list] = None) -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     except ProviderError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    except ReviewPageError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     except SystemExit as exc:

@@ -10,6 +10,15 @@ Deviation from the literal spec signature (documented per SPEC-personalize.md's 
 instruction to note deviations): `run_checks` takes one additional keyword-only
 `determinism` mapping, because R-20 needs a second in-memory build to compare against
 and the CLI (not this module) owns rebuilding a set — see cli.py's `check` command.
+
+Revised 2026-10-28 by Claude Sonnet 5.5 (a workflow subagent, via Claude Code) at the
+direction of Guilherme Franca (Treasurer); see AI-USE.md. R-08 and R-21 score a variants
+directory filled by `import-review-page` with that import's own key sets (and R-08's title then
+names the number of persona keys it scores instead of "(3-persona)"); nothing else changed.
+Corrected 2026-10-30 (Claude Sonnet 5.5, a workflow subagent): R-21's title, which still read
+"all 6 approved regional variants" while scoring a draft-2 import's own region sets, now says
+what is scored: each Cultures qid with regional versions, every regional version it has, and
+how many of the Cultures qids that is.
 """
 from __future__ import annotations
 
@@ -546,16 +555,32 @@ def run_checks(
             "NA", None, None, "no review_log was supplied to run_checks this run",
         ))
     else:
-        from personalize.review import kpi as _review_kpi
-        kpi_result = _review_kpi(labels, variants or {}, review_log, bank=bank)
+        from personalize.review import DRAFT2_SOURCE, draft2_kpi_keys, kpi as _review_kpi
+        # A variants directory filled by `import-review-page` (2026-10-28) holds nine
+        # "<sector>-<stage>" persona keys and, for some Cultures questions, only some
+        # regions; `kpi`'s defaults would score it as nothing, so it is scored with its own
+        # key sets (`kpi --draft2-keys` does the same). A directory without draft-2 persona
+        # records is scored exactly as before.
+        draft2_keys = (
+            draft2_kpi_keys(variants)
+            if any(v.get("source") == DRAFT2_SOURCE and axis == "persona"
+                   for (_qid, axis, _key), v in (variants or {}).items()) else {})
+        n_keys = len(draft2_keys["persona_keys"]) if draft2_keys else 0
+        keys_note = (f" -- scored with the draft-2 key sets ({n_keys} <sector>-<stage> persona "
+                     "keys; the regions each Cultures question has)" if draft2_keys else "")
+        # The title says what is scored: three bare personas by default, but a draft-2 import
+        # scores each question on every "<sector>-<stage>" persona key it has (nine on the real
+        # page), so it must not read "(3-persona)" then.
+        r08_scope = (f"SME coverage ({n_keys} <sector>-<stage> persona keys per question)"
+                     if draft2_keys else "(3-persona) SME coverage")
+        kpi_result = _review_kpi(labels, variants or {}, review_log, bank=bank, **draft2_keys)
         checks.append(CheckResult(
-            "R-08", "R-08", "Scenario-personalization review batches reach full "
-            "(3-persona) SME coverage",
+            "R-08", "R-08", "Scenario-personalization review batches reach full " + r08_scope,
             "PASS" if kpi_result["scenario_covered"] == kpi_result["scenario_total"]
             and kpi_result["scenario_total"] > 0 else "FAIL",
             {"covered": kpi_result["scenario_covered"], "total": kpi_result["scenario_total"]},
             None, "reuses review.kpi's clean-approval gate (F3) — a non-empty "
-            "reviewer, no competency/answer drift, not refused",
+            "reviewer, no competency/answer drift, not refused" + keys_note,
         ))
         no_reviewer = sum(1 for row in review_log.values() if not (row.get("reviewer") or "").strip())
         checks.append(CheckResult(
@@ -564,12 +589,20 @@ def run_checks(
             "count of review_log rows with no reviewer name (SOW Table A-1: "
             "named-reviewer sign-off on 100%)",
         ))
+        # Likewise R-21: "all 6 approved regional variants" is the default rule. A draft-2 import
+        # scores only the Cultures qids that have regional versions (the real page: 3 of 10), each
+        # on exactly the regions it has, so the title must say that and how many are scored.
+        r21_title = (
+            "Each Cultures qid with regional versions reaches approval of every regional version "
+            f"it has ({kpi_result['regional_total']} of "
+            f"{sum(1 for r in labels if r.dimension == 'Cultures')} Cultures qids scored)"
+            if draft2_keys else "Each Cultures qid reaches all 6 approved regional variants")
         checks.append(CheckResult(
-            "R-21", "R-21", "Each Cultures qid reaches all 6 approved regional variants",
+            "R-21", "R-21", r21_title,
             "PASS" if kpi_result["regional_covered"] == kpi_result["regional_total"]
             and kpi_result["regional_total"] > 0 else "FAIL",
             {"covered": kpi_result["regional_covered"], "total": kpi_result["regional_total"]},
-            None, "reuses review.kpi's clean-approval gate (F3)",
+            None, "reuses review.kpi's clean-approval gate (F3)" + keys_note,
         ))
     if variants is None:
         checks.append(CheckResult(

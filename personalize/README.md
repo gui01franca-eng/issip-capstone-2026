@@ -37,6 +37,9 @@ All commands run from `09 Repo` with the project venv:
 "...\python.exe" -m personalize check --bank <bank.csv> --labels labels.csv --sets out/ --out checks/
 "...\python.exe" -m personalize review-batches --bank <bank.csv> --labels labels.csv --variants variants/ --out review/
 "...\python.exe" -m personalize kpi --labels labels.csv --variants variants/ --review-log review/log.csv
+"...\python.exe" -m personalize import-review-page --page issip-variant-review.html --variants draft2-variants/ --bank <bank.csv> --branches <served branch files>
+"...\python.exe" -m personalize convert-review-export --export decisions.csv --variants draft2-variants/ --out review/log.csv [--strict] [--not-before <date of the page build>]
+"...\python.exe" -m personalize kpi --labels labels.csv --variants draft2-variants/ --review-log review/log.csv --draft2-keys
 ```
 
 With no `--variants`, `build` still produces all 18 (persona x region) sets — every
@@ -125,6 +128,146 @@ A variant is only used in a delivered set when **both** are true:
 A question whose variant fails either gate falls back to its **original** bank content
 — never silently dropped, and never delivered unreviewed by default.
 
+## The review page (draft-2) path
+
+The team's review page (`issip-variant-review.html`, draft-2) lets reviewers decide 960 items
+(441 sector-stage versions, 459 workplace lead-ins, 50 plain-language rewrites, 10 regional
+versions) and exports a CSV with this package's `LOG_COLUMNS` but the page's own values: the
+share number as `batch_id`, a 16-hex item sha, hyphenated keys, `yes`/`no` flags, an empty
+`provenance_id`. Two commands check those decisions against the exact text a candidate is served
+and write them as a repo log:
+
+1. `import-review-page` reads the page's own `const DATA` and writes one variant record per
+   reviewable item (`persona/<sector>-<stage>/`, `plain/plain/`, `region/<region>/`), each with
+   `provenance_id = draft2:<page sha>` and its `variant_sha`. `--bank` or `--branches` fills the
+   `qhash` that `build` requires; `--branches` also checks every served instance against the
+   records (a composite lead-in + regional instance is listed as unbound, never bound).
+2. `convert-review-export` reads one or more page exports and writes a repo `log.csv` plus a
+   `.summary.json` next to it. A row converts only if its `(qid, axis, key)` and 16-hex sha match
+   an imported item, its flags are `yes`/`no`, it names a reviewer and it does not approve while
+   raising a flag (`flagged-approval`: the page's Approve button clears both flags, so only a
+   hand-edited export says approved with a `yes` flag); anything else is rejected with a reason.
+   A row rejected for `flagged-approval` alone is never written to the log, but it is not simply
+   dropped either: it is held as a *shadow blocking voice* and still withholds a co-reviewer's
+   clean approval of the records its item belongs to (the conservative choice; see the conflict
+   rules below).
+   Reviewer names are compared after Unicode (NFKC) normalization, ignoring case and spacing, so
+   the composed and decomposed spellings of an accented name are one reviewer. The names the page writes when it has none ("me" for an exporter, "A reviewer"
+   for everyone else) stand for *different* people, so rows carrying them are rejected too
+   (`placeholder-reviewer`): name yourself on the page and export again.
+   A lead-in's record depends on the lead-in AND the plain rewrite, so its row needs both
+   decisions from the same reviewer (rejected beats revise beats approved).
+   **A disagreement is a conflict only when someone approves.** The *voices* on a record are the
+   reviewers who decided all of it and the reviewers who decided only part of it (say the plain
+   rewrite) and *blocked* that part (revise, rejected, or a raised flag; approving a part
+   decides nothing).
+   - Someone approves it cleanly and someone blocks it: the record is *conflicted*. It gets **no
+     row in the log**, so it reads `unreviewed` and cannot read as approved however rows would
+     have sorted; the summary lists it with every voice (`conflicts`) and the command prints it.
+     A rejected plain rewrite conflicts this way with every lead-in record it is served with,
+     wherever someone approved the whole.
+   - A row rejected for `flagged-approval` alone is a *shadow* blocking voice on the records its
+     item belongs to (the item's own record and, for a plain rewrite, every lead-in record that
+     embeds it). It is never a log row. Set against a clean approval it makes the record
+     *conflicted*, whoever the reviewers are (the same reviewer's own clean approval included): no
+     row in the log, `unreviewed`, listed under `conflicts` with the shadow voice shown as
+     `approved` with its flags and `"rejected_row": true`, and the command prints it as a rejected
+     row. **This is the conservative choice**: a clean approval never stands over a row that says
+     the competency or the correct answer changed, even though that row contradicts itself and
+     is not converted. It never joins a composed row, never counts as agreement and changes
+     nothing for a record whose real voices all block; a record with only such a voice stays
+     pending. A later decision by the same reviewer does not replace it: to release the record,
+     correct that row on the page (revise, rejected, or clear the flag) and convert the new
+     export without the old one. The summary counts these rows in `shadow_voice_count`.
+   - Every voice blocks: **not a conflict**. Nobody approves, so the record is blocked however
+     the voices differ, and withholding it would only leave it `unreviewed` (which
+     `build --include-unreviewed` delivers; rejected text it never delivers). If the voices hold
+     one decision, each reviewer who completed the record gets a row. Otherwise (they differ in
+     outcome or flags, or nobody completed the record) **one row** holds them all: the most severe
+     outcome (rejected over revise), every flag raised, the notes joined, the latest date, the
+     reviewers' names joined with `+`. The summary lists these under `blocking_disagreements`, or
+     `blocked_by_component` when nobody completed the record: a reviewer who rejects the plain
+     rewrite and decides nothing else gets a rejected row for the plain record **and for each of
+     the 9 lead-in records that embed it**, each note naming the blocked component. The command
+     prints them. A row made of blocking voices never says `approved`.
+
+   The summary also lists every *partial* reviewer (someone who decided some, not all, of a
+   record's items), whether or not another reviewer completed the record. To settle a
+   conflict, one reviewer changes their decision on the page and the team exports again (the
+   same reviewer's later decision replaces the earlier one; on the same date the more severe
+   one wins, never the later file; the `superseded` list is ordered by item, reviewer and then
+   the oldest dropped row first, whatever the order of the files).
+   It refuses to overwrite an existing log or summary without `--force`, and **`--force` replaces
+   the whole log**: rows already in it (an earlier conversion, rows typed in by hand) are lost, so
+   convert every export you still want in one run or give `--out` a new file. It exits 2, before
+   reading or writing anything, when `--summary` is the same file as `--out`, when either one is a
+   directory, or when either one is one of the `--export` files (with `--force` that would have
+   replaced the reviewers' export with the log). `--strict` turns a rejected row, a conflicted
+   record, an imported record edited after the import or a record of the import manifest that is
+   gone into exit code 1.
+
+   **The import manifest.** `import-review-page` also writes `draft2-manifest.json` into the
+   variants directory: for every record its `variant_sha` (stem, correct answer, distractors and
+   hint), its page sha and its component shas, as they were at import. `convert-review-export`
+   checks every record file against it and **refuses to run when the directory has none** (exit 1)
+   unless you pass `--no-manifest`. A record counts as edited when it departs from the manifest:
+   its stored `variant_sha` or the `variant_sha` of its text is not the manifest's, its page sha or
+   component shas differ, or the manifest does not list it (a file left by an earlier import, or
+   added by hand). An edited record gets no log row and is listed under `edited_detail` with reason
+   `manifest`; a manifest entry whose record file is gone is listed as `manifest_missing`. `kpi`,
+   `check` and `build` apply the same check and leave out the logged decisions of a record that
+   departs (a warning says how many), so a log row that binds to edited text is never counted as an
+   approval; a directory imported before the manifest existed gets a warning there instead of a
+   refusal. Why it exists: the page sha covers the stem and the four options but not which option
+   is the correct one, and the check that needs no manifest tries the correct text in every
+   position, so a record whose correct text was swapped with a distractor and whose `variant_sha`
+   was recomputed passed every check and converted as an approval of the swapped answer key
+   (measured on 2026-10-30 on a scenario, a lead-in, a regional and a plain record). Without the
+   manifest the second signal is the page sha: a stem or option edit with a restamped `variant_sha`
+   no longer hashes to the page sha of the item the record was made from, but an answer swap or a
+   hint edit does not change it. **What the manifest does not prove.** It is a plain, unsigned file
+   next to the records, so someone who rewrites a record and the manifest together is not found by
+   it (compare the summary's `records_fingerprint`, and the manifest's sha256, with what the import
+   printed). It covers the four text fields and the shas, not `qhash` or `change_note`. It says
+   nothing about which text a reviewer judged (below). And `--no-manifest` gives up the check,
+   leaving only the page sha, which cannot see a swapped answer.
+   The summary repeats the import's `records_fingerprint` (it is also the manifest's): compare the
+   two to be sure a log was converted against the records you imported.
+
+What the binding proves, and what it does not. A converted log row is bound by `provenance_id`
+and the 64-hex `variant_sha` to an imported record. `import-review-page --branches` checks one
+direction (`match_served_instances`: every served instance equals exactly one record, 5,310 of
+5,310 on the 2026-10-28 page, the 90 composite instances aside; served -> record). It does not
+check the other: **69 of the 960 records — the 50 plain-language rewrites, the 10 regional
+versions and the 9 lead-ins of Q032 — are review-bound but equal no served instance.** The site
+serves a plain rewrite only as the tail of a lead-in, a regional version only inside a lead-in +
+regional composite (the 90 unbound instances) and Q032 only as such composites, so a decision on
+one of those 69 is a decision on part of what a candidate sees, and nobody reviewed a composite
+as a whole; R-21's count of approved regional versions counts approvals of that kind. The page
+itself stores a click under `<qid>|<key>` only and stamps the item's *current* sha when it
+exports, so the 16-hex check shows that an export and an import come from the same page build,
+not which text the reviewer judged: a click made before the page was rebuilt with new wording
+converts as if it judged the new wording. Pass `--not-before <date of the page build>` to
+`convert-review-export` and every decision dated earlier (or undated) is rejected as
+`predates-page-build`. The page stamps dates as UTC days
+(`new Date().toISOString().slice(0, 10)`), so `--not-before` compares UTC days: a click made on
+a US evening carries the next day's date. The real fix is in the page (store the sha at click
+time and export that one, or version its store key per build).
+
+`kpi --draft2-keys` scores with the nine `<sector>-<stage>` persona keys and the regions each
+Cultures question actually has, and `check`'s R-08/R-21 do the same on their own when the
+variants directory holds draft-2 records (R-21's title then reads "Each Cultures qid with
+regional versions reaches approval of every regional version it has (N of M Cultures qids
+scored)", because most Cultures questions have no regional version and are not scored). `build` tries the `<persona>-<career stage>` record
+before the bare persona one, so a build with `--career-stage` (or `--all`) delivers the
+reviewed staged text; without staged records nothing changes (Amendment A: career stage never
+changes delivered content still holds for every directory the generator filled). The rules
+(R1-R8) are written out above the importer in `review.py`. Limits: a Cultures question is still
+delivered on the region axis only, so `build` delivers a regional version's text alone where the
+survey site serves lead-in + regional text (the 90 composite instances stay unbound), and the
+lead-ins of the other Cultures questions are not delivered by `build`. The page's reviewer names
+are not reconciled: one person exported under two spellings is two reviewers.
+
 ## Outputs layout
 
 ```
@@ -135,6 +278,7 @@ A question whose variant fails either gate falls back to its **original** bank c
 <out>/competency_map.csv                     # R-01 deliverable
 variants/<axis>/<key>/<qid>.json             # gitignored — embeds sponsor text
 variants/<axis>/<key>/<qid>.prompt.txt       # the exact rendered prompt, gitignored
+variants/draft2-manifest.json                # import-review-page: hashes of what it wrote (no text)
 provenance/log.jsonl                         # R-10 — no content text
 review/batches/<qid>.md + .key.json          # R-08
 review/rating-sheet.csv, review/log.csv      # R-08, R-09

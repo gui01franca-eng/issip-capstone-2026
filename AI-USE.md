@@ -212,3 +212,110 @@ bank and the exporter version only (default seed 0), recorded as `key_sha` in ea
 APA: Anthropic. (2026, October 6). Beta prototype integration, testing, report drafting and revision [Generative AI chats]. Claude Opus 5.5, Claude Fable 5.1 and Claude Sonnet 5.5 in Claude Code.
 
 No API key was used and nothing was spent: every branch carries the Sponsor's original text.
+
+## 2026-10-28 — Review-page importer and converter (Claude Sonnet 5.5 via Claude Code)
+
+At Guilherme Franca's direction, Claude (Anthropic; Claude Sonnet 5.5, a subagent of a Claude Code
+workflow, implementing a design written by the workflow's planning session) wrote:
+
+- `personalize/review.py` — the review-page importer and converter (last section of the file),
+  and `kpi`'s optional `persona_keys` / `region_keys_by_qid`;
+- `personalize/cli.py` — `import-review-page`, `convert-review-export` and `kpi --draft2-keys`;
+- `personalize/checks.py` and `personalize/techniques.py` — one small change each (R-08/R-21 score
+  a draft-2 import with its own key sets; the variants join tries the `<persona>-<career stage>`
+  key of a draft-2 import first), both inert for a variants directory that holds no draft-2
+  records;
+- `tests/test_review_page.py` — its tests, on invented data only (this work adds no ISSIP
+  question text to the repository);
+- the matching lines of `personalize/README.md`.
+
+What it does: reads the teammate's draft-2 review page and its exported CSV and writes each
+reviewer decision as a log row bound to the exact text a candidate is served, through the
+existing `provenance_id` / `variant_sha` check (`variants.resolve_review_status`). The page's
+own 16-hex sha shows only that an export and an import come from one page build, not which text
+the reviewer judged (see the limit stated in `personalize/README.md`). The design (rules
+R1-R8) is written out at the top of that section of `review.py`. A real-data proof ran against
+the draft-2 page outside the repository; none of its output is committed here. No API key was
+used and nothing was spent. A person still has to review every item and name themselves in the
+log; this code only records and checks that decision.
+
+Revised the same day after an independent verifier found that a second reviewer's rejection of
+one half of a lead-in record could vanish from the summary, that the log let file order decide
+between reviewers who disagreed, that the page's "A reviewer" placeholder merged different
+people, and that the 16-hex sha cannot show which text a click was made on. The converter now
+lists every partial reviewer, treats a blocking decision on any part of a record as a conflict
+with whoever approved the whole, writes no log row for a conflicted record, rejects placeholder
+reviewers, decides a same-day repeat by severity rather than by file order, offers
+`--not-before`, and says plainly what the sha check does and does not prove.
+
+Revised again on 2026-10-29 (Claude Sonnet 5.5, the same workflow) after a second independent
+verifier found that withholding a record whose reviewers had all blocked it left it reading
+"unreviewed", which `build --include-unreviewed` delivers. Only a clean approval set against a
+block is now withheld (no log row; the record cannot read as approved): reviewers who all block
+make no conflict, and one row holds them (the most severe outcome, every flag raised, their names
+joined with "+"). A reviewer who blocks only part of a record, such as the plain rewrite, now
+blocks every lead-in record that embeds it, with a row that names the blocked component. The same
+round fixed the order of the `superseded` list, found an edited record whose `variant_sha` had
+been restamped through the page sha of the item it was made from, made `convert-review-export`
+refuse a `--summary` equal to `--out` and a directory as an output, made R-08's title name the
+number of persona keys it scores, and stated in the texts that `match_served_instances` proves
+served -> record only: 69 of the 960 records (50 plain-language rewrites, 10 regional versions,
+the 9 lead-ins of Q032) equal no served instance. Whether an approval set against a block should
+stay withheld (the conservative default, as now) or be resolved to the most severe decision is a
+ruling for Guilherme Franca.
+
+Fix round 2026-10-30 (Claude Sonnet 5.5, a workflow subagent), after a third independent verifier
+re-measured the converter and found one defect that stopped a commit and three minor ones:
+
+- **An answer swap the checks could not see.** The page's item sha covers the stem and the four
+  options, not which option is correct, and the edited-record check tries the correct text in all
+  four positions, so a record whose correct text was swapped with a distractor, with its
+  `variant_sha` recomputed, converted as an approval of the swapped answer key (measured on a
+  scenario, a lead-in, a regional and a plain record): a changed correct answer that every check
+  let through. `import-review-page` now writes a
+  manifest, `draft2-manifest.json`, into the variants directory: every record's `variant_sha`,
+  page sha and component shas at import time. `convert-review-export` checks every record against
+  it, treats a record that departs from it (or that it does not list) as edited, writes no row for
+  it and lists it under `edited_detail` with reason `manifest`; it refuses to run on a directory
+  with no manifest unless `--no-manifest` is passed, because without one it cannot see this kind
+  of edit. `kpi`, `check` and `build` leave out the logged decisions of a record that departs
+  from the manifest. What the manifest proves: the record files read now hash to what the import
+  wrote. What it does not: it is an unsigned file beside the records (someone who rewrites both
+  is not found by it; the `records_fingerprint` and the manifest hash the import prints are the
+  control), it says nothing about which text a reviewer judged (the page's weakness, unchanged),
+  and the texts no longer name the hint as the one edit the checks miss: an answer swap was missed
+  as well, and without a manifest still is.
+- A row that approves while raising a competency or answer flag is rejected (`flagged-approval`)
+  and never written as a log row (the first version wrote it as an approved row, and `build`
+  delivered it). The rejected row still withholds a co-reviewer's clean approval, as the
+  conservative choice: it is held as a shadow blocking voice on the records its item belongs to, so
+  a clean approval set against it is a conflict (no log row; the voice is listed with
+  `rejected_row: true`), while a record whose real voices all block is unchanged and a record with
+  only such a voice stays pending. `--force` can no longer overwrite an
+  `--export` given as `--out` or `--summary` (exit 2, before anything is read or written). R-21's
+  title says what a draft-2 import scores (each Cultures question with regional versions, every
+  regional version it has, and how many Cultures questions that is). Reviewer names are
+  NFKC-normalized before they are compared, so the composed and decomposed spellings of one name
+  are one reviewer.
+- New tests, on invented data only (no ISSIP question text): the manifest and its refusals, the
+  answer swap on four kinds of record, a flagged approval, the output-path guard, the R-21 title,
+  non-ISO dates (`20261029`, `2026-W44-4`, `20260101`), two records that disagree about one page
+  item's sha, a `keepOriginal` entry that carries an axis, and the NFC/NFD name.
+- After the re-verification the same day (Claude Sonnet 5.5, a workflow subagent): the flagged
+  approval change had relaxed a safety property the earlier tests pinned (a co-reviewer's clean
+  approval stood over it), and the conservative behaviour was restored as the shadow voice above,
+  with tests for it, including a lead-in record that embeds a flagged plain rewrite. The warning
+  for a record the manifest lists but the directory no longer holds says its export rows are
+  rejected as unknown-item unless another record still embeds the item; the `--summary` and
+  `--force` help say that an `--export` is refused; and one more test edits only a record's
+  `component_shas` field and checks that `kpi` leaves its decisions out.
+
+Two questions stay open for Guilherme Franca, as before: whether `build --career-stage` should
+deliver a reviewed `<persona>-<stage>` record (SPEC Amendment A says career stage changes only
+presentation), and whether an approval set against a block should stay withheld.
+
+APA: Anthropic. (2026, October 28). Review-page importer and converter [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
+
+APA: Anthropic. (2026, October 29). Review-page importer and converter, fix round [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
+
+APA: Anthropic. (2026, October 30). Review-page importer and converter, second fix round [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
