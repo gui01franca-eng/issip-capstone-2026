@@ -1,0 +1,11 @@
+Task: regional versions of one cultures question.
+
+Plain-language question (JSON): {question}
+Regions: {keys}
+
+For each region, decide whether a well-known, real example from that region keeps the same
+option correct. If yes, rewrite the stem around that example ("keep": false) and name the
+example and how a reviewer can check it in "fact_check". If no such example exists, or you are
+not sure, set "keep": true and give the reason in "fact_check"; the region then gets the
+plain-language question. Never change the options.
+{feedback}

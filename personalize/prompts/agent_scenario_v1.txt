@@ -1,0 +1,12 @@
+Task: write the sector x career-stage versions of one workplace-scenario question.
+
+Plain-language question (JSON): {question}
+Versions to write: {keys}
+
+For each version, rewrite the question's situation so the reader is a person in that sector
+and at that career stage (see the system rules for the roles). Keep the same problem, the
+same skill and the same correct option. Give a short "setting" (under 8 words, e.g. "Public
+school district meal program") and the new "stem". Only if a wrong option names the old
+workplace, rewrite that wrong option in "wrong_options"; never include the correct option
+there. Each stem must read at grade 12 or below together with the options.
+{feedback}

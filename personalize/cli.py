@@ -784,6 +784,43 @@ def cmd_survey(args) -> int:
 
 
 # ---------------------------------------------------------------------- main
+# ------------------------------------------------------------------------ agent
+def cmd_agent(args) -> int:
+    """The personalization agent (personalize/agent.py): generate -> check -> critique -> fix."""
+    from personalize import agent as ag
+    questions = ag.load_base(args.base)
+    if args.only:
+        keep = {x.strip().upper() for x in args.only.split(",") if x.strip()}
+        questions = [q for q in questions if q["id"] in keep]
+    est = ag.estimate(questions, args.model, critic=not args.no_critic)
+    print(f"Plan: {len(questions)} question(s), about {est['calls']} model calls, "
+          f"~{est['input_tokens']:,} input and ~{est['output_tokens']:,} output tokens.")
+    for m, usd in sorted(est["by_model"].items(), key=lambda kv: kv[1]):
+        print(f"  {m:28s} ~${usd:.2f}{'   <- --model' if m == args.model else ''}")
+    if args.dry_run:
+        print("Dry run: nothing was called. Estimates are rough; actual spend is logged per call.")
+        return 0
+    if args.provider == "anthropic":
+        provider = _make_anthropic_provider(args)
+        provider.model = args.model
+    else:
+        provider = ag.AgentMockProvider()
+        print("Mock provider: no API calls, $0. Output is placeholder text for testing the pipeline only.")
+    agent = ag.Agent(provider, args.out, max_attempts=args.max_attempts, critic=not args.no_critic,
+                     workers=args.workers, run_id=args.run_id or "", operator=args.operator or "")
+    recs = agent.run(questions, redo=args.redo)
+    print((Path(args.out) / "summary.md").read_text(encoding="utf-8"))
+    return 0 if recs else 1
+
+
+def cmd_agent_branches(args) -> int:
+    from personalize import agent as ag
+    n = ag.build_branches(args.versions, args.template, args.out, version=args.version_label)
+    print(f"Wrote {n} branch files to {args.out}. Check them with beta/site/tools/validate-branches.mjs "
+          f"and beta/check_site_branches.py before anyone sees them.")
+    return 0
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="personalize")
     parser.add_argument("--version", action="store_true")
@@ -925,6 +962,28 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--answers")
     p.add_argument("--questions")
 
+    p = sub.add_parser("agent", help="personalization agent: generate, check, critique and fix every version")
+    p.add_argument("--base", required=True, help="one beta branch JSON file (ISSIP's text; from sponsor-content)")
+    p.add_argument("--out", default="personalize/out/agent-run",
+                   help="output folder; contains ISSIP text, so keep it under personalize/out/ (gitignored)")
+    p.add_argument("--provider", default="mock", choices=["mock", "anthropic"])
+    p.add_argument("--allow-spend", action="store_true")
+    p.add_argument("--model", default="claude-fable-5-1")
+    p.add_argument("--only", help="comma-separated question IDs, e.g. Q001,Q022,Q032")
+    p.add_argument("--max-attempts", type=int, default=3)
+    p.add_argument("--no-critic", action="store_true", help="skip the second-opinion review call")
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--redo", action="store_true", help="redo questions already in --out")
+    p.add_argument("--dry-run", action="store_true", help="print the plan and cost estimate only")
+    p.add_argument("--run-id")
+    p.add_argument("--operator", help="who ran it, for the provenance log")
+
+    p = sub.add_parser("agent-branches", help="build the 54 site branch files from an agent run")
+    p.add_argument("--versions", required=True, help="versions.json from an agent run")
+    p.add_argument("--template", required=True, help="folder with the 54 beta branch files")
+    p.add_argument("--out", default="personalize/out/agent-branches")
+    p.add_argument("--version-label", default="agent-1")
+
     return parser
 
 
@@ -932,6 +991,7 @@ _HANDLERS = {
     "inspect": cmd_inspect, "label": cmd_label, "generate": cmd_generate, "build": cmd_build,
     "review-batches": cmd_review_batches, "kpi": cmd_kpi, "check": cmd_check, "survey": cmd_survey,
     "import-review-page": cmd_import_review_page, "convert-review-export": cmd_convert_review_export,
+    "agent": cmd_agent, "agent-branches": cmd_agent_branches,
 }
 
 
