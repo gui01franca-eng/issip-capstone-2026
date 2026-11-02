@@ -1,0 +1,12 @@
+Task: review drafted versions of one question, as a strict expert reviewer would.
+
+Plain-language question with the correct option marked (JSON): {question}
+Drafted versions (JSON): {versions}
+
+For each version, answer three questions:
+1. Is the marked option still the only correct answer?
+2. Does it still test the same skill?
+3. Does the new text hint at the answer, add a fact the question depends on, or describe the
+   sector, role or region unrealistically?
+Set "ok" to true only if 1 and 2 are yes and 3 is no. When "ok" is false, say in "problem"
+what is wrong and how to fix it, in one or two sentences.

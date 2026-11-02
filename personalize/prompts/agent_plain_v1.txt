@@ -1,0 +1,14 @@
+Task: plain-language rewrite and classification of one question.
+
+Question (JSON): {question}
+
+1. Rewrite the question, all four options and the hint at a US grade 12 reading level or
+   below. Keep the meaning, the letters and which option is correct. Keep every link in the
+   hint. If the question pastes in its own answer, quotes a long passage, or misspells a
+   name, fix it and say so in "reviewer_note"; otherwise leave "reviewer_note" empty.
+2. Classify the question:
+   - "scenario": a workplace situation whose setting can move to another sector or career
+     stage without changing which option is correct.
+   - "fact": the answer is a fact (a definition, a name, a date, a framework), so only a
+     short workplace lead-in can be added in front of it.
+{feedback}

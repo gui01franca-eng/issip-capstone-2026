@@ -1,0 +1,11 @@
+Task: write the sector x career-stage lead-ins for one fact question.
+
+Plain-language question (JSON): {question}
+Lead-ins to write: {keys}
+
+The answer to this question is a fact, so do not rewrite the question. Write one or two short
+sentences that go in front of it: the reader's role (from the sector and career stage) and a
+realistic task that leads them to need this fact. The question, options and hint stay exactly
+as they are. A lead-in must not hint at the answer, rule out an option, or state any fact the
+question depends on. Keep each lead-in under 35 words.
+{feedback}
