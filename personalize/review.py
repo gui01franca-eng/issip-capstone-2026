@@ -18,7 +18,13 @@ import now writes a manifest (`draft2-manifest.json`: every record's variant_sha
 component shas at import time) that the converter checks every record against, because the page
 sha cannot see a swapped correct answer; an approval that carries a 'yes' flag is a rejected row
 (`flagged-approval`) that still withholds a clean approval of the same record, the conservative reading; reviewer names are NFKC-normalized before they are compared; see
-AI-USE.md."""
+AI-USE.md.
+Revised 2026-11-03 by Claude Sonnet 5.5 (a subagent, via Claude Code) at the direction of
+Guilherme Franca (Treasurer): the review page of 2026-11-03 (sponsor-content 2faab6d) has a fifth
+item axis, "region+sector-stage" (the lead-in + regional version a regional branch serves: 90
+items), which the importer rejected as an unknown axis and whose two-part sha the row check
+rejected as malformed. It is now a first-class item type (rule R9); a page without it imports
+byte for byte as before; see AI-USE.md."""
 from __future__ import annotations
 
 import csv
@@ -503,12 +509,57 @@ def kpi_markdown(result: dict) -> str:
 #       axis, key, date, reviewer); where several reviewers agree they differ only in reviewer,
 #       date and notes.
 #   R7  Served composites. Where a regional version and a lead-in are both served together
-#       (stem = lead-in + " " + regional stem), the served text is neither record: those
-#       instances are reported as unbound, not bound to either decision.
+#       (stem = lead-in + " " + regional stem), the served text is neither the regional record nor
+#       the lead-in record. On a page with no composite items (the 2026-10-28 build) those
+#       instances are reported as unbound, not bound to either decision. On a page that has them
+#       (rule R9) each composite is a record of its own and binds to the instance it describes;
+#       only a lead-in x region combination with no composite record is reported as unbound.
 #   R8  Named reviewers only. The page writes "me" (an exporter with no name) and "A reviewer"
 #       (every other reviewer with no profile name or label) for DIFFERENT people alike, so a
 #       row carrying either is REJECTED as `placeholder-reviewer`: it is not named sign-off
 #       (SOW Table A-1), and equal names would be merged into one reviewer by the rules above.
+#   R9  Composites. The 2026-11-03 build of the page reviews what a regional branch actually
+#       serves, a workplace lead-in in front of the region's version, as an item of its own: page
+#       axis "region+sector-stage" (90 items on that page: Q032 54, Q037 18, Q038 18), page key
+#       "<region>+<sector>-<stage>" as the page spells the region (east-asia+industry-early) and
+#       item sha "<regional sha>+<lead-in sha>": two 16-hex page shas joined by "+" (measured on
+#       all 90: the first is the sha of the question's regional item, the second the sha of the
+#       lead-in). That two-part sha is NOT `page_item_sha` of the composite's own text, so it is
+#       checked against its two halves instead (below), and only the composite axis may carry it:
+#       a row for any other axis must still carry a 16-hex sha, and a row for this axis a two-part
+#       one (rule R4's bad-sha / sha-mismatch).
+#       Keys and text. Repo axis "composite", key "<region>+<sector>-<stage>" with the region
+#       spelled as in rule R1 (east_asia+industry-early), so the key names the two records whose
+#       text it joins: (qid, "region", east_asia) and (qid, "persona", industry-early). Text (R2):
+#       stem = lead-in + " " + the regional stem, options = the regional options, hint = the
+#       question's plain hint. The record also holds the lead-in text (`lead_in`), because the
+#       page-sha check recovers the regional stem from it.
+#       Identity (R3): the composite sha is the record's primary and only component, and
+#       provenance_id = "draft2:" + that sha, so a log row carries both halves; the import
+#       manifest lists them apart (`parts`: regional, lead_in).
+#       What the import checks (strict, like the other items): key, region, sector and stage agree;
+#       the regional half is the sha of the page's regional item for that region; the lead-in half
+#       is `page_item_sha` of lead-in + " " + the plain stem with the plain options (the lead-in
+#       ITEM need not be on the page: the 2026-11-03 page no longer has Q032's nine lead-ins as
+#       items, yet its 54 Q032 composites still carry their sha); stem = lead-in + " " + the
+#       regional stem; options = the regional options. It cannot see the lead-in half of a record
+#       afterwards (the record holds no plain stem), the same limit as a lead-in record's plain
+#       component.
+#       Combination: rule R5 does NOT apply. A composite depends on ONE page item, its own card,
+#       so it maps 1:1 like a scenario version or a regional version: a reviewer who decided the
+#       composite card has decided the record, and one row is written for them. Why its own
+#       record and not folded into another: (1) the page stores a click per card under
+#       "<qid>|<key>" and exports it with the card's own sha, so a composite row is evidence about
+#       the joined text and about nothing else; (2) folding it into the regional record would turn
+#       a click on a lead-in + regional card into an approval or rejection of the regional text
+#       alone, which R-21 counts, and one rejected composite would block a regional record that
+#       eight other composites share; folding it into the lead-in record would do the same to
+#       R-08's persona records; (3) R5 exists because a lead-in record is served as TWO cards
+#       (lead-in and plain rewrite) that must both be judged; a composite is judged as one.
+#       Not built, a decision for Gui: a rejected regional or lead-in record does not block the
+#       composites that join it (as a rejected plain rewrite blocks the lead-in records, rule R6).
+#       The record is a separate record with a separate decision; the converter reports each as
+#       decided and leaves the comparison to the reader.
 #
 # Beyond the rules (each pinned by a test): the import also needs the question's `qhash`
 # (from the bank or the served branch files) or `build` will drop its records; reviewer names
@@ -539,11 +590,16 @@ PAGE_AXIS_SECTOR_STAGE = "sector-stage"
 PAGE_AXIS_LEADIN = "sector-stage-leadin"
 PAGE_AXIS_PLAIN = "plain-language"
 PAGE_AXIS_REGION = "region"
-PAGE_AXES = (PAGE_AXIS_SECTOR_STAGE, PAGE_AXIS_LEADIN, PAGE_AXIS_PLAIN, PAGE_AXIS_REGION)
+PAGE_AXIS_COMPOSITE = "region+sector-stage"
+PAGE_AXES = (PAGE_AXIS_SECTOR_STAGE, PAGE_AXIS_LEADIN, PAGE_AXIS_PLAIN, PAGE_AXIS_REGION,
+             PAGE_AXIS_COMPOSITE)
 
 # The repo axis/key a plain-language rewrite is stored under (R1).
 PLAIN_AXIS = "plain"
 PLAIN_KEY = "plain"
+# The repo axis a composite (page axis "region+sector-stage", rule R9) is stored under; its key is
+# "<region>+<sector>-<stage>" with the region spelled as in REGION_KEYS.
+COMPOSITE_AXIS = "composite"
 
 # The page writes its CSV with the repo's own column names (checked on every read).
 PAGE_EXPORT_COLUMNS = LOG_COLUMNS
@@ -557,6 +613,9 @@ _OUTCOME_SEVERITY = {"approved": 0, "revise": 1, "rejected": 2}
 _DATA_RE = re.compile(r"\bconst\s+DATA\s*=\s*")
 _SHA16_RE = re.compile(r"[0-9a-f]{16}")
 _SHA64_RE = re.compile(r"[0-9a-f]{64}")
+# A composite item's page sha: the regional item's sha, "+", the lead-in's sha (rule R9). The only
+# shape a row of the composite axis may carry; every other axis carries `_SHA16_RE`.
+_COMPOSITE_SHA_RE = re.compile(r"[0-9a-f]{16}\+[0-9a-f]{16}")
 _ISO_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # The import manifest written next to the records (see THE IMPORT MANIFEST above).
@@ -678,6 +737,77 @@ def _make_record(qid: str, qhash: str, axis: str, key: str, stem: str, options: 
     return record
 
 
+def composite_sha_halves(sha, where: str) -> Tuple[str, str]:
+    """(regional sha, lead-in sha) of a composite's page sha ``"<16-hex>+<16-hex>"`` (rule R9).
+    Raises ReviewPageError for any other shape."""
+    if not (isinstance(sha, str) and _COMPOSITE_SHA_RE.fullmatch(sha)):
+        raise ReviewPageError(
+            f"{where}: {sha!r} is not a composite page sha, '<regional sha>+<lead-in sha>' "
+            "(two 16-hex page shas joined by '+')")
+    regional, lead_in = sha.split("+")
+    return regional, lead_in
+
+
+def _split_composite_key(key, where: str) -> Tuple[str, str, str, str, str]:
+    """(page region, repo region, persona key, sector, stage) of a composite key
+    ``"<region>+<sector>-<stage>"`` (rule R9)."""
+    region_page, sep, persona_key = (key or "").partition("+")
+    if not sep:
+        raise ReviewPageError(f"{where}: key {key!r} is not '<region>+<sector>-<stage>'")
+    region = region_page.replace("-", "_")
+    if region not in REGION_KEYS:
+        raise ReviewPageError(f"{where}: region {region!r} is not in {REGION_KEYS}")
+    sector, stage = _split_persona_key(persona_key, where)
+    return region_page, region, persona_key, sector, stage
+
+
+def _composite_record(qid: str, qhash: str, v: dict, by_slot: Mapping[Tuple[str, str], dict],
+                      plain_stem, plain_options, answer: str, hint: str, note: str,
+                      where: str) -> dict:
+    """The record for one composite item of the page (rule R9), strict like the other items. The
+    composite sha is checked against its two halves, since it is not `page_item_sha` of the
+    composite's own text: the regional half against the page's regional item, the lead-in half
+    against `page_item_sha` of lead-in + " " + the plain stem with the plain options (the
+    lead-in item itself may no longer be on the page)."""
+    region_page, region, persona_key, sector, stage = _split_composite_key(v["key"], where)
+    for field, expected in (("region", region_page), ("sector", sector), ("stage", stage)):
+        if v.get(field) is not None and v.get(field) != expected:
+            raise ReviewPageError(
+                f"{where}: its {field} {v.get(field)!r} is not the {expected!r} its key names")
+    regional_sha, lead_in_sha = composite_sha_halves(v.get("sha"), where)
+    if "parts" in v and v["parts"] != [regional_sha, lead_in_sha]:
+        raise ReviewPageError(f"{where}: its parts {v['parts']!r} are not the two halves of its sha")
+    reg = by_slot.get((PAGE_AXIS_REGION, region_page))
+    if reg is None:
+        raise ReviewPageError(
+            f"{where}: the question has no regional item {region_page!r} to join a lead-in to")
+    if regional_sha != reg["sha"]:
+        raise ReviewPageError(
+            f"{where}: the regional half of its sha ({regional_sha}) is not the sha of the "
+            f"page's {region_page!r} regional item ({reg['sha']})")
+    lead = v.get("leadIn")
+    if not isinstance(lead, str) or not lead:
+        raise ReviewPageError(f"{where}: lead-in text is missing")
+    if v["stem"] != lead + " " + reg["stem"] or v["options"] != reg["options"]:
+        raise ReviewPageError(
+            f"{where}: the item is not 'lead-in + space + the regional stem' with the regional "
+            "options, so rule R2 does not describe what is served")
+    if not isinstance(plain_stem, str):
+        raise ReviewPageError(f"{where}: the question has no plain stem to check the lead-in half against")
+    _split_options(plain_options, answer, where)
+    expected_lead = page_item_sha(lead + " " + plain_stem, plain_options)
+    if lead_in_sha != expected_lead:
+        raise ReviewPageError(
+            f"{where}: the lead-in half of its sha ({lead_in_sha}) is not page_item_sha of the "
+            f"lead-in + the plain stem ({expected_lead}); this page was not built the way the "
+            "importer knows")
+    comp = {"axis": PAGE_AXIS_COMPOSITE, "key": v["key"], "sha": v["sha"]}
+    rec = _make_record(qid, qhash, COMPOSITE_AXIS, f"{region}+{persona_key}", v["stem"],
+                       v["options"], answer, hint, note, [comp], where)
+    rec["lead_in"] = lead
+    return rec
+
+
 def build_draft2_records(page_data: Sequence[dict],
                          qhashes: Optional[Mapping[str, str]] = None,
                          ) -> Dict[Tuple[str, str, str], dict]:
@@ -691,7 +821,9 @@ def build_draft2_records(page_data: Sequence[dict],
     `page_item_sha` of its text, if a lead-in item's stem or options are not exactly
     ``leadIn + " " + plain stem`` and the plain options, if a key is not one the rules map,
     or if two items would land on one record -- a record must equal what is served, or the
-    claim "this approval is of what the candidate sees" is false."""
+    claim "this approval is of what the candidate sees" is false. A composite item (page axis
+    "region+sector-stage", rule R9) is checked against its two halves: its sha is not the page
+    sha of its own text."""
     qhashes = dict(qhashes or {})
     records: Dict[Tuple[str, str, str], dict] = {}
     seen_qids = set()
@@ -715,6 +847,8 @@ def build_draft2_records(page_data: Sequence[dict],
             if not isinstance(v.get("stem"), str) or not isinstance(v.get("key"), str):
                 raise ReviewPageError(f"{where}: stem or key is missing")
             _split_options(v.get("options"), answer, where)
+            if v["axis"] == PAGE_AXIS_COMPOSITE:
+                continue   # its sha is checked against its two halves, below (rule R9)
             if page_item_sha(v["stem"], v["options"]) != v.get("sha"):
                 raise ReviewPageError(
                     f"{where}: the item's sha {v.get('sha')!r} is not page_item_sha of its "
@@ -730,6 +864,7 @@ def build_draft2_records(page_data: Sequence[dict],
         plain_stem = plain_item["stem"] if plain_item else plain.get("stem")
         plain_options = plain_item["options"] if plain_item else plain.get("options")
         qhash = qhashes.get(qid, "")
+        by_slot = {(v["axis"], v["key"]): v for v in items}
 
         for v in items:
             axis_p, key_p = v["axis"], v["key"]
@@ -759,6 +894,9 @@ def build_draft2_records(page_data: Sequence[dict],
                     raise ReviewPageError(f"{where}: a plain-language item's key must be 'plain'")
                 rec = _make_record(qid, qhash, PLAIN_AXIS, PLAIN_KEY, v["stem"], v["options"],
                                    answer, plain_hint, note, [comp], where)
+            elif axis_p == PAGE_AXIS_COMPOSITE:
+                rec = _composite_record(qid, qhash, v, by_slot, plain_stem, plain_options,
+                                        answer, plain_hint, note, where)
             else:  # PAGE_AXIS_REGION
                 region = key_p.replace("-", "_")
                 if region not in REGION_KEYS:
@@ -851,6 +989,16 @@ def record_components(record_key: Tuple[str, str, str], record: dict) -> List[di
     return comps
 
 
+def _options_match_sha(stem: str, correct: str, distractors: Sequence[str], sha) -> bool:
+    """True if `page_item_sha` of ``stem`` and the four options, rebuilt with the correct text
+    in each of the four positions (the distractors keep their letter order), is ``sha``."""
+    for position in range(4):
+        texts = list(distractors[:position]) + [correct] + list(distractors[position:])
+        if page_item_sha(stem, dict(zip("ABCD", texts))) == sha:
+            return True
+    return False
+
+
 def primary_text_matches_page_sha(record: dict) -> bool:
     """True if the record's own stem and answer texts still hash to the page sha of the item the
     record was made from (``components[0]``). The record does not store the answer LETTER, so the
@@ -865,7 +1013,11 @@ def primary_text_matches_page_sha(record: dict) -> bool:
     PLAIN item (a second component whose text the record does not hold separately). The import
     manifest sees the first two (`read_draft2_manifest`; `records_fingerprint` shows the change
     without one). False for a record whose fields cannot be read as text, so a hand edit into
-    garbage counts as an edit."""
+    garbage counts as an edit. For a composite record (rule R9) the primary item's sha is the
+    two-part ``<regional sha>+<lead-in sha>``: the regional stem is recovered from the record's
+    stem and its stored ``lead_in`` text, and the regional half is what that stem and the options
+    must hash to (the lead-in half cannot be checked from the record: it holds no plain stem). A
+    composite record without a readable ``lead_in`` counts as an edit."""
     comps = record.get("components")
     stem, correct, distractors = record.get("stem"), record.get("correct"), record.get("distractors")
     if not (isinstance(comps, list) and comps and isinstance(comps[0], dict)
@@ -873,11 +1025,13 @@ def primary_text_matches_page_sha(record: dict) -> bool:
             and isinstance(distractors, list) and len(distractors) == 3
             and all(isinstance(t, str) for t in distractors)):
         return False
-    for position in range(4):
-        texts = distractors[:position] + [correct] + distractors[position:]
-        if page_item_sha(stem, dict(zip("ABCD", texts))) == comps[0].get("sha"):
-            return True
-    return False
+    if comps[0].get("axis") == PAGE_AXIS_COMPOSITE:
+        lead, sha = record.get("lead_in"), comps[0].get("sha")
+        if not (isinstance(lead, str) and lead and isinstance(sha, str)
+                and _COMPOSITE_SHA_RE.fullmatch(sha) and stem.startswith(lead + " ")):
+            return False
+        return _options_match_sha(stem[len(lead) + 1:], correct, distractors, sha.split("+")[0])
+    return _options_match_sha(stem, correct, distractors, comps[0].get("sha"))
 
 
 def edit_check(record: dict) -> Optional[str]:
@@ -925,15 +1079,21 @@ def build_draft2_manifest(records: Mapping[Tuple[str, str, str], dict]) -> dict:
     page sha of its primary item (``page_sha``) and the sha of every component
     (``component_shas``, primary first), plus ``record_count`` and ``records_fingerprint`` (the
     value `records_fingerprint` gives for these records). Deterministic: the same page gives the
-    same bytes (no clock)."""
+    same bytes (no clock). A composite record's entry (rule R9) also lists the two halves of its
+    page sha, ``parts``: ``{"regional": <sha>, "lead_in": <sha>}``, so that the manifest says which
+    regional version and which lead-in the composite joins; no other entry has the field."""
     drafts = _draft2_records(records)
     entries = []
     for rec_key in sorted(drafts):
         rec = drafts[rec_key]
         comps = record_components(rec_key, rec)
-        entries.append({"qid": rec_key[0], "axis": rec_key[1], "key": rec_key[2],
-                        "variant_sha": compute_variant_sha(rec), "page_sha": comps[0]["sha"],
-                        "component_shas": [c["sha"] for c in comps]})
+        entry = {"qid": rec_key[0], "axis": rec_key[1], "key": rec_key[2],
+                 "variant_sha": compute_variant_sha(rec), "page_sha": comps[0]["sha"],
+                 "component_shas": [c["sha"] for c in comps]}
+        if rec_key[1] == COMPOSITE_AXIS:
+            regional, lead_in = composite_sha_halves(comps[0]["sha"], str(rec_key))
+            entry["parts"] = {"regional": regional, "lead_in": lead_in}
+        entries.append(entry)
     return {"kind": DRAFT2_MANIFEST_KIND, "version": DRAFT2_MANIFEST_VERSION,
             "source": DRAFT2_SOURCE, "record_count": len(entries),
             "records_fingerprint": _fingerprint(
@@ -952,6 +1112,14 @@ def write_draft2_manifest(records: Mapping[Tuple[str, str, str], dict], variants
     return path
 
 
+def _manifest_parts_ok(parts, page_sha) -> bool:
+    """True if ``parts`` is a composite manifest entry's ``{"regional", "lead_in"}`` and the two
+    16-hex shas in it are the halves of ``page_sha`` (rule R9)."""
+    return (isinstance(parts, dict) and set(parts) == {"regional", "lead_in"}
+            and all(isinstance(parts[f], str) and _SHA16_RE.fullmatch(parts[f]) for f in parts)
+            and f"{parts['regional']}+{parts['lead_in']}" == page_sha)
+
+
 def read_draft2_manifest(variants_dir) -> Optional[dict]:
     """The import manifest of a variants directory, or None if it has none (a directory imported
     before the manifest existed). Raises ReviewPageError for a manifest that cannot be used: not
@@ -959,7 +1127,9 @@ def read_draft2_manifest(variants_dir) -> Optional[dict]:
     ``record_count`` / ``records_fingerprint`` that do not agree with the entries (a hand edit
     of one entry without the other fields). Returns ``{"path", "name", "sha256" (of the file's
     bytes), "records", "records_fingerprint", "entries"}`` where ``entries`` maps
-    (qid, axis, key) -> {"variant_sha", "page_sha", "component_shas"}."""
+    (qid, axis, key) -> {"variant_sha", "page_sha", "component_shas"} (a composite's entry, rule
+    R9, also has "parts": {"regional", "lead_in"}, and its page sha has the two-part shape; every
+    other entry has a plain 16-hex page sha and no "parts")."""
     path = Path(variants_dir) / DRAFT2_MANIFEST_NAME
     if not path.is_file():
         return None
@@ -979,13 +1149,17 @@ def read_draft2_manifest(variants_dir) -> Optional[dict]:
     entries: Dict[Tuple[str, str, str], dict] = {}
     for i, e in enumerate(data["records"]):
         shas = e.get("component_shas") if isinstance(e, dict) else None
+        is_composite = isinstance(e, dict) and e.get("axis") == COMPOSITE_AXIS
+        sha_re = _COMPOSITE_SHA_RE if is_composite else _SHA16_RE
+        parts = e.get("parts") if isinstance(e, dict) else None
         ok = (isinstance(e, dict)
               and all(isinstance(e.get(f), str) and e[f] for f in ("qid", "axis", "key"))
               and isinstance(e.get("variant_sha"), str) and _SHA64_RE.fullmatch(e["variant_sha"])
-              and isinstance(e.get("page_sha"), str) and _SHA16_RE.fullmatch(e["page_sha"])
+              and isinstance(e.get("page_sha"), str) and sha_re.fullmatch(e["page_sha"])
               and isinstance(shas, list) and shas
-              and all(isinstance(s, str) and _SHA16_RE.fullmatch(s) for s in shas)
-              and shas[0] == e["page_sha"])
+              and all(isinstance(s, str) and sha_re.fullmatch(s) for s in shas)
+              and shas[0] == e["page_sha"]
+              and (_manifest_parts_ok(parts, e["page_sha"]) if is_composite else parts is None))
         if not ok:
             raise ReviewPageError(f"{where}: entry {i} is not a well-formed manifest entry; "
                                   "import the page again")
@@ -994,6 +1168,8 @@ def read_draft2_manifest(variants_dir) -> Optional[dict]:
             raise ReviewPageError(f"{where}: {key} is listed twice; import the page again")
         entries[key] = {"variant_sha": e["variant_sha"], "page_sha": e["page_sha"],
                         "component_shas": list(shas)}
+        if is_composite:
+            entries[key]["parts"] = dict(parts)
     fingerprint = _fingerprint((k, e["variant_sha"]) for k, e in entries.items())
     if data.get("record_count") != len(entries) or data.get("records_fingerprint") != fingerprint:
         raise ReviewPageError(
@@ -1059,7 +1235,11 @@ def composite_instances(variants: Mapping[Tuple[str, str, str], dict]) -> List[d
     """Rule R7, derived from the records alone: for a question that has both lead-in persona
     records and region records, every (sector-stage, region) branch is served as lead-in +
     " " + regional stem. ``[{"branch_id": "<sector>_<stage>_<region-with-hyphens>", "qid"}]``,
-    sorted. The served text equals no record, so no decision binds to it."""
+    sorted, for the combinations that have NO composite record (rule R9): the served text equals
+    no record, so no decision binds to it. On a page without composite items that is every
+    combination (the 2026-10-28 page: 90); on a page that has one for each, none. A composite
+    whose combination is not derivable (the question's lead-in items are no longer on the page,
+    like Q032's) is never listed: it is a record, not an unbound instance."""
     leadin: Dict[str, List[str]] = {}
     region: Dict[str, List[str]] = {}
     for (qid, axis, key), rec in _draft2_records(variants).items():
@@ -1067,10 +1247,13 @@ def composite_instances(variants: Mapping[Tuple[str, str, str], dict]) -> List[d
             leadin.setdefault(qid, []).append(key)
         elif axis == "region":
             region.setdefault(qid, []).append(key)
+    bound = {k for k in _draft2_records(variants) if k[1] == COMPOSITE_AXIS}
     out = []
     for qid in sorted(set(leadin) & set(region)):
         for p in sorted(leadin[qid]):
             for r in sorted(region[qid]):
+                if (qid, COMPOSITE_AXIS, f"{r}+{p}") in bound:
+                    continue
                 out.append({"branch_id": f"{p.replace('-', '_')}_{r.replace('_', '-')}",
                             "qid": qid})
     return sorted(out, key=lambda e: (e["branch_id"], e["qid"]))
@@ -1094,9 +1277,13 @@ def match_served_instances(variants: Mapping[Tuple[str, str, str], dict], branch
     """Prove the import against what is served. Every non-composite question instance in
     every ``*.json`` branch file must equal exactly ONE draft-2 record on stem, correct
     text, distractor set (order-free) and hint; a composite instance (its ``variant_sha``
-    is ``regionSha+leadinSha``) must not be bound to any record (rule R7) and is listed.
-    Also checks that a matched instance's qid and 16-hex sha are the record's qid and
-    primary component sha. Returns counts and the offending lists.
+    is ``regionSha+leadinSha``) must equal exactly one COMPOSITE record (rule R9) and no other
+    record. Without a composite record it is listed as unbound (``unbound_composite``, rule R7);
+    one that equals a record that is not a composite is also listed under
+    ``composite_matching_a_record``; one that equals a composite record is counted in
+    ``composite_bound``. Also checks that a matched instance's qid and sha (16-hex, or the
+    two-part sha of a composite) are the record's qid and primary component sha. Returns counts
+    and the offending lists.
 
     This proves served -> record ONLY. It does not say that every record is served: on the
     2026-10-28 draft-2 page 69 of the 960 records (the 50 plain-language rewrites, the 10
@@ -1111,7 +1298,7 @@ def match_served_instances(variants: Mapping[Tuple[str, str, str], dict], branch
         raise ReviewPageError(f"no branch files (*.json) in {branches_dir}")
     result = {"branch_files": len(files), "instances": 0, "matched": 0, "unmatched": [],
               "ambiguous": [], "identity_disagreements": [], "unbound_composite": [],
-              "composite_matching_a_record": []}
+              "composite_matching_a_record": [], "composite_bound": 0}
     for path in files:
         data = json.loads(path.read_text(encoding="utf-8"))
         branch_id = data.get("branch_id") or path.stem
@@ -1124,9 +1311,19 @@ def match_served_instances(variants: Mapping[Tuple[str, str, str], dict], branch
             sha = str(x.get("variant_sha") or "")
             ref = {"branch_id": branch_id, "qid": x["id"], "variant_sha": sha}
             if "+" in sha:
-                result["unbound_composite"].append(ref)
-                if hits:
+                comp_hits = [h for h in hits if h[1] == COMPOSITE_AXIS]
+                other_hits = [h for h in hits if h[1] != COMPOSITE_AXIS]
+                if other_hits:
                     result["composite_matching_a_record"].append(ref)
+                if len(comp_hits) == 1 and not other_hits:
+                    result["composite_bound"] += 1
+                    rec = variants[comp_hits[0]]
+                    if rec["qid"] != x["id"] or rec["component_shas"][0] != sha:
+                        result["identity_disagreements"].append(ref)
+                elif len(comp_hits) > 1 and not other_hits:
+                    result["ambiguous"].append(dict(ref, records=[list(h) for h in comp_hits]))
+                else:
+                    result["unbound_composite"].append(ref)
             elif len(hits) == 1:
                 result["matched"] += 1
                 rec = variants[hits[0]]
@@ -1209,9 +1406,15 @@ def _check_export_row(row: Mapping[str, object], registry: Mapping[Tuple[str, st
         problems.append(("unknown-item", f"({qid!r}, {axis!r}, {key!r}) is not an item of the "
                          "imported page"))
     sha = _cell(row, "variant_sha").lower()
-    if not _SHA16_RE.fullmatch(sha):
+    # Exactly one shape per axis (rule R9): a composite item's sha is "<16-hex>+<16-hex>", every
+    # other item's a plain 16-hex sha, and neither shape is accepted for the other kind of axis.
+    if axis == PAGE_AXIS_COMPOSITE:
+        sha_re, sha_shape = _COMPOSITE_SHA_RE, "'<16-hex>+<16-hex>' composite page sha"
+    else:
+        sha_re, sha_shape = _SHA16_RE, "16-hex page sha"
+    if not sha_re.fullmatch(sha):
         problems.append(("bad-sha", f"variant_sha {_cell(row, 'variant_sha')!r} is not a "
-                         "16-hex page sha"))
+                         f"{sha_shape}"))
     elif item is not None and sha != item["sha"]:
         problems.append(("sha-mismatch", f"variant_sha {sha} is not the imported item's "
                          f"{item['sha']}: the export was written by another page build than the "
@@ -1461,7 +1664,9 @@ def convert_page_export(rows: Sequence[dict], variants: Mapping[Tuple[str, str, 
     * ``manifest``: ``{"checked": False}`` without a manifest, else ``{"checked": True, "file",
       "sha256", "records", "records_fingerprint"}``; ``manifest_missing_count`` /
       ``manifest_missing`` (manifest entries with no draft-2 record in ``variants``);
-    * ``unbound_composite_count`` / ``unbound_composite`` (rule R7); ``warnings``;
+    * ``unbound_composite_count`` / ``unbound_composite`` (rule R7: the lead-in x region
+      combinations served with no composite record; none on a page that has them all) and
+      ``composite_records`` (rule R9: how many composite records the import holds); ``warnings``;
       ``records_fingerprint`` (see `records_fingerprint`); ``not_before``."""
     records = _draft2_records(variants)
     if not records:
@@ -1716,6 +1921,7 @@ def convert_page_export(rows: Sequence[dict], variants: Mapping[Tuple[str, str, 
         "blocked_by_component_count": len(blocked_by_component),
         "blocked_by_component": blocked_by_component,
         "unbound_composite_count": len(composites), "unbound_composite": composites,
+        "composite_records": sum(1 for k in records if k[1] == COMPOSITE_AXIS),
         "warnings": warnings, "not_before": not_before,
         "records_fingerprint": records_fingerprint(records),
     }

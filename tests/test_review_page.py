@@ -20,7 +20,10 @@ check for an edited-and-restamped record, the CLI's output-path checks, the R-08
 page sha cannot (a swapped correct answer), flagged approvals, --export as --out/--summary, the R-21
 title, non-ISO dates, NFKC reviewer names. Revised 2026-10-30 (evening): a row rejected as a flagged
 approval is a shadow blocking voice (rule R6, the conservative choice) that still withholds a clean
-approval; a record whose only change is its component_shas field.
+approval; a record whose only change is its component_shas field. Revised 2026-11-03 (Claude Sonnet
+5.5, a subagent): the composite items of the 2026-11-03 page (axis "region+sector-stage", sha
+"<regional sha>+<lead-in sha>", rule R9) at the end of the file, and one test that pins the manifest of
+a page without composites to what the importer wrote before they existed.
 """
 import copy
 import csv
@@ -41,9 +44,10 @@ from personalize.bank import load_bank
 from personalize.checks import run_checks
 from personalize.cli import main
 from personalize.review import (
-    DRAFT2_MANIFEST_NAME, LOG_COLUMNS, PAGE_EXPORT_COLUMNS, PERSONA_KEYS, REGION_KEYS,
-    ReviewPageError, _compose_blocking_row, _item_registry, _norm_reviewer, build_draft2_manifest,
-    build_draft2_records, composite_instances, convert_page_export, draft2_kpi_keys, edit_check,
+    COMPOSITE_AXIS, DRAFT2_MANIFEST_NAME, LOG_COLUMNS, PAGE_AXES, PAGE_EXPORT_COLUMNS, PERSONA_KEYS,
+    REGION_KEYS, ReviewPageError, _compose_blocking_row, _item_registry, _norm_reviewer,
+    build_draft2_manifest, build_draft2_records, composite_instances, composite_sha_halves,
+    convert_page_export, draft2_kpi_keys, edit_check,
     extract_page_data, kpi, manifest_departures, manifest_missing, match_served_instances,
     orphaned_draft2_files, page_item_sha, primary_text_matches_page_sha, qhashes_from_bank,
     qhashes_from_branches, read_draft2_manifest, read_log, read_page_export, read_review_page,
@@ -3507,3 +3511,478 @@ def test_the_texts_state_what_the_manifest_proves_and_what_it_does_not():
     assert "a hint-only edit with a restamped variant_sha slips through both" not in flat_source
     assert "answer letter" in flat_source and "swap of the correct text with a distractor" in flat_source
     assert "NOT checked" in source and "--no-manifest" in source
+
+# ==================================================== composite items (rule R9, 2026-11-03)
+# The 2026-11-03 build of the real page reviews what a regional branch serves, a lead-in in front of
+# the region's version, as an item of its own (page axis "region+sector-stage", sha "<regional
+# sha>+<lead-in sha>"). Everything below runs on invented data: the invented page plus one composite
+# per (lead-in, regional version) of the two questions that have both (Q003: 2 x 2, Q004: 2 x 1).
+COMPOSITE_PAGE_AXIS = "region+sector-stage"
+Q003_COMPOSITE = ("Q003", COMPOSITE_PAGE_AXIS, "east-asia+industry-early")   # (qid, page axis, page key)
+Q003_COMPOSITE_RECORD = ("Q003", "composite", "east_asia+industry-early")     # (qid, repo axis, repo key)
+
+
+def _composite_item(sector, stage, lead, reg, lead_in_sha):
+    return {"axis": COMPOSITE_PAGE_AXIS, "key": f"{reg['key']}+{sector}-{stage}", "composite": True,
+            "region": reg["key"], "regionName": reg["regionName"], "sector": sector, "stage": stage,
+            "setting": f"Invented {sector}", "leadIn": lead, "stem": f"{lead} {reg['stem']}",
+            "options": reg["options"], "grade": 8.0, "editedOptions": [],
+            "sha": f"{reg['sha']}+{lead_in_sha}", "parts": [reg["sha"], lead_in_sha]}
+
+
+def fake_composite_page_data(*, without_lead_ins=()):
+    """The invented page plus a composite for every lead-in x regional version of Q003 and Q004
+    (6 items: 22 in all). For the qids in ``without_lead_ins`` the lead-in ITEMS are then removed,
+    the way the real page no longer has Q032's nine; the composites keep their sha."""
+    data = copy.deepcopy(fake_page_data())
+    for q in data:
+        regions = [v for v in q["variants"] if v.get("axis") == "region"]
+        leads = [v for v in q["variants"] if v.get("axis") == "sector-stage-leadin"]
+        if not (regions and leads):
+            continue
+        q["variants"] += [_composite_item(ld["sector"], ld["stage"], ld["leadIn"], reg, ld["sha"])
+                          for ld in leads for reg in regions]
+        if q["id"] in without_lead_ins:
+            q["variants"] = [v for v in q["variants"] if v.get("axis") != "sector-stage-leadin"]
+    return data
+
+
+def _import_invented(tmp_path, data):
+    html = tmp_path / "page.html"
+    html.write_text(fake_page_html(data), encoding="utf-8")
+    qhashes = qhashes_from_bank(load_bank(SAMPLE_BANK))
+    records = build_draft2_records(read_review_page(html), qhashes)
+    variants_dir = tmp_path / "variants"
+    write_draft2_variants(records, variants_dir)
+    return SimpleNamespace(
+        data=data, html=html, records=records, variants_dir=variants_dir, qhashes=qhashes,
+        variants=load_variants(variants_dir), items=item_index(data),
+        by_qid={q["id"]: q for q in data}, tmp=tmp_path)
+
+
+@pytest.fixture
+def cpage(tmp_path):
+    """The invented page with composites (22 items), imported into tmp_path/variants."""
+    return _import_invented(tmp_path, fake_composite_page_data())
+
+
+def _page_item(data, qid, axis, key):
+    return next(v for q in data if q["id"] == qid for v in q["variants"]
+                if v.get("axis") == axis and v["key"] == key)
+
+
+def test_the_composite_axis_is_one_of_the_page_axes_and_its_repo_axis_is_composite():
+    assert PAGE_AXES[-1] == "region+sector-stage" == COMPOSITE_PAGE_AXIS and len(PAGE_AXES) == 5
+    assert COMPOSITE_AXIS == "composite"
+
+
+def test_composite_items_import_as_records_of_their_own(cpage):
+    assert len(cpage.items) == 22 and len(cpage.records) == 22
+    assert {k for k in cpage.records if k[1] == COMPOSITE_AXIS} == {
+        ("Q003", "composite", k) for k in ("east_asia+industry-early", "east_asia+academia-late",
+                                           "south_america+industry-early", "south_america+academia-late")
+    } | {("Q004", "composite", k) for k in ("south_asia+industry-early", "south_asia+academia-late")}
+    item = _page_item(cpage.data, "Q003", COMPOSITE_PAGE_AXIS, "east-asia+industry-early")
+    reg_item = _page_item(cpage.data, "Q003", "region", "east-asia")
+    lead_item = _page_item(cpage.data, "Q003", "sector-stage-leadin", "industry-early")
+    rec, reg_rec = cpage.records[Q003_COMPOSITE_RECORD], cpage.records[("Q003", "region", "east_asia")]
+    # rule R2: the text a candidate is served
+    assert rec["stem"] == item["leadIn"] + " " + reg_item["stem"]
+    assert (rec["correct"], rec["distractors"]) == (reg_rec["correct"], reg_rec["distractors"])
+    assert rec["hint"] == cpage.by_qid["Q003"]["plain"]["hint"] == reg_rec["hint"]
+    assert rec["lead_in"] == item["leadIn"] and rec["qhash"] == cpage.qhashes["Q003"]
+    assert rec["source"] == "draft2-page" and rec["review_status"] == "unreviewed"
+    # rule R3: the composite sha is its page sha, its provenance and its only component; both halves
+    # are in it, regional first (measured on the real page: all 90 items)
+    sha = item["sha"]
+    assert re.fullmatch(r"[0-9a-f]{16}\+[0-9a-f]{16}", sha)
+    assert sha.split("+") == [reg_item["sha"], lead_item["sha"]] == item["parts"]
+    assert rec["provenance_id"] == "draft2:" + sha
+    assert rec["component_shas"] == [sha]
+    assert rec["components"] == [{"axis": COMPOSITE_PAGE_AXIS, "key": "east-asia+industry-early", "sha": sha}]
+    assert rec["variant_sha"] == compute_variant_sha(rec) and len(rec["variant_sha"]) == 64
+    # the records of the two parts are what they were without composites
+    assert {k: v for k, v in cpage.records.items() if k[1] != COMPOSITE_AXIS} == build_draft2_records(
+        fake_page_data(), cpage.qhashes)
+
+
+def test_composite_sha_halves_reads_exactly_the_two_part_shape():
+    a, b = "0123456789abcdef", "fedcba9876543210"
+    assert composite_sha_halves(f"{a}+{b}", "t") == (a, b)
+    for bad in (a, f"{a}+{b}+{a}", f"{a}{b}", f"{a}+", f"+{b}", f"{a.upper()}+{b}", f"{a} + {b}",
+                f"{a}+{b[:-1]}", f"{a}-{b}", "", None, 16):
+        with pytest.raises(ReviewPageError, match="not a composite page sha"):
+            composite_sha_halves(bad, "t")
+
+
+def test_a_composite_does_not_need_its_lead_in_item_on_the_page(tmp_path):
+    # the real page no longer has Q032's nine lead-ins as items, yet its 54 composites keep their sha
+    data = fake_composite_page_data(without_lead_ins=("Q003",))
+    records = build_draft2_records(data, {})
+    assert len(records) == 20 and sum(1 for k in records if k[1] == COMPOSITE_AXIS) == 6
+    assert [k for k in records if k[0] == "Q003" and k[1] == "persona"] == []
+    assert composite_instances(records) == []
+    # the lead-in half is then checked against lead-in + plain stem with the plain options
+    item = _page_item(data, "Q003", COMPOSITE_PAGE_AXIS, "east-asia+industry-early")
+    wrong = "0" * 16
+    item["sha"] = item["parts"][0] + "+" + wrong
+    item["parts"] = [item["parts"][0], wrong]
+    with pytest.raises(ReviewPageError, match="lead-in half"):
+        build_draft2_records(data, {})
+    # and a question with neither a plain item nor a plain stem cannot be checked at all
+    data = fake_composite_page_data(without_lead_ins=("Q003",))
+    next(q for q in data if q["id"] == "Q003")["plain"]["stem"] = None
+    with pytest.raises(ReviewPageError, match="no plain stem"):
+        build_draft2_records(data, {})
+    imported = _import_invented(tmp_path, fake_composite_page_data(without_lead_ins=("Q003",)))
+    assert len(imported.variants) == 20 and read_draft2_manifest(imported.variants_dir)["records"] == 20
+
+
+def _flip_sha(item, half, to):
+    parts = list(item["parts"])
+    parts[half] = to
+    item["parts"], item["sha"] = parts, "+".join(parts)
+
+
+MALFORMED_COMPOSITES = [
+    ("sha without a plus", lambda i, d: i.update(sha=i["sha"].split("+")[0]), "not a composite page sha"),
+    ("sha with three parts", lambda i, d: i.update(sha=i["sha"] + "+" + "0" * 16), "not a composite page sha"),
+    ("sha in upper case", lambda i, d: i.update(sha=i["sha"].upper()), "not a composite page sha"),
+    ("sha is a plain 16-hex sha", lambda i, d: i.update(sha=i["parts"][0]), "not a composite page sha"),
+    ("sha is not a string", lambda i, d: i.update(sha=None), "not a composite page sha"),
+    ("halves reversed", lambda i, d: i.update(sha="+".join(i["parts"][::-1]), parts=i["parts"][::-1]),
+     "regional half"),
+    ("parts disagree with the sha", lambda i, d: i.update(parts=i["parts"][::-1]), "its parts"),
+    ("regional half of another region", lambda i, d: _flip_sha(
+        i, 0, _page_item(d, "Q003", "region", "south-america")["sha"]), "regional half"),
+    ("lead-in half wrong", lambda i, d: _flip_sha(i, 1, "0" * 16), "lead-in half"),
+    ("lead-in text edited, sha not", lambda i, d: i.update(
+        leadIn="Another invented lead-in.",
+        stem="Another invented lead-in. " + _page_item(d, "Q003", "region", "east-asia")["stem"]),
+     "lead-in half"),
+    ("stem is not lead-in + regional stem", lambda i, d: i.update(stem="Invented different stem."),
+     "lead-in + space"),
+    ("options are not the regional options", lambda i, d: i.update(options=_options("another")),
+     "lead-in + space"),
+    ("no lead-in text", lambda i, d: i.pop("leadIn"), "lead-in text is missing"),
+    ("key without a plus", lambda i, d: i.update(key="east-asia"), "not '<region>+<sector>-<stage>'"),
+    ("unknown region", lambda i, d: i.update(key="mars+industry-early"), "region 'mars'"),
+    ("unknown persona", lambda i, d: i.update(key="east-asia+industry-eventually"), "not '<sector>-<stage>'"),
+    ("region field disagrees with the key", lambda i, d: i.update(region="south-america"), "its region"),
+    ("sector field disagrees with the key", lambda i, d: i.update(sector="academia"), "its sector"),
+    ("stage field disagrees with the key", lambda i, d: i.update(stage="late"), "its stage"),
+    ("no regional item for the key's region", lambda i, d: i.update(key="western+industry-early",
+                                                                    region="western"), "no regional item"),
+]
+
+
+@pytest.mark.parametrize("name, mutate, fragment", MALFORMED_COMPOSITES,
+                         ids=[c[0] for c in MALFORMED_COMPOSITES])
+def test_a_malformed_composite_is_refused_at_the_import(name, mutate, fragment):
+    data = fake_composite_page_data()
+    item = _page_item(data, "Q003", COMPOSITE_PAGE_AXIS, "east-asia+industry-early")
+    mutate(item, data)
+    with pytest.raises(ReviewPageError) as exc:
+        build_draft2_records(data, {})
+    assert fragment in str(exc.value), str(exc.value)
+
+
+@pytest.mark.parametrize("axis", ["region+nothing", "composite", "region+sector-stage ", "sector-stage+region",
+                                  "REGION+SECTOR-STAGE", ""])
+def test_an_unknown_page_axis_is_still_rejected(axis):
+    data = fake_composite_page_data()
+    _page_item(data, "Q003", COMPOSITE_PAGE_AXIS, "east-asia+industry-early")["axis"] = axis
+    with pytest.raises(ReviewPageError, match="unknown page axis"):
+        build_draft2_records(data, {})
+    data = fake_page_data()
+    next(v for v in data[0]["variants"])["axis"] = axis or "nothing"
+    with pytest.raises(ReviewPageError, match="unknown page axis"):
+        build_draft2_records(data, {})
+
+
+def test_the_manifest_lists_both_halves_of_a_composite_and_only_a_composite(cpage):
+    manifest = read_draft2_manifest(cpage.variants_dir)
+    assert manifest["records"] == 22 and set(manifest["entries"]) == set(cpage.variants)
+    regional_sha = _page_item(cpage.data, "Q003", "region", "east-asia")["sha"]
+    lead_sha = _page_item(cpage.data, "Q003", "sector-stage-leadin", "industry-early")["sha"]
+    for key, entry in manifest["entries"].items():
+        rec = cpage.variants[key]
+        if key[1] == COMPOSITE_AXIS:
+            regional, lead_in = rec["component_shas"][0].split("+")
+            assert entry["parts"] == {"regional": regional, "lead_in": lead_in}
+            assert entry["page_sha"] == rec["component_shas"][0] and len(entry["page_sha"]) == 33
+            assert entry["component_shas"] == [entry["page_sha"]]
+        else:
+            assert "parts" not in entry and len(entry["page_sha"]) == 16
+    assert manifest["entries"][Q003_COMPOSITE_RECORD]["parts"] == {"regional": regional_sha, "lead_in": lead_sha}
+    raw = json.loads((cpage.variants_dir / DRAFT2_MANIFEST_NAME).read_text(encoding="utf-8"))
+    kinds = {e["axis"]: set(e) for e in raw["records"]}
+    assert kinds["composite"] == {"qid", "axis", "key", "variant_sha", "page_sha", "component_shas", "parts"}
+    assert kinds["persona"] == {"qid", "axis", "key", "variant_sha", "page_sha", "component_shas"}
+    assert manifest["records_fingerprint"] == records_fingerprint(cpage.variants)
+
+
+MALFORMED_MANIFEST_ENTRIES = [
+    ("a composite entry with a 16-hex page sha", lambda c, p: (
+        c.update(page_sha=c["page_sha"][:16]), c.update(component_shas=[c["page_sha"]]))),
+    ("a composite entry without parts", lambda c, p: c.pop("parts")),
+    ("a composite entry whose parts are not its halves", lambda c, p: c["parts"].update(lead_in="0" * 16)),
+    ("a composite entry with an extra part", lambda c, p: c["parts"].update(extra="0" * 16)),
+    ("a composite entry whose parts are not a mapping", lambda c, p: c.update(parts=["a", "b"])),
+    ("a composite entry whose parts are not 16-hex", lambda c, p: c.update(
+        parts={"regional": "x" * 16, "lead_in": c["parts"]["lead_in"]})),
+    ("an ordinary entry with a two-part page sha", lambda c, p: (
+        p.update(page_sha="0" * 16 + "+" + "0" * 16), p.update(component_shas=[p["page_sha"]]))),
+    ("an ordinary entry with parts", lambda c, p: p.update(parts={"regional": "0" * 16, "lead_in": "0" * 16})),
+]
+
+
+@pytest.mark.parametrize("name, mutate", MALFORMED_MANIFEST_ENTRIES, ids=[c[0] for c in MALFORMED_MANIFEST_ENTRIES])
+def test_a_manifest_entry_of_the_wrong_shape_for_its_axis_is_refused(cpage, name, mutate):
+    path = cpage.variants_dir / DRAFT2_MANIFEST_NAME
+    data = json.loads(path.read_text(encoding="utf-8"))
+    comp = next(e for e in data["records"] if e["axis"] == COMPOSITE_AXIS)
+    plain = next(e for e in data["records"] if e["axis"] != COMPOSITE_AXIS)
+    mutate(comp, plain)
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ReviewPageError, match="not a well-formed manifest entry"):
+        read_draft2_manifest(cpage.variants_dir)
+
+
+def test_a_composite_row_must_carry_exactly_the_two_part_sha(cpage):
+    sha = cpage.items[Q003_COMPOSITE]
+    regional, lead_in = composite_sha_halves(sha, "t")
+    other = cpage.items[("Q003", COMPOSITE_PAGE_AXIS, "east-asia+academia-late")]
+    cases = [
+        ("the regional half alone", regional, "bad-sha"),
+        ("the lead-in half alone", lead_in, "bad-sha"),
+        ("three parts", f"{sha}+{lead_in}", "bad-sha"),
+        ("a bare plus", "+", "bad-sha"),
+        ("nothing", "", "bad-sha"),
+        ("spaces round the plus", f"{regional} + {lead_in}", "bad-sha"),
+        ("a non-hex half", "z" * 16 + "+" + lead_in, "bad-sha"),
+        ("halves in the other order", f"{lead_in}+{regional}", "sha-mismatch"),
+        ("another composite's sha", other, "sha-mismatch"),
+    ]
+    for label, value, code in cases:
+        log_rows, summary = converted(cpage, [export_row(cpage.items, Q003_COMPOSITE, variant_sha=value)])
+        assert log_rows == [] and summary["rows_rejected"] == 1, label
+        assert summary["rejected"][0]["reasons"] == [code], label
+    log_rows, summary = converted(cpage, [export_row(cpage.items, Q003_COMPOSITE)])
+    assert len(log_rows) == 1 and summary["rows_rejected"] == 0
+    # nothing else may carry the two-part shape: every other axis still needs a plain 16-hex sha
+    for key in (("Q003", "region", "east-asia"), ("Q003", "sector-stage-leadin", "industry-early"),
+                ("Q001", "sector-stage", "industry-early"), ("Q006", "plain-language", "plain")):
+        log_rows, summary = converted(cpage, [export_row(cpage.items, key, variant_sha=sha)])
+        assert log_rows == [] and summary["rejected"][0]["reasons"] == ["bad-sha"], key
+    # and a composite key under another axis is not an item
+    log_rows, summary = converted(cpage, [export_row(cpage.items, Q003_COMPOSITE, axis="region")])
+    assert log_rows == [] and "unknown-item" in summary["rejected"][0]["reasons"]
+    log_rows, summary = converted(cpage, [export_row(cpage.items, Q003_COMPOSITE, axis="composite")])
+    assert log_rows == [] and "unknown-item" in summary["rejected"][0]["reasons"]
+
+
+def test_a_composite_decision_is_a_log_row_of_its_own(cpage):
+    keys = [k for k in cpage.items if k[1] == COMPOSITE_PAGE_AXIS]
+    assert len(keys) == 6
+    log_rows, summary = convert_page_export([export_row(cpage.items, k) for k in keys], cpage.variants,
+                                             manifest=read_draft2_manifest(cpage.variants_dir))
+    assert len(log_rows) == 6 and summary["rows_rejected"] == 0
+    assert {r["axis"] for r in log_rows} == {"composite"}
+    row = next(r for r in log_rows if r["key"] == "east_asia+industry-early")
+    rec = cpage.variants[Q003_COMPOSITE_RECORD]
+    assert (row["batch_id"], row["qid"], row["outcome"]) == ("B-Q003", "Q003", "approved")
+    assert (row["provenance_id"], row["variant_sha"]) == (rec["provenance_id"], rec["variant_sha"])
+    assert row["provenance_id"].startswith("draft2:") and row["provenance_id"].count("+") == 1
+    # R5 does not apply: one card, one record, so a reviewer who decided only composites is complete
+    assert summary["partial_count"] == 0 and summary["partial"] == []
+    assert summary["composite_records"] == 6 and summary["unbound_composite_count"] == 0
+    assert (summary["items_total"], summary["items_decided"], summary["records_pending"]) == (22, 6, 16)
+    assert counts_add_up(summary) and summary["warnings"] == []
+    # through the repo's own join: the composite reads approved, the records of its parts do not
+    joined = join_review_status(cpage.variants, _log_for(cpage, [export_row(cpage.items, k) for k in keys]))
+    assert joined[Q003_COMPOSITE_RECORD]["review_status"] == "approved"
+    assert joined[("Q003", "region", "east_asia")]["review_status"] == "unreviewed"
+    assert joined[("Q003", "persona", "industry-early")]["review_status"] == "unreviewed"
+
+
+def test_a_composite_is_not_folded_into_its_parts_and_does_not_block_them(cpage):
+    region_item = ("Q003", "region", "east-asia")
+    lead_item = ("Q003", "sector-stage-leadin", "industry-early")
+    # a rejected composite next to approved parts: three rows, no conflict, nothing merged
+    rows = [export_row(cpage.items, region_item), export_row(cpage.items, lead_item),
+            export_row(cpage.items, Q003_COMPOSITE, outcome="rejected", notes="invented note")]
+    log_rows, summary = converted(cpage, rows)
+    by = {(r["axis"], r["key"]): r["outcome"] for r in log_rows}
+    assert by == {("region", "east_asia"): "approved", ("persona", "industry-early"): "approved",
+                  ("composite", "east_asia+industry-early"): "rejected"}
+    assert summary["conflict_count"] == summary["blocking_disagreement_count"] == 0
+    assert summary["blocked_by_component_count"] == 0
+    # the converse, a decision this converter deliberately does not propagate (see rule R9): rejected
+    # parts next to an approved composite leave the composite approved
+    rows = [export_row(cpage.items, region_item, outcome="rejected"),
+            export_row(cpage.items, lead_item, outcome="rejected"), export_row(cpage.items, Q003_COMPOSITE)]
+    log_rows, summary = converted(cpage, rows)
+    by = {(r["axis"], r["key"]): r["outcome"] for r in log_rows}
+    assert by[("composite", "east_asia+industry-early")] == "approved"
+    assert by[("region", "east_asia")] == by[("persona", "industry-early")] == "rejected"
+    assert summary["conflict_count"] == 0 and summary["blocked_by_component_count"] == 0
+
+
+def test_two_reviewers_who_disagree_on_a_composite_conflict_on_it_alone(cpage):
+    rows = [export_row(cpage.items, Q003_COMPOSITE, reviewer="Rev One"),
+            export_row(cpage.items, Q003_COMPOSITE, reviewer="Rev Two", outcome="rejected"),
+            export_row(cpage.items, ("Q003", COMPOSITE_PAGE_AXIS, "east-asia+academia-late"), reviewer="Rev One"),
+            export_row(cpage.items, ("Q003", COMPOSITE_PAGE_AXIS, "east-asia+academia-late"), reviewer="Rev Two")]
+    log_rows, summary = converted(cpage, rows)
+    assert summary["conflict_count"] == 1 and summary["conflicts"][0]["axis"] == "composite"
+    assert summary["conflicts"][0]["key"] == "east_asia+industry-early"
+    assert sorted((r["key"], r["reviewer"]) for r in log_rows) == [
+        ("east_asia+academia-late", "Rev One"), ("east_asia+academia-late", "Rev Two")]
+
+
+def test_an_edited_composite_is_found_by_the_page_sha_check_and_the_manifest(cpage):
+    rec = dict(cpage.variants[Q003_COMPOSITE_RECORD])
+    assert edit_check(rec) is None and primary_text_matches_page_sha(rec)
+    assert all(edit_check(r) is None for k, r in cpage.variants.items() if k[1] == COMPOSITE_AXIS)
+
+    def restamped(**changes):
+        edited = dict(rec, **changes)
+        edited["variant_sha"] = compute_variant_sha(edited)
+        return edited
+    # the regional text edited and the variant_sha restamped: no longer the regional half of the sha
+    assert edit_check(restamped(stem=rec["stem"] + " Edited.")) == "page_sha"
+    assert edit_check(restamped(correct="Invented other answer.")) == "page_sha"
+    # the separator between the lead-in and the regional stem edited (a newline for the space)
+    regional_stem = rec["stem"][len(rec["lead_in"]) + 1:]
+    assert edit_check(restamped(stem=rec["lead_in"] + "\n" + regional_stem)) == "page_sha"
+    # a record that lost its lead-in text, or whose lead-in text is not the start of the stem, cannot
+    # be checked and counts as edited
+    no_lead = dict(rec)
+    del no_lead["lead_in"]
+    assert edit_check(no_lead) == "page_sha"
+    assert edit_check(dict(rec, lead_in="Not the start of the stem.")) == "page_sha"
+    assert edit_check(dict(rec, lead_in="")) == "page_sha" and edit_check(dict(rec, lead_in=3)) == "page_sha"
+    assert edit_check(dict(rec, components=[{"axis": COMPOSITE_PAGE_AXIS, "key": "x", "sha": "0" * 16}])) == "page_sha"
+    # blind spots of the page sha, as for every other kind of record: the lead-in half cannot be seen
+    # from the record, and a swap of the correct text with a distractor keeps the four option texts
+    new_lead = "Another invented lead-in."
+    relead = restamped(stem=new_lead + rec["stem"][len(rec["lead_in"]):], lead_in=new_lead)
+    swapped = restamped(correct=rec["distractors"][0], distractors=[rec["correct"]] + rec["distractors"][1:])
+    assert edit_check(relead) is None and edit_check(swapped) is None
+    # ... which the manifest closes
+    manifest = read_draft2_manifest(cpage.variants_dir)
+    for edited in (relead, swapped, restamped(stem=rec["stem"] + " Edited.")):
+        variants = dict(cpage.variants)
+        variants[Q003_COMPOSITE_RECORD] = edited
+        assert list(manifest_departures(variants, manifest)) == [Q003_COMPOSITE_RECORD]
+        log_rows, summary = convert_page_export(approve_all(cpage.items), variants, manifest=manifest)
+        assert summary["records_edited"] == 1 and summary["edited_detail"][0]["reason"] == "manifest"
+        assert Q003_COMPOSITE_RECORD[2] not in {r["key"] for r in log_rows if r["axis"] == "composite"}
+        assert len(log_rows) == 21 and counts_add_up(summary)
+
+
+def test_served_composites_bind_to_their_composite_records(cpage, tmp_path):
+    write_branches(tmp_path / "branches", fake_branches(cpage.data, cpage.qhashes))
+    report = match_served_instances(cpage.variants, tmp_path / "branches")
+    assert report["instances"] == 40 and report["matched"] == 34 and report["composite_bound"] == 6
+    assert report["unbound_composite"] == [] and report["composite_matching_a_record"] == []
+    assert (report["unmatched"], report["ambiguous"], report["identity_disagreements"]) == ([], [], [])
+    assert composite_instances(cpage.variants) == []
+    # a page without composite records is judged exactly as before (rule R7)
+    old = match_served_instances(build_draft2_records(fake_page_data(), cpage.qhashes), tmp_path / "branches")
+    assert old["composite_bound"] == 0 and len(old["unbound_composite"]) == 6
+
+
+def test_served_composite_negative_controls(cpage, tmp_path):
+    write_branches(tmp_path / "branches", fake_branches(cpage.data, cpage.qhashes))
+    # a combination with no composite record is unbound again, and `composite_instances` says which
+    fewer = {k: v for k, v in cpage.variants.items() if k != Q003_COMPOSITE_RECORD}
+    report = match_served_instances(fewer, tmp_path / "branches")
+    assert [(e["qid"], e["branch_id"]) for e in report["unbound_composite"]] == [("Q003", "industry_early_east-asia")]
+    assert report["composite_bound"] == 5
+    assert composite_instances(fewer) == [{"branch_id": "industry_early_east-asia", "qid": "Q003"}]
+    # the same, derived from a page that simply lacks that composite
+    data = fake_composite_page_data()
+    q4 = next(q for q in data if q["id"] == "Q004")
+    q4["variants"] = [v for v in q4["variants"] if v.get("key") != "south-asia+academia-late"]
+    assert composite_instances(build_draft2_records(data, {})) == [
+        {"branch_id": "academia_late_south-asia", "qid": "Q004"}]
+    # a composite record with the right text and another page sha is an identity disagreement
+    reshaped = dict(cpage.variants)
+    reshaped[Q003_COMPOSITE_RECORD] = dict(reshaped[Q003_COMPOSITE_RECORD], component_shas=["0" * 16 + "+" + "1" * 16])
+    report = match_served_instances(reshaped, tmp_path / "branches")
+    assert len(report["identity_disagreements"]) == 1 and report["composite_bound"] == 6
+    # two composite records with one text: ambiguous, never silently bound
+    twin = dict(cpage.variants)
+    twin[("Q003", "composite", "east_asia+twin")] = dict(twin[Q003_COMPOSITE_RECORD])
+    report = match_served_instances(twin, tmp_path / "branches")
+    assert len(report["ambiguous"]) == 1 and report["composite_bound"] == 5 and report["unbound_composite"] == []
+    # a composite instance that also equals a record that is not a composite is flagged, and not bound
+    clone = dict(cpage.variants)
+    clone[("Q003", "persona", "twin")] = dict(clone[Q003_COMPOSITE_RECORD])
+    report = match_served_instances(clone, tmp_path / "branches")
+    assert len(report["composite_matching_a_record"]) == 1 and len(report["unbound_composite"]) == 1
+    assert report["composite_bound"] == 5
+
+
+def test_composite_decisions_do_not_move_the_scenario_or_regional_coverage(cpage, sample_labels):
+    base_keys = draft2_kpi_keys(build_draft2_records(fake_page_data(), cpage.qhashes))
+    assert draft2_kpi_keys(cpage.variants) == base_keys
+    composites = [export_row(cpage.items, k) for k in cpage.items if k[1] == COMPOSITE_PAGE_AXIS]
+    result = kpi(sample_labels, cpage.variants, _log_for(cpage, composites), **draft2_kpi_keys(cpage.variants))
+    assert (result["scenario_covered"], result["regional_covered"]) == (0, 0)
+    # approving everything gives the totals the page without composites gives (2 of 5, 2 of 2)
+    result = kpi(sample_labels, cpage.variants, _log_for(cpage, approve_all(cpage.items)),
+                 **draft2_kpi_keys(cpage.variants))
+    assert (result["scenario_covered"], result["scenario_total"]) == (2, 5)
+    assert (result["regional_covered"], result["regional_total"]) == (2, 2)
+    # a batch (a question's variants) is resolved only when its composites are decided as well
+    without = [r for r in approve_all(cpage.items) if r["axis"] != COMPOSITE_PAGE_AXIS]
+    pending = kpi(sample_labels, cpage.variants, _log_for(cpage, without), **draft2_kpi_keys(cpage.variants))
+    assert pending["batches_pending"] == 2 and result["batches_pending"] == 0
+
+
+def test_a_page_without_composites_imports_exactly_as_before(tmp_path):
+    # Pinned from the importer as it stood before composite support (master ccd7e05), run on the
+    # invented page: the manifest's bytes and the records' fingerprint. If the invented page is
+    # edited on purpose, re-pin both from the importer as it then stands.
+    records = build_draft2_records(fake_page_data(), {})
+    path = write_draft2_manifest(records, tmp_path)
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        "948ee20bc01f2effbba8ed9ffce74961baaa2578d3fb43564d9a3168e4c90921")
+    assert records_fingerprint(records) == "3e1cf4ff730cf5a0caccd40dfdcd7f1abc6868810c8aab281cfd71747afd5492"
+    assert not any(k[1] == COMPOSITE_AXIS for k in records) and b'"parts"' not in path.read_bytes()
+    assert not any("lead_in" in r for r in records.values())
+
+
+def test_the_cli_round_trip_with_composites(tmp_path, capsys):
+    data = fake_composite_page_data()
+    html = tmp_path / "page.html"
+    html.write_text(fake_page_html(data), encoding="utf-8")
+    branches = tmp_path / "branches"
+    write_branches(branches, fake_branches(data, qhashes_from_bank(load_bank(SAMPLE_BANK))))
+    variants, log, export = tmp_path / "variants", tmp_path / "review" / "log.csv", tmp_path / "decisions.csv"
+    assert main(["import-review-page", "--page", str(html), "--variants", str(variants),
+                 "--bank", SAMPLE_BANK, "--branches", str(branches)]) == 0
+    out = capsys.readouterr().out
+    assert "imported 22 records from 5 questions" in out
+    assert "(composite: 6, persona: 10, plain: 3, region: 3)" in out
+    assert "composite instances (lead-in + regional text, bound to no record): 0" in out
+    assert ("composite records (the lead-in + regional version a regional branch serves, one review "
+            "item each): 6") in out
+    assert "matched to exactly one record: 34; composite (unbound): 0; unmatched: 0; ambiguous: 0" in out
+    assert "composite bound to a composite record: 6" in out
+    write_export(export, approve_all(item_index(data)))
+    assert main(["convert-review-export", "--export", str(export), "--variants", str(variants),
+                 "--out", str(log), "--strict"]) == 0
+    out = capsys.readouterr().out
+    assert "converted 22 log rows, rejected 0, pending records 0, conflicts 0, unbound composite 0" in out
+    summary = json.loads(log.with_suffix(".summary.json").read_text(encoding="utf-8"))
+    assert summary["composite_records"] == 6 and summary["manifest"]["checked"] is True
+    assert summary["manifest"]["records"] == 22
+    loaded = load_variants(variants)
+    rows = read_log(log)
+    assert len(rows) == 22 and all(resolve_review_status(row, loaded[key]) == "approved"
+                                   for key, row in rows.items())
+    assert sum(1 for key in rows if key[1] == "composite") == 6

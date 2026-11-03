@@ -132,7 +132,7 @@ A question whose variant fails either gate falls back to its **original** bank c
 
 The team's review page (`issip-variant-review.html`, draft-2) lets reviewers decide 960 items
 (441 sector-stage versions, 459 workplace lead-ins, 50 plain-language rewrites, 10 regional
-versions) and exports a CSV with this package's `LOG_COLUMNS` but the page's own values: the
+versions; 1,041 on the 2026-11-03 build, see "Composite items" below) and exports a CSV with this package's `LOG_COLUMNS` but the page's own values: the
 share number as `batch_id`, a 16-hex item sha, hyphenated keys, `yes`/`no` flags, an empty
 `provenance_id`. Two commands check those decisions against the exact text a candidate is served
 and write them as a repo log:
@@ -141,7 +141,9 @@ and write them as a repo log:
    reviewable item (`persona/<sector>-<stage>/`, `plain/plain/`, `region/<region>/`), each with
    `provenance_id = draft2:<page sha>` and its `variant_sha`. `--bank` or `--branches` fills the
    `qhash` that `build` requires; `--branches` also checks every served instance against the
-   records (a composite lead-in + regional instance is listed as unbound, never bound).
+   records (a composite lead-in + regional instance is bound to its composite record on a page
+   that has them, see "Composite items" below; on the 2026-10-28 page, which has none, it is
+   listed as unbound, never bound to the regional or the lead-in record).
 2. `convert-review-export` reads one or more page exports and writes a repo `log.csv` plus a
    `.summary.json` next to it. A row converts only if its `(qid, axis, key)` and 16-hex sha match
    an imported item, its flags are `yes`/`no`, it names a reviewer and it does not approve while
@@ -253,6 +255,29 @@ converts as if it judged the new wording. Pass `--not-before <date of the page b
 (`new Date().toISOString().slice(0, 10)`), so `--not-before` compares UTC days: a click made on
 a US evening carries the next day's date. The real fix is in the page (store the sha at click
 time and export that one, or version its store key per build).
+
+**Composite items (the page of 2026-11-03).** That build of the page (1,041 items) reviews what a
+regional branch serves, a workplace lead-in in front of the region's version, as an item of its
+own: 90 items of axis `region+sector-stage` (Q032 54, Q037 18, Q038 18), each with a two-part sha
+`<regional sha>+<lead-in sha>`. `import-review-page` writes each as a record
+`composite/<region>+<sector>-<stage>/<qid>.json` (for example
+`composite/east_asia+industry-early/Q032.json`) with the served text, `provenance_id =
+draft2:<regional sha>+<lead-in sha>` (so a log row says which regional version and which lead-in it
+joins) and the `lead_in` text; the manifest lists the two halves apart (`parts`). The import checks
+both halves against the page (the regional half against the page's regional item, the lead-in half
+against lead-in + plain stem; the lead-in item itself need not be on the page, Q032's nine are not)
+and the stem against lead-in + regional stem. A composite row must carry exactly the two-part sha: a
+composite row with a 16-hex sha, or any other axis with a two-part one, is rejected as `bad-sha`.
+A composite is **one record from one card**. Rule R5 (a lead-in record needs one reviewer's
+decisions on two items) does not apply: a reviewer who decided the composite card has decided the
+record, and the row is its own, not merged into the regional or the lead-in record. Neither blocks
+the other: a rejected regional version does not block the composites that join it, as a rejected
+plain rewrite blocks the lead-in records (a decision for Gui, written out as rule R9 in
+`review.py`). `--branches` then binds each served composite instance to its composite record (90 of
+90 on the real page); only a lead-in x region combination with no composite record is listed as
+unbound. Import a new page into a fresh `--variants` directory: the record files of items an
+earlier page had and the new one dropped (Q032's nine lead-ins) are left in place and reported as
+orphans.
 
 `kpi --draft2-keys` scores with the nine `<sector>-<stage>` persona keys and the regions each
 Cultures question actually has, and `check`'s R-08/R-21 do the same on their own when the

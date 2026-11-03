@@ -22,7 +22,12 @@ a draft-2 record that departs from the manifest; `convert-review-export` also re
 before it reads or writes anything) an `--out` or `--summary` that is one of the `--export`
 files. A row rejected as a flagged approval is held as a shadow blocking voice (review.py, rule
 R6): it never becomes a log row but still withholds a co-reviewer's clean approval, and the
-CONFLICT line says which voice comes from such a row."""
+CONFLICT line says which voice comes from such a row.
+Revised 2026-11-03 (Claude Sonnet 5.5, a subagent): `import-review-page` accepts the review
+page's composite items (page axis "region+sector-stage", review.py rule R9) and says how many
+composite records it wrote; with `--branches` it also counts the served composites bound to a
+composite record. `convert-review-export` reads their two-part shas. Nothing else changed for a
+page without composites."""
 from __future__ import annotations
 
 import argparse
@@ -47,7 +52,8 @@ from personalize.labels import (
 from personalize.llm import AnthropicProvider, MockProvider, ProviderError
 from personalize.provenance import write_competency_map
 from personalize.review import (
-    DRAFT2_MANIFEST_NAME, DRAFT2_SOURCE, PERSONA_KEYS, REGION_KEYS, ReviewPageError,
+    COMPOSITE_AXIS, DRAFT2_MANIFEST_NAME, DRAFT2_SOURCE, PERSONA_KEYS, REGION_KEYS,
+    ReviewPageError,
     build_draft2_records, composite_instances, convert_page_export, draft2_kpi_keys, kpi,
     kpi_markdown, make_batches, manifest_departures, match_served_instances,
     orphaned_draft2_files, qhashes_from_bank, qhashes_from_branches, read_draft2_manifest,
@@ -368,6 +374,8 @@ def cmd_import_review_page(args) -> int:
               "drops a record that has none -- pass --bank or --branches", file=sys.stderr)
     print(f"composite instances (lead-in + regional text, bound to no record): "
           f"{len(composite_instances(records))}")
+    print(f"composite records (the lead-in + regional version a regional branch serves, one "
+          f"review item each): {by_axis.get(COMPOSITE_AXIS, 0)}")
     print(f"records fingerprint: {records_fingerprint(records)[:16]} (the convert summary repeats it)")
     manifest = read_draft2_manifest(args.variants)  # read back: what convert will check against
     print(f"import manifest: {Path(manifest['path'])} ({manifest['records']} records, sha256 "
@@ -386,7 +394,8 @@ def cmd_import_review_page(args) -> int:
               f"{len(report['unbound_composite'])}; unmatched: {len(report['unmatched'])}; "
               f"ambiguous: {len(report['ambiguous'])}; identity disagreements: "
               f"{len(report['identity_disagreements'])}; composite matching a record: "
-              f"{len(report['composite_matching_a_record'])}")
+              f"{len(report['composite_matching_a_record'])}; composite bound to a composite "
+              f"record: {report['composite_bound']}")
         problems = (report["unmatched"] + report["ambiguous"] + report["identity_disagreements"]
                     + report["composite_matching_a_record"])
         if problems:
