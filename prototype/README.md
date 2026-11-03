@@ -1,0 +1,8 @@
+# ISSIP Study Guide: working prototype (draft-2)
+
+`ISSIP Study Guide (open me).html` is the whole candidate site in one file. Double-click it to open it in any browser; it needs no install and works offline (the ISSIP fonts load when online).
+
+- **Built from:** the site code on branch `ittehad/issip-style-prototype` (commit 3fdf8d7) and the 54 draft-2 branch files on this branch (`beta/site/data/branches/`, byte-identical), with `node beta/site/tools/build-standalone.mjs`.
+- **Demo mode:** accounts and answers stay in each person's own browser. Demo logins: admin `admin@demo.test` / `demo-admin`, candidate `candidate1@example.com` / `demo-candidate`.
+- **Status:** draft questions, not yet approved by the SME review. Q023's key and hint wait on Jim's confirmation.
+- **Contains the Sponsor's questions and answer key,** so it lives only on this branch, never on master.
