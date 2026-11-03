@@ -23,6 +23,8 @@ AI-assisted: built and tested with Claude at Guilherme Franca's direction. See `
 
 They carry the Sponsor's questions and answer key, so they are not on `master`. Two ways:
 
+**Draft-2.** Once pull request #2 is merged, `sponsor-content` holds draft-2, the personalized set, not beta-2. Fetching (A) then gives draft-2; regenerating (B) gives beta-2, and `beta/draft1/make_branches.py` turns beta-2 into draft-2 (see `beta/draft1/README.md`).
+
 **A. Fetch them (collaborators of `gui01franca-eng/issip-capstone-2026` only).** The branch
 `sponsor-content` of that repository holds the 54 files and a short README. From `09 Repo`:
 

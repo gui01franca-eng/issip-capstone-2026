@@ -2,7 +2,7 @@
 
 Tool: Claude (Anthropic), in a Claude Code cloud session, drafting in conversation. Configured model: claude-opus-5-5. No API calls, so nothing was charged and the spend ledger is unchanged.
 Operator: Ittehad Hasnat Sian (Team ISSIP, Penn State EDSGN 460W). Every item below is a draft until an ISSIP reviewer approves it (R-08, R-09).
-Each record in `issip-provenance.jsonl` points to one section of this file by its anchor, and to the source file that holds the exact text.
+Each record in `issip-provenance.jsonl` points to one section of this file by its anchor. The exact text of every item is in `beta/draft1/issip-all-versions.csv` (and `.json`) on the `sponsor-content` branch, in the row with the same `variant_sha`. The working files the drafts were written in during the Claude sessions are not in git.
 
 ## scenario
 
@@ -72,4 +72,5 @@ Each record in `issip-provenance.jsonl` points to one section of this file by it
 2. Never change the options, the correct answer or the hint (R-11).
 3. A lead-in sets the scene only. It must not hint at the answer, rule out an option, or add a fact the question depends on.
 4. In regional sets, the lead-in goes before that region's version, so the cultures questions vary by sector, stage and region.
+   These combinations (90: Q032 ×54, Q037 ×18, Q038 ×18) are what regional branches serve, so each is its own review item, CSV row and provenance record (`variant_sha` = regional version + lead-in), added 2026-11-03 at Gui's request. Q032's nine lead-ins over the plain question are never served and are not review items.
 5. Each version must read at grade 12 or below by every method the team uses. The source is `leadins.py`.

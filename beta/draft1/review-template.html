@@ -144,7 +144,7 @@ details.issip .stem,details.issip .opts{color:var(--muted)}
       <summary>How to review (about 1 minute per item)</summary>
       <p style="margin:0 0 8px">Four reviewers share the work: pick your name under <b>Share</b> at the top to see your questions (about 240 items each). You can open anyone's share to give a second opinion.</p>
       <ol>
-        <li>At the top is ISSIP's original question, then the same question in plain language. Every question and version now reads at US grade 12 or below (Flesch-Kincaid, as in the Common Core grade 11–12 band). The correct answer is in green.</li>
+        <li>At the top is ISSIP's original question, then the same question in plain language. Every question and version now reads at US grade 12 or below. The grade shown on each card is the R-13 method: Flesch-Kincaid, with the question and each option scored as its own sentence. The correct answer is in green. Watch for length giveaways: the correct option is now the longest one in 79 of the 100 questions (67 in ISSIP's bank).</li>
         <li>For each item, check three things: the plain wording means the same as ISSIP's, and the same answer is still the only correct one; it still tests the same skill; and any workplace or region is realistic and respectful.</li>
         <li>Choose <b>Approve</b>, <b>Revise</b> or <b>Reject</b>. For Revise or Reject, tick what went wrong and add a short note. Highlighted words differ from the text above them; an option that differs for one sector is shown in a dashed box.</li>
         <li>Every decision is saved to the shared review as you click, under your Claude account, so the student team sees it right away. Other reviewers' decisions show under each item. If the status at the top says “this browser only”, press <b>Download all decisions (CSV)</b> when you finish and email the file to the team.</li>
@@ -205,13 +205,15 @@ function opts(q, o, cmp, editedOnly){
 function card(q, v){
   const id = vid(q,v), dec = S.d[id] || {};
   const head = v.plainBase ? `<span>Plain-language rewrite</span><span>Grade ${v.grade}</span>`
+    : v.composite ? `<span>${esc(v.regionName)} · ${STAGE[v.stage]} · grade ${v.grade}</span><span>${SECT[v.sector]}</span>`
     : v.sector ? `<span>${STAGE[v.stage]} · grade ${v.grade}</span><span>${esc(v.setting)}</span>` : `<span>${esc(v.regionName)} · grade ${v.grade}</span><span>${esc(v.setting)}</span>`;
   let body;
   if (v.plainBase){
     body = `<div class="txt">${mark(q.issip.stem, v.stem)}</div>${opts(q, v.options, q.issip.options)}<div class="hint">Hint: ${mark(q.issip.hint, q.plain.hint)}</div>`;
   } else {
     const edits = (v.editedOptions||[]).map(L => `<div class="edit"><b>Option ${L} for this sector${L===q.answer?" · correct answer":""}</b>${mark(q.plain.options[L], v.options[L])}</div>`).join("");
-    body = `<div class="txt">${mark(q.plain.stem, v.stem)}</div>${edits}`;
+    const baseStem = v.composite ? ((q.variants.find(x => x.region === v.region && !x.composite && !x.keepOriginal) || {}).stem || q.plain.stem) : q.plain.stem;
+    body = `<div class="txt">${mark(baseStem, v.stem)}</div>${edits}`;
   }
   const note = v.note ? `<div class="note-src">${esc(v.note)}</div>` : "";
   const flagged = dec.o === "revise" || dec.o === "rejected";
@@ -232,7 +234,7 @@ function card(q, v){
 
 function renderQ(){
   const qs = list(); const q = qs[S.cur]; if (!q){ $("#q").innerHTML = ""; return; }
-  const kind = {scenario:"Workplace scenario · 9 versions", regional:"Regional · 6 versions + 9 workplace lead-ins", "regional-maybe":"Culture · 9 workplace lead-ins + regional where the answer holds", fixed:"Fact question · plain rewrite + 9 workplace lead-ins"}[q.kind];
+  const kind = {scenario:"Workplace scenario · 9 versions", regional:"Regional · 6 versions, each served with 9 workplace lead-ins", "regional-maybe":"Culture · 9 workplace lead-ins; regional versions where the answer holds, served with the lead-ins", fixed:"Fact question · plain rewrite + 9 workplace lead-ins"}[q.kind];
   const keep = v => S.show === "all" || (S.show === "open" && !(S.d[vid(q,v)]||{}).o) || (S.show === "flag" && ["revise","rejected"].includes((S.d[vid(q,v)]||{}).o));
   let body = "";
   if (q.kind === "scenario"){
@@ -244,11 +246,16 @@ function renderQ(){
     const pb = q.variants.filter(v => v.plainBase && keep(v));
     if (pb.length) body += `<section class="sector"><h4>Plain-language rewrite <span>shown to every candidate</span></h4><div class="grid one">${pb.map(v => card(q,v)).join("")}</div></section>`;
     for (const sec of ["industry","academia","government"]){
-      const ls = q.variants.filter(v => v.leadIn && v.sector === sec && keep(v)); if (!ls.length) continue;
+      const ls = q.variants.filter(v => v.leadIn && !v.composite && v.sector === sec && keep(v)); if (!ls.length) continue;
       body += `<section class="sector"><h4>${SECT[sec]} · workplace lead-in <span>${esc(ls[0].setting)} · options and answer unchanged</span></h4><div class="grid">${ls.map(v => card(q,v)).join("")}</div></section>`;
     }
     const vs = live(q).filter(v => !v.plainBase && !v.leadIn && keep(v));
-    if (vs.length) body += `<section class="sector"><h4>Regional versions</h4><div class="grid">${vs.map(v => card(q,v)).join("")}</div></section>`;
+    if (vs.length) body += `<section class="sector"><h4>Regional versions <span>the regional rewrite on its own; below, exactly what each regional set shows</span></h4><div class="grid">${vs.map(v => card(q,v)).join("")}</div></section>`;
+    const regs = [...new Set(q.variants.filter(v => v.composite).map(v => v.region))];
+    for (const r of regs){
+      const cs = q.variants.filter(v => v.composite && v.region === r && keep(v)); if (!cs.length) continue;
+      body += `<section class="sector"><h4>Served in ${esc(cs[0].regionName)} <span>workplace lead-in + the ${esc(cs[0].regionName)} version, as candidates see it</span></h4><div class="grid">${cs.map(v => card(q,v)).join("")}</div></section>`;
+    }
     const kept = q.variants.filter(v => v.keepOriginal);
     if (kept.length) body += `<section class="sector"><h4>Regions that keep the plain rewrite above</h4>${kept.map(v => `<div class="kept"><b>${esc(v.regionName)}</b> · ${esc(v.note)}</div>`).join("")}</section>`;
   }
