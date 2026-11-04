@@ -348,3 +348,37 @@ none of that output is committed here. The script prints measurements only: a pe
 mean. No API key was used and nothing was spent.
 
 APA: Anthropic. (2026, October 30). Branch-check script revision [Generative AI, Claude Code workflow subagent]. Claude Sonnet 5.5. https://claude.ai
+
+## 2026-11-03 — Review-page converter: composite items (Claude Sonnet 5.5 via Claude Code)
+
+At Guilherme Franca's direction, Claude (Anthropic; Claude Sonnet 5.5, a subagent of a Claude Code
+session) revised:
+
+- `personalize/review.py` — the review-page importer and converter accept the fifth item axis of
+  the 2026-11-03 review page (sponsor-content 2faab6d), `region+sector-stage`: the workplace
+  lead-in + regional version that a regional branch serves, 90 items (Q032 54, Q037 18, Q038 18).
+  Each is a record of its own (repo axis `composite`), checked at import against both halves of
+  its two-part sha (`<regional sha>+<lead-in sha>`); the import manifest lists the halves apart;
+  an export row of that axis must carry exactly that sha shape, and no other axis may. Rule R9,
+  written out at the top of that section of the file, says why a composite is not folded into the
+  regional or the lead-in record and why rule R5 does not apply to it. A page without composite
+  items imports byte for byte as before (measured on the page at 5c376cd: 962 of 962 output
+  files identical).
+- `personalize/cli.py` and `personalize/README.md` — the import reports the composite records and
+  the served composites bound to them; a paragraph on composite items.
+- `tests/test_review_page.py` — 49 new tests, on invented data only (this work adds no ISSIP
+  question text to the repository), and a pin of the manifest of a page without composites to what
+  the importer wrote before.
+
+A one-token mutation check of the change (30 mutants and one docstring-only control) left no real
+mutant alive after one assertion was added. A proof run against the real pages ran in a scratch
+folder outside the repository and none of its output is committed here: the page of 2026-11-03
+imports to 1,041 records, 90 of them composite, and 90 of 90 served composite instances bind to
+their composite record. No API key was used and nothing was spent. A person still has to review
+every item and name themselves in the log; this code only records and checks that decision.
+
+One question stays open for Guilherme Franca: whether a rejected regional or lead-in record should
+block the composites that join it, as a rejected plain rewrite blocks the lead-in records that
+embed it. It does not today.
+
+APA: Anthropic. (2026, November 3). Review-page converter: composite items [Generative AI, Claude Code subagent]. Claude Sonnet 5.5. https://claude.ai
