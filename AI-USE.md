@@ -382,3 +382,32 @@ block the composites that join it, as a rejected plain rewrite blocks the lead-i
 embed it. It does not today.
 
 APA: Anthropic. (2026, November 3). Review-page converter: composite items [Generative AI, Claude Code subagent]. Claude Sonnet 5.5. https://claude.ai
+
+## 2026-11-10 — Q023 answer-key correction: registry entry and test (planned with Claude Fable 5.2, built by Claude Sonnet 5.5, verified by Claude Opus 5.5)
+
+At Guilherme Franca's direction, Claude (Anthropic, via Claude Code) prepared the code side of the Sponsor's
+correction to question Q023: it was planned in a Claude Fable 5.2 session, built by Claude Sonnet 5.5 and
+verified by Claude Opus 5.5. The hint is Jim Spohrer's (ISSIP) corrected text from his email of 2026-10-31,
+item 3. The key moves from option C to option A on the Sponsor's ruling on the reviewer call of 2026-11-04, as
+recorded by the team and stated in the reviewer email of 2026-11-05; his email changes the hint only. Everything below was prepared in a scratch clone
+and landed by Guilherme Franca.
+
+- `beta/site/data/KEYS.json` — registers version `draft-2.1` with the key digest of the beta-2 key in which
+  only Q023's letter is changed (C to A). The entry was written with `register_version` from
+  `personalize/site_export.py`. `draft-2` was never registered; beta-1 and beta-2 are untouched.
+- `tests/test_site_export.py` — one test, `test_draft_2_1_is_the_beta_2_key_with_only_q023_moved_from_c_to_a`.
+  It recomputes the beta-2 key from the Sponsor's bank file and checks that the registered draft-2.1 digest is
+  that key with exactly one letter moved. It uses question ids and letters only, adds no ISSIP text, and is
+  skipped on a machine without the bank (like its neighbour for beta-2).
+
+The files that carry the Sponsor's text (the 54 branch files, the all-versions CSV and JSON, the review page
+and the prototype) were changed on the sponsor-content branch, not here. Their changes were
+made by a script that parses each file, changes Q023 only, and writes it back in the format it already had;
+the hint is Jim Spohrer's text copied word for word from his email, and Claude wrote no new wording for it.
+The exporter (`EXPORTER_VERSION` and the seed) is unchanged: draft-2.1 is a registered, patched key that
+`export` cannot regenerate, so a future regeneration needs the correction put into the generator first.
+
+No API key was used and nothing was spent. A person still has to confirm the change against the Sponsor's
+ruling and decide the open points listed with it (the version name, the Coursera sentence the old hint carried).
+
+APA: Anthropic. (2026, November 10). Q023 answer-key correction: registry entry and test [Generative AI, Claude Code]. Claude Fable 5.2, Claude Sonnet 5.5 and Claude Opus 5.5. https://claude.ai

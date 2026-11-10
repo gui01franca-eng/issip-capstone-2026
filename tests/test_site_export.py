@@ -416,6 +416,21 @@ def test_unchanged_inputs_still_give_the_registered_beta_2_key():
     assert key_sha(global_key(load_bank(REAL_BANK), 0)) == registry["beta-2"]
 
 
+@pytest.mark.skipif(not REAL_BANK.is_file(), reason="the Sponsor's input.csv is not at the expected path here")
+def test_draft_2_1_is_the_beta_2_key_with_only_q023_moved_from_c_to_a():
+    """Sponsor ruling on the reviewer call of 2026-11-04 (Jim Spohrer's email of 2026-10-31 corrects Q023's
+    hint): the key of Q023 moves from C to A. draft-2.1 is registered as the beta-2 key with exactly that
+    one letter changed;
+    the other 99 letters are the beta-2 letters. Only question ids and letters are used here."""
+    registry = json.loads(REAL_REGISTRY.read_text(encoding="utf-8"))
+    letters = {qid: letter for qid, (_options, letter) in global_key(load_bank(REAL_BANK), 0).items()}
+    assert letters["Q023"] == "C"
+    moved = dict(letters, Q023="A")
+    assert sum(letters[q] != moved[q] for q in letters) == 1
+    assert hashlib.sha256(json.dumps(moved, sort_keys=True).encode("utf-8")).hexdigest() == registry["draft-2.1"]
+    assert registry["draft-2.1"] != registry["beta-2"]
+
+
 # ------------------------------------------------------------------ the command line
 def test_cli_defaults_to_beta_2_and_has_allow_key_change_and_no_register_flags(generated, capsys):
     out = generated["root"] / "cli"
