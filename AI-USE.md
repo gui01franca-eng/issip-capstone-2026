@@ -411,3 +411,38 @@ No API key was used and nothing was spent. A person still has to confirm the cha
 ruling and decide the open points listed with it (the version name, the Coursera sentence the old hint carried).
 
 APA: Anthropic. (2026, November 10). Q023 answer-key correction: registry entry and test [Generative AI, Claude Code]. Claude Fable 5.2, Claude Sonnet 5.5 and Claude Opus 5.5. https://claude.ai
+
+## 2026-11-10 — Entry for beta/draft1, written after the fact (Claude Opus 5.5 via Claude Code)
+
+This entry covers the files that pull request 1 added under `beta/draft1`: the draft-2 question set's build script
+(`make_branches.py`, `leadins.py`), the review-page template, the check report, the prompt record and the 1,041
+provenance records. They were prepared by Ittehad Hasnat Sian with Claude (Anthropic) in Claude Code sessions;
+the commits are dated 2026-10-27 to 2026-11-03 and carry the trailer Claude Opus 5.5. No API calls were made
+and nothing was charged. Claude wrote the plain-language rewrites, the sector and career-stage versions and
+the lead-ins, the code, the review-page template and the check report. The prompts and rules for each step are in
+`beta/draft1/issip-prompt-record.md`, and each of the 1,041 items has a record in `issip-provenance.jsonl`. The
+question text itself is on the `sponsor-content` branch, not here. Every item is unreviewed until an ISSIP
+reviewer signs off (R-08, R-09).
+
+This entry was written on 2026-11-10 from the commit records, by Claude Sonnet 5.5 in a session planned with
+Claude Fable 5.2, at Guilherme Franca's direction. Ittehad Hasnat Sian has not yet confirmed the dates and the model
+(2026-11-10); they come from the commit records.
+
+APA: Anthropic. (2026, November 3). Draft-2 personalized question set [Generative AI, Claude Code]. Claude Opus 5.5. https://claude.ai
+
+## 2026-11-10 — Entry for the personalization agent, written after the fact (Claude Opus 5.5 via Claude Code)
+
+This entry covers `personalize/agent.py`, the `agent` and `agent-branches` commands in `personalize/cli.py`, six prompt
+files, `docs/AGENT.md` and `tests/test_agent.py`, added by pull request 3. Ittehad Hasnat Sian wrote them with
+Claude (Anthropic) in a Claude Code session on 2026-11-02 (commit trailer: Claude Opus 5.5). The agent calls Claude
+through the team's `AnthropicProvider`. It was tested offline only (scripted fake models, the mock provider and a
+fake client), and nothing was spent. It drafts versions, runs the script checks and a second Claude call that
+looks for problems (an AI pre-check, not a review); it never approves anything, and every item it writes is
+`unreviewed` until an ISSIP expert reviews it (R-08, R-09).
+
+On 2026-11-10 the wording of `docs/AGENT.md` (the pre-check, the spend approval, the base files and Q023) was
+changed at Guilherme Franca's direction: planned in a Claude Fable 5.2 session, built by Claude Sonnet 5.5 and
+verified by Claude Opus 5.5. This entry was written the same day from the commit records, by Claude Sonnet 5.5.
+Ittehad Hasnat Sian has not yet confirmed the dates and the model (2026-11-10); they come from the commit records.
+
+APA: Anthropic. (2026, November 2). Personalization agent [Generative AI, Claude Code]. Claude Opus 5.5. https://claude.ai

@@ -55,7 +55,7 @@ Each record in `issip-provenance.jsonl` points to one section of this file by it
 
 **Rules applied**
 1. Keep every link that ISSIP already put in a hint.
-2. For the 69 questions with no Coursera link, add one Coursera course or article that matches the question's topic. These are listed in `links.py`.
+2. For the 69 questions with no Coursera link, add one Coursera course or article that matches the question's topic.
 3. Where a link ISSIP already chose fits the topic, reuse it. Otherwise use a course found in Coursera's own pages by web search on 2026-10-27.
 4. Swap out a course when its page shows it is a poor fit. "Introduction to Service Innovation and Management" turned out to be about healthcare process improvement, so it was replaced.
 5. Hints must still read at grade 12 or below.
