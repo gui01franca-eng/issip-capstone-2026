@@ -18,9 +18,10 @@ ROLE = {
                    "late":  "You lead a public agency."},
 }
 WHO = {
-    "industry":   {"early": "your manager", "mid": "your team", "late": "your board"},
-    "academia":   {"early": "your advisor", "mid": "your faculty", "late": "the provost"},
-    "government": {"early": "your supervisor", "mid": "your staff", "late": "elected officials"},
+    # Early career says co-workers / collaborators, not manager / advisor / supervisor (ISSIP review, Jim Spohrer, 2026-11-08).
+    "industry":   {"early": "your co-workers", "mid": "your team", "late": "your board"},
+    "academia":   {"early": "your collaborators", "mid": "your faculty", "late": "the provost"},
+    "government": {"early": "your co-workers", "mid": "your staff", "late": "elected officials"},
 }
 SETTING = {"industry": "Technology services company", "academia": "University", "government": "Public agency"}
 
@@ -28,7 +29,7 @@ SETTING = {"industry": "Technology services company", "academia": "University", 
 LEAD = {
 "Q002": ("Your company is designing a new service for business clients, and you need to explain marketing's role to {who}.",
          "Your university is creating a new service for partner companies, and you need to explain marketing's role to {who}.",
-         "Your agency is creating a new service for local businesses, and you need to explain marketing's role to {who}."),
+         "Your agency is creating a new service for business clients, and you need to explain marketing's role to {who}."),
 "Q012": ("You are writing a short guide on service for {who} before a client workshop.",
          "You are writing a short guide on service science for {who} before a new course starts.",
          "You are writing a short guide on service for {who} before a review of public services."),
@@ -74,9 +75,9 @@ LEAD = {
 "Q030": ("Your company wants a German research partner, and you are making a list for {who}.",
          "You are looking for a German research partner for {who}.",
          "You are looking for a German research body to advise {who} on service innovation."),
-"Q031": ("Your company wants Japanese funding for a joint project, and you are briefing {who}.",
-         "You are looking for Japanese research funding for {who}.",
-         "You are briefing {who} on how Japan funds science and technology."),
+"Q031": ("Your company wants a Japanese partner to back a joint project, and you are briefing {who}.",
+         "You are looking for Japanese research support for {who}.",
+         "You are briefing {who} on how Japan supports science and technology."),
 "Q032": ("Your company is joining a health-tech project abroad, and you are reviewing this case with {who}:",
          "Your university is joining a health-tech project abroad, and you are reviewing this case with {who}:",
          "Your agency is joining a health-tech project abroad, and you are reviewing this case with {who}:"),
@@ -184,11 +185,21 @@ SECTORS = ("industry", "academia", "government")
 STAGES = ("early", "mid", "late")
 
 
+# Changes after the ISSIP review (2026-11-05 to 11-09), applied 2026-11-13:
+# a task sentence for one sector and stage that replaces the shared one (Christine Ouyang: scenario not suitable) ...
+STAGE_LEAD = {
+    ("Q058", "academia", "early"): "Your lab is changing how it trains new students, and you are helping {who} plan the change.",
+    ("Q058", "academia", "late"): "Your college is merging two departments, and you are briefing {who} on why the change could fail.",
+}
+# ... and lead-ins withdrawn: these sets get the plain question instead (Christine Ouyang: 'remove this scenario').
+WITHDRAWN = {("Q059", "industry", "late"), ("Q059", "academia", "late"), ("Q059", "government", "late")}
+
+
 def leadin(qid, sector, stage):
     """The sentence(s) placed before the question for this sector and stage, or '' if the question has none."""
-    if qid not in LEAD:
+    if qid not in LEAD or (qid, sector, stage) in WITHDRAWN:
         return ""
-    task = LEAD[qid][SECTORS.index(sector)].replace("{who}", WHO[sector][stage])
+    task = STAGE_LEAD.get((qid, sector, stage), LEAD[qid][SECTORS.index(sector)]).replace("{who}", WHO[sector][stage])
     return f"{ROLE[sector][stage]} {task}"
 
 

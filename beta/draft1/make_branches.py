@@ -31,7 +31,8 @@ def content_sha(questions):   # same as personalize/site_export.py
 
 
 def pick(q, sec, st, reg):
-    vs = q["variants"]
+    # Versions withdrawn after the ISSIP review (2026-11-13) are never served; the next version down is used instead.
+    vs = [v for v in q["variants"] if not v.get("withdrawn")]
     if q["kind"] == "scenario":
         v = next(v for v in vs if v.get("sector") == sec and v.get("stage") == st and not v.get("leadIn") and not v.get("composite"))
         return v, "variant-sector-stage"

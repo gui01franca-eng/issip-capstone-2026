@@ -74,3 +74,17 @@ Each record in `issip-provenance.jsonl` points to one section of this file by it
 4. In regional sets, the lead-in goes before that region's version, so the cultures questions vary by sector, stage and region.
    These combinations (90: Q032 ×54, Q037 ×18, Q038 ×18) are what regional branches serve, so each is its own review item, CSV row and provenance record (`variant_sha` = regional version + lead-in), added 2026-11-03 at Gui's request. Q032's nine lead-ins over the plain question are never served and are not review items.
 5. Each version must read at grade 12 or below by every method the team uses. The source is `leadins.py`.
+
+## review-fixes
+
+**Request from the operator**
+- 2026-11-13: after the ISSIP review (five reviewers, 2026-11-05 to 11-09), "do all fixes now": apply every change the reviewers asked for, put back ISSIP's wording where they rejected a rewrite, and simplify the hints that score above grade 12.
+
+**Rules applied**
+1. Each change follows a reviewer's note, named in the record (`requested_by`, `reasons`). Nothing else was reworded.
+2. The correct answer letter never changes, and the correct option stays word-for-word the same in all 54 sets (R-11). Where a reviewer asked for different wording of a correct option, it changed in every version of that question at once.
+3. Early-career lead-ins say "your co-workers" or "your collaborators", not "your manager", "your advisor" or "your supervisor". Jim Spohrer marked this on 108 items; it was applied to all 168 early-career lead-ins so they read the same way.
+4. Where a reviewer rejected a rewritten correct option (Q053, Q066), ISSIP's original wording came back. For Q063 ISSIP's terms came back in two sentences, because the original sentence scores above grade 12.
+5. Rejected versions that cannot be fixed from the note are withdrawn (`"withdrawn"` in the all-versions file): the South Asia versions of Q037 (Jim Spohrer gave no reason; he has been asked) and the late-career lead-ins of Q059 (Christine Ouyang: "remove this scenario"). make_branches.py never serves a withdrawn version; those sets get the shared version.
+6. Every changed version is checked again: grade 12 or below by the R-13 method, the correct option identical in all sets, and the 54 sets rebuilt with 0 validator errors. Every changed version goes back to ISSIP's reviewers (re-review list of 2026-11-13).
+7. Q023 waits for the corrected hint in Jim Spohrer's ruling (correct choice A) and is not changed here.

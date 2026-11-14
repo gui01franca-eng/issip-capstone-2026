@@ -1,4 +1,4 @@
-# Personalized question set, draft-2 (2026-10-28; review items updated 2026-11-03)
+# Personalized question set, draft-2 (2026-10-28; review items updated 2026-11-03; ISSIP review fixes applied 2026-11-13)
 
 Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude-opus-5-5, drafted in conversation, no API calls, $0.
 **Status: draft. Nothing here is SME-approved yet (R-08, R-09).** Every question carries `review_status: "unreviewed"`.
@@ -35,7 +35,15 @@ On the `sponsor-content` branch only (they carry ISSIP's questions; `beta/.gitig
 | `beta/draft1/issip-all-versions.csv` | The same in one sheet (1,117 rows), with R-13 grades and notes for reviewers; each item's exact text, keyed by `variant_sha`. |
 | `beta/draft1/issip-variant-review.html` | The review page with its data (1,041 items). |
 
-## Check results (2026-11-03, `beta/check_site_branches.py` at ccd7e05)
+## ISSIP review fixes (2026-11-13)
+Five ISSIP reviewers returned decisions on all 1,041 items (2026-11-05 to 11-09): 837 approved, 152 revise, 52 rejected. The fixes are applied in `issip-all-versions.json` on `sponsor-content`, and the 54 files are rebuilt:
+- 277 versions changed and 14 withdrawn, each following a reviewer's note; 12 hints made plainer. The reasons and the reviewer behind each change are in `issip-provenance.jsonl` (records dated 2026-11-13) and `issip-prompt-record.md#review-fixes`.
+- `leadins.py`: early-career lead-ins say "your co-workers" or "your collaborators"; Q002 (government), Q031 and Q058 (academia, early and late) reworded; Q059 late-career lead-ins withdrawn.
+- `make_branches.py` never serves a version marked `"withdrawn"`; those sets get the shared version.
+- Every changed version needs ISSIP re-review (list of 2026-11-13 on `sponsor-content`). Q023 waits for the corrected hint in Jim Spohrer's ruling.
+- Checks on the rebuilt files: validator 0 errors; R-11 the correct option identical in all 54 sets; R-13 0 of 5,400 questions above grade 12, and 0 of 100 hints above grade 12 (scored with links removed); R-05 sector or stage pairs differ in at least 99 of 100 questions. Full output: `check-report.md`.
+
+## Check results before the review fixes (2026-11-03, `beta/check_site_branches.py` at ccd7e05)
 - `beta/site/tools/validate-branches.mjs`: 54 of 54 files, no errors and no warnings.
 - R-01 5400/5400; R-03 and R-16 54/54; R-06 25/25/25/25; R-12 clean.
 - R-11: 0 answer-letter mismatches; the correct option has the same text in all 54 branches. The 180 option-text differences are sector-specific wrong options in Q009, Q010, Q064, Q067 and Q090.
