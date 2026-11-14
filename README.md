@@ -30,7 +30,7 @@ Also on this branch, because they carry the same question text:
 
 ## ISSIP review fixes (2026-11-13)
 
-After the ISSIP reviewers' sheets (Jim, Christine, Saichand, Marko, Zach) and the Nov 4 review, the branch files were
+After the ISSIP reviewers' sheets (Jim Spohrer, Saichand Raghupatrini, Antonio Pérez Márquez, Christine Ouyang, Andrew Spanyi; Nov 5–9), the branch files were
 rebuilt with 291 changed versions (277 rewritten, 14 withdrawn) and 12 plainer hints. Changes, reasons and who asked are in
 `beta/draft1/re-review-2026-11-13.xlsx` (sheets "Changed versions" and "Changed hints", with a decision column for the
 re-review) and in `issip-provenance.jsonl` on pull request #1. Checks on the rebuilt files: 5,400/5,400 questions,
