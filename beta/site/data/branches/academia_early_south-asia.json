@@ -4,7 +4,7 @@
  "career_stage": "early",
  "region": "south-asia",
  "version": "draft-2",
- "content_sha": "9de5860737ae81c11e73741fdd09f9b264628b098171b5d9ce03d0573437ddba",
+ "content_sha": "eb0bd0077390f6380754cea45e42bccbe0296403531b32a0cbcd427529196761",
  "generated": {
   "exporter": "make_branches.py (Ittehad, 2026-10-27) over site-export/2",
   "bank_sha": "eb08b66c980411e42cc8530f47467d2a9727a69b3989ac89a4f014656ef6897e",
@@ -22,7 +22,7 @@
    "id": "Q017",
    "dimension": "disciplines",
    "subtopic": "ServiceDesign",
-   "stem": "You are a graduate assistant at a university. You are listing design communities for your advisor to join. Birgit Mager became an ISSIP Fellow in 2025. In design, what is the name of the service design community she co-founded in 2004?",
+   "stem": "You are a graduate assistant at a university. You are listing design communities for your collaborators to join. Birgit Mager became an ISSIP Fellow in 2025. In design, what is the name of the service design community she co-founded in 2004?",
    "options": {
     "A": "SDN",
     "B": "ServSIG",
@@ -35,13 +35,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "2bdb92b7e1e6c522",
-   "variant_sha": "43111dc0642ca1a9"
+   "variant_sha": "b29ec38d9553f890"
   },
   {
    "id": "Q018",
    "dimension": "disciplines",
    "subtopic": "ServiceScience",
-   "stem": "You are a graduate assistant at a university. You are preparing a short history of service science for your advisor for a new seminar. In 2002, ISSIP Ambassadors Jim Spohrer and Paul Maglio co-founded the Service Research Group at IBM Research - Almaden. They worked with industry, universities, and governments on service science. This new field studies service systems from many disciplines. What name and acronym did IBM give it?",
+   "stem": "You are a graduate assistant at a university. You are preparing a short history of service science for your collaborators for a new seminar. In 2002, ISSIP Ambassadors Jim Spohrer and Paul Maglio co-founded the Service Research Group at IBM Research - Almaden. They worked with industry, universities, and governments on service science. This new field studies service systems from many disciplines. What name and acronym did IBM give it?",
    "options": {
     "A": "SREP (Service Research Education and Practice)",
     "B": "SSME (Service Science Management and Engineering)",
@@ -54,13 +54,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "79ab74f270751cc1",
-   "variant_sha": "67080bdc856c24b7"
+   "variant_sha": "c532374ced67b435"
   },
   {
    "id": "Q002",
    "dimension": "disciplines",
    "subtopic": "Marketing",
-   "stem": "You are a graduate assistant at a university. Your university is creating a new service for partner companies, and you need to explain marketing's role to your advisor. While designing a new business-to-business (B2B) service, which action shows marketing's core discipline?",
+   "stem": "You are a graduate assistant at a university. Your university is creating a new service for partner companies, and you need to explain marketing's role to your collaborators. While designing a new business-to-business (B2B) service, which action shows marketing's core discipline?",
    "options": {
     "A": "Sending messages on many channels to build brand awareness among secondary users before the service goes live.",
     "B": "Building pricing models that set client fees automatically from live capacity and resources.",
@@ -73,7 +73,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "23df08328d72100d",
-   "variant_sha": "7c5b1158731082b0"
+   "variant_sha": "0aedc4dd9770af71"
   },
   {
    "id": "Q004",
@@ -174,7 +174,7 @@
    "id": "Q015",
    "dimension": "disciplines",
    "subtopic": "Marketing",
-   "stem": "You are a graduate assistant at a university. You are listing service research groups for your advisor to join. Ray Fisk became an ISSIP Fellow in 2023. In marketing, what is the name of the service-focused professional group he started in 1993?",
+   "stem": "You are a graduate assistant at a university. You are listing service research groups for your collaborators to join. Ray Fisk became an ISSIP Fellow in 2023. In marketing, what is the name of the service-focused professional group he started in 1993?",
    "options": {
     "A": "ServSIG",
     "B": "ServCollab",
@@ -187,13 +187,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "a3f2fe25b3ba1f17",
-   "variant_sha": "30d9449d704f6b3f"
+   "variant_sha": "46756c70e8571727"
   },
   {
    "id": "Q016",
    "dimension": "disciplines",
    "subtopic": "OperationsResearch",
-   "stem": "You are a graduate assistant at a university. You are listing societies and journals in service science for your advisor. Richard Larson became an ISSIP Fellow in 2023. In operations research, which professional association did he lead as president in 2005? It also has an active service science section and journal.",
+   "stem": "You are a graduate assistant at a university. You are listing societies and journals in service science for your collaborators. Operations Research: Richard Larson became an ISSIP Fellow in 2023. What is the name of the operations research professional association for which Richard Larson was President in 2005, and which also has an active service science subsection and journal?",
    "options": {
     "A": "ACM",
     "B": "IEEE",
@@ -206,7 +206,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "e19b039712976a0d",
-   "variant_sha": "7dc5eb45b74245df"
+   "variant_sha": "f25ee70d8b95812b"
   },
   {
    "id": "Q003",
@@ -220,7 +220,7 @@
     "D": "Mainly because average patient wait time rises sharply, not steadily, as utilization nears 100%. No slack is left to absorb normal swings in arrival times and visit lengths."
    },
    "answer": "D",
-   "explanation": "Human-centered operations considers the provider, the customer, and everyone else involved, not just one number to push as high as possible. See: https://www.coursera.org/learn/research-humanitarian",
+   "explanation": "Human-centered operations looks at everyone involved: the provider, the customer, and others. It does not push one number as high as it can go. See: https://www.coursera.org/learn/research-humanitarian",
    "resource_url": "https://www.coursera.org/learn/research-humanitarian",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -250,12 +250,12 @@
    "id": "Q013",
    "dimension": "disciplines",
    "subtopic": "ServiceScience",
-   "stem": "You are a graduate assistant at a university. You are framing a study for your advisor on how service innovations are described. Which three traits of service innovations do ISSIP members in service science talk about most?",
+   "stem": "You are a graduate assistant at a university. You are framing a study for your collaborators on how service innovations are described. Which three traits of service innovations do ISSIP members in service science talk about most?",
    "options": {
-    "A": "Capabilities (such as tech), harms (such as regulators), and education (such as colleges).",
+    "A": "Capabilities (such as tech), harms (and the regulators who work to prevent them), and education (such as colleges).",
     "B": "Capabilities (such as tech), benefits (such as business models), and investors (such as venture funds).",
-    "C": "Capabilities (such as tech), benefits (such as business models), and harms (such as regulators).",
-    "D": "Benefits (such as business models), harms (such as regulators), and innovators (such as founders)."
+    "C": "Capabilities (such as tech), benefits (such as business models), and harms (and the regulators who work to prevent them).",
+    "D": "Benefits (such as business models), harms (and the regulators who work to prevent them), and innovators (such as founders)."
    },
    "answer": "C",
    "explanation": "Service science is a new field. It spans engineering, management, and the social sciences. See: https://www.coursera.org/learn/strategic-innovation-innovation-at-the-frontier",
@@ -263,7 +263,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "36948377bc529071",
-   "variant_sha": "52623bc7cfddedd4"
+   "variant_sha": "23d7bbd172dbd153"
   },
   {
    "id": "Q009",
@@ -274,7 +274,7 @@
     "A": "Patenting the system design so partners can't copy the university's software.",
     "B": "Negotiating a contract among all partners with automatic fines when a partner mishandles data.",
     "C": "Writing standard university compliance notices that change as regions redefine who owns consumer data.",
-    "D": "Building data tags into the data pipeline, so access rules are enforced automatically at all times."
+    "D": "Building data tags into the pipeline, so access rules apply automatically as data moves through the platform."
    },
    "answer": "D",
    "explanation": "Data rules differ from place to place, and they shape how platforms that span many places must be designed. See: https://www.coursera.org/learn/property-law-and-economics",
@@ -282,7 +282,7 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "480fcb14648b6c0c",
-   "variant_sha": "5b1673753dc2e52c"
+   "variant_sha": "88862ddd7ee7d460"
   },
   {
    "id": "Q010",
@@ -326,7 +326,7 @@
    "id": "Q014",
    "dimension": "disciplines",
    "subtopic": "ServiceScience",
-   "stem": "You are a graduate assistant at a university. You are planning a course outline based on T-shaped skills, and you are briefing your advisor. What are the six areas of knowledge in ISSIP's T6-Model of T-shaped skills?",
+   "stem": "You are a graduate assistant at a university. You are planning a course outline based on T-shaped skills, and you are briefing your collaborators. What are the six areas of knowledge in ISSIP's T6-Model of T-shaped skills?",
    "options": {
     "A": "ISSIP prefers the Pi-shaped model (breadth and depth in two areas), not the T-shaped model.",
     "B": "ISSIP has no T6-Model, only a T2-Model of disciplines and systems (also called industry sectors).",
@@ -339,13 +339,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "d06ff748b6315cec",
-   "variant_sha": "95bc9479f041da83"
+   "variant_sha": "22d6d725952f9102"
   },
   {
    "id": "Q012",
    "dimension": "disciplines",
    "subtopic": "ServiceScience",
-   "stem": "You are a graduate assistant at a university. You are writing a short guide on service science for your advisor before a new course starts. How do most ISSIP members who know service science define service?",
+   "stem": "You are a graduate assistant at a university. You are writing a short guide on service science for your collaborators before a new course starts. How do most ISSIP members who know service science define service?",
    "options": {
     "A": "Before the 1970s, most marketing scholars would have called service an intangible product.",
     "B": "Economists define service narrowly as one sector of the economy, apart from making goods and farming.",
@@ -358,7 +358,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "2f9f824c3a5252a9",
-   "variant_sha": "24ee4a6608f0f721"
+   "variant_sha": "078360bc97f7097a"
   },
   {
    "id": "Q077",
@@ -402,7 +402,7 @@
    "id": "Q075",
    "dimension": "mindsets",
    "subtopic": "AgileCollaboration",
-   "stem": "You are a graduate assistant at a university. Your university is developing a new service, and you are setting up the team's way of working with your advisor. When developing a new service, which approach best shows an agile collaboration mindset?",
+   "stem": "You are a graduate assistant at a university. Your university is developing a new service, and you are setting up the team's way of working with your collaborators. When developing a new service, which approach best shows an agile collaboration mindset?",
    "options": {
     "A": "Keeping decisions inside one innovation department, to avoid the \"noise\" of other units' opinions.",
     "B": "Delaying launch until every possible technical and operational risk has been written down and solved.",
@@ -415,13 +415,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "88da2933372ccb2e",
-   "variant_sha": "307de64a8132225e"
+   "variant_sha": "b164d29b20d850e1"
   },
   {
    "id": "Q097",
    "dimension": "mindsets",
    "subtopic": "Data-DrivingLearning",
-   "stem": "You are a graduate assistant at a university. Your university collects a lot of student data, and you are planning how to use it with your advisor. Big data and learning loops: in service innovation, how should big data be used under a data-driven learning mindset?",
+   "stem": "You are a graduate assistant at a university. Your university collects a lot of student data, and you are planning how to use it with your collaborators. Big data and learning loops: in service innovation, how should big data be used under a data-driven learning mindset?",
    "options": {
     "A": "To collect \"vanity metrics\" that show growth without explaining why.",
     "B": "As a way to discover things, challenge assumptions, and close learning loops by correcting course.",
@@ -434,7 +434,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "7b395993c3d36032",
-   "variant_sha": "3fad0168d57b945d"
+   "variant_sha": "e5cf00882e997a8f"
   },
   {
    "id": "Q086",
@@ -516,7 +516,7 @@
    "id": "Q071",
    "dimension": "mindsets",
    "subtopic": "RadicalEmpathy",
-   "stem": "You are a graduate assistant at a university. Your university is redesigning a student service, and you are planning the first steps with your advisor. Which action best shows a radical empathy mindset early in a service innovation project?",
+   "stem": "You are a graduate assistant at a university. Your university is redesigning a student service, and you are planning the first steps with your collaborators. Which action best shows a radical empathy mindset early in a service innovation project?",
    "options": {
     "A": "Reviewing past support logs to sort the most frequent technical complaints for engineers.",
     "B": "Placing the design team in the customer's world to experience the service as the customer does. They look for emotional triggers and unspoken frustrations.",
@@ -529,7 +529,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "20a8b77032a8b015",
-   "variant_sha": "85563187ad671011"
+   "variant_sha": "64292f61a9850ccd"
   },
   {
    "id": "Q088",
@@ -611,7 +611,7 @@
    "id": "Q073",
    "dimension": "mindsets",
    "subtopic": "ServiceDominantLogic",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Service-Dominant Logic for your advisor. Under Service-Dominant Logic, how should a service innovation professional see the link between goods and service?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Service-Dominant Logic for your collaborators. Under Service-Dominant Logic, how should a service innovation professional see the link between goods and service?",
    "options": {
     "A": "Goods and services are separate economic categories, each with its own innovation pipeline.",
     "B": "Service is a special kind of intangible good that is made and then used.",
@@ -624,13 +624,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "e82ab42a92e4730d",
-   "variant_sha": "0dd661033fa5d51c"
+   "variant_sha": "3a0913e7597c321c"
   },
   {
    "id": "Q099",
    "dimension": "mindsets",
    "subtopic": "ResilientEngineering/Antifragility",
-   "stem": "You are a graduate assistant at a university. Your university runs critical online systems, and you are planning for outages with your advisor. Resilience: when designing critical technology services, why is antifragility preferred over robustness alone?",
+   "stem": "You are a graduate assistant at a university. Your university runs critical online systems, and you are planning for outages with your collaborators. Resilience: when designing critical technology services, why is antifragility preferred over robustness alone?",
    "options": {
     "A": "Robust systems focus on redundancy, which is all a service needs to bounce back.",
     "B": "Antifragile systems are built to resist any change or stress.",
@@ -643,26 +643,26 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "1e6def7584117bc4",
-   "variant_sha": "4d2db4734f28563d"
+   "variant_sha": "03dff1eeb49cfbae"
   },
   {
    "id": "Q063",
    "dimension": "mindsets",
    "subtopic": "FuturesThinking",
-   "stem": "You are a security analyst at a university health system that holds patient records with a 15-year confidentiality requirement. New research suggests the Pinnacle architecture could break RSA-2048 encryption with fewer than 100,000 physical qubits. What represents a \"Futures Thinking\" response?",
+   "stem": "You are a security analyst at a university health system. It holds patient records that must stay confidential for 15 years. New research suggests the Pinnacle architecture could break RSA-2048 encryption with fewer than 100,000 physical qubits. What represents a \"Futures Thinking\" response?",
    "options": {
     "A": "Double the length of current RSA keys, assuming that doubles protection against quantum attacks.",
-    "B": "Prepare for several possible futures. Take stock of the encryption in use, and pilot post-quantum cryptography (PQC) now.",
+    "B": "Prepare for multiple plausible future scenarios. Conduct a cryptographic inventory, and pilot Post-Quantum Cryptography (PQC) today.",
     "C": "Focus on robustness by building a rigid defense for today's conditions only.",
     "D": "Wait until hardware makers reach 100,000 qubits in experiments."
    },
    "answer": "B",
-   "explanation": "In futures thinking, imagining several possible futures is key. Coursera: Post-Quantum Cryptography Foundations. See: https://www.coursera.org/learn/post-quantum-cryptography-foundations",
+   "explanation": "In futures thinking, you picture several ways the future could go. Course: Post-Quantum Cryptography Foundations (Coursera). See: https://www.coursera.org/learn/post-quantum-cryptography-foundations",
    "resource_url": "https://www.coursera.org/learn/post-quantum-cryptography-foundations",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "6c43e2f3377a41c1",
-   "variant_sha": "673d43a8d6298eeb"
+   "variant_sha": "9741080272094b93"
   },
   {
    "id": "Q080",
@@ -763,7 +763,7 @@
    "id": "Q072",
    "dimension": "mindsets",
    "subtopic": "SystemsThinking",
-   "stem": "You are a graduate assistant at a university. Students complain about one step of course registration, and you are briefing your advisor. In service innovation, a systems thinking mindset means looking beyond single touchpoints. Instead, a professional focuses on:",
+   "stem": "You are a graduate assistant at a university. Students complain about one step of course registration, and you are briefing your collaborators. In service innovation, a systems thinking mindset means looking beyond single touchpoints. Instead, a professional focuses on:",
    "options": {
     "A": "The connected actors, resources, and rules that make up a service ecosystem.",
     "B": "Finding one \"root cause\" of a service failure, without looking at the wider setting.",
@@ -776,7 +776,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "8973279e56f9b9ea",
-   "variant_sha": "39ff808430059663"
+   "variant_sha": "e1f5779ff0fbf5d7"
   },
   {
    "id": "Q096",
@@ -790,7 +790,7 @@
     "D": "Watching front-line staff during real shifts to note hidden friction points, while asking about the limits they work under."
    },
    "answer": "D",
-   "explanation": "Be open to starting from the very beginning, without jumping to solutions. Coursera: Human-Centered Design: An Introduction. See: https://www.coursera.org/learn/human-computer-interaction",
+   "explanation": "Be open to starting from the very beginning. Don't jump to solutions. Course: Human-Centered Design (Coursera). See: https://www.coursera.org/learn/human-computer-interaction",
    "resource_url": "https://www.coursera.org/learn/human-computer-interaction",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -828,7 +828,7 @@
     "D": "Pausing core design work until international bodies approve final rules, to avoid any rework."
    },
    "answer": "A",
-   "explanation": "Don't over-optimize for any single constraint too early. Coursera: Agile Project Management. See: https://www.coursera.org/learn/agile-project-management",
+   "explanation": "Don't push too hard on one limit too early. Course: Agile Project Management (Coursera). See: https://www.coursera.org/learn/agile-project-management",
    "resource_url": "https://www.coursera.org/learn/agile-project-management",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -839,7 +839,7 @@
    "id": "Q100",
    "dimension": "mindsets",
    "subtopic": "Service-Dominant_Logic/S-D_Logic",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Service-Dominant Logic for your advisor. S-D Logic and robots: under Service-Dominant (S-D) Logic, how is a robotic arm in a warehouse defined in terms of its role in a service?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Service-Dominant Logic for your collaborators. S-D Logic and robots: under Service-Dominant (S-D) Logic, how is a robotic arm in a warehouse defined in terms of its role in a service?",
    "options": {
     "A": "As a \"resource\" applied, through special skills or tools, for the benefit of another.",
     "B": "As a \"commodity\" that cannot be dropped on your foot.",
@@ -852,7 +852,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "3465305cb79dd72b",
-   "variant_sha": "874a72abbc81464b"
+   "variant_sha": "70d6978d78d75fba"
   },
   {
    "id": "Q087",
@@ -915,7 +915,7 @@
    "id": "Q074",
    "dimension": "mindsets",
    "subtopic": "GrowthMindset",
-   "stem": "You are a graduate assistant at a university. Your university is testing a new student service idea, and you are briefing your advisor. For a service innovation professional, which behavior best shows a growth mindset while testing a new service idea?",
+   "stem": "You are a graduate assistant at a university. Your university is testing a new student service idea, and you are briefing your collaborators. For a service innovation professional, which behavior best shows a growth mindset while testing a new service idea?",
    "options": {
     "A": "Focusing only on good numbers and \"easy wins\" to show quick returns to stakeholders.",
     "B": "Seeing a \"failed\" pilot as a personal lack of skill, rather than a step in experimenting.",
@@ -928,7 +928,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "3f309e70949aea97",
-   "variant_sha": "070e71472a1130f6"
+   "variant_sha": "056ea2d013d3b355"
   },
   {
    "id": "Q078",
@@ -975,7 +975,7 @@
    "stem": "You are a research assistant at a university spin-out that sells a \"smart classroom hub\" to schools on subscription and treats the device as its main source of value. To adopt a \"Product-Service Thinking\" mindset and reduce churn, what change is necessary?",
    "options": {
     "A": "Focus only on hardware specs and chip speed to stand out.",
-    "B": "Combine the product, its data, and human contact into one experience across the whole lifecycle.",
+    "B": "Integrate the product, data streams, and human interaction into a unified experience across the full lifecycle.",
     "C": "Treat the service as an afterthought to making the product.",
     "D": "Move customer support to automated help only, to protect internal efficiency."
    },
@@ -985,7 +985,7 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "d2c177a60c039866",
-   "variant_sha": "c9d0519a894b9bb6"
+   "variant_sha": "a9dc666457715f4b"
   },
   {
    "id": "Q067",
@@ -1086,7 +1086,7 @@
    "id": "Q098",
    "dimension": "mindsets",
    "subtopic": "EcosystemOrchestration",
-   "stem": "You are a graduate assistant at a university. Your university is launching a new technology with many partners, and you are briefing your advisor. Ecosystem orchestration: new technologies often need \"ecosystem orchestration.\" What is the expert view of this mindset, compared with a beginner's view?",
+   "stem": "You are a graduate assistant at a university. Your university is launching a new technology with many partners, and you are briefing your collaborators. Ecosystem orchestration: new technologies often need \"ecosystem orchestration.\" What is the expert view of this mindset, compared with a beginner's view?",
    "options": {
     "A": "Treating suppliers and customers as passive receivers instead of active partners.",
     "B": "Believing the company alone is responsible for all customer outcomes.",
@@ -1099,7 +1099,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "73b6e84c3c0d602f",
-   "variant_sha": "a703b60088c84709"
+   "variant_sha": "860532cdc7f49627"
   },
   {
    "id": "Q068",
@@ -1132,7 +1132,7 @@
     "D": "Negotiating a multi-year vendor contract that guarantees lower server upkeep costs."
    },
    "answer": "C",
-   "explanation": "Every stakeholder needs a clear picture of the outcome. Coursera: Working Effectively with Stakeholders. See: https://www.coursera.org/learn/google-working-effectively-with-stakeholders",
+   "explanation": "Every stakeholder needs a clear picture of the result. Course: Working With Stakeholders (Coursera). See: https://www.coursera.org/learn/google-working-effectively-with-stakeholders",
    "resource_url": "https://www.coursera.org/learn/google-working-effectively-with-stakeholders",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -1162,7 +1162,7 @@
    "id": "Q046",
    "dimension": "technologies",
    "subtopic": "AI/ArtificialIntelligence",
-   "stem": "You are a graduate assistant at a university. You are reviewing a machine learning study for your advisor. What is overfitting in machine learning?",
+   "stem": "You are a graduate assistant at a university. You are reviewing a machine learning study for your collaborators. What is overfitting in machine learning?",
    "options": {
     "A": "The model does well on both training and test data.",
     "B": "The model memorizes its training data but does poorly on new data.",
@@ -1175,13 +1175,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "969b305560207722",
-   "variant_sha": "de4c8461c5271773"
+   "variant_sha": "4c041db6517f48aa"
   },
   {
    "id": "Q041",
    "dimension": "technologies",
    "subtopic": "AI",
-   "stem": "You are a graduate assistant at a university. Your university is launching an AI advising service, and you are preparing a guide for your advisor. Responsible innovation: when launching AI-driven services, what does an expert understand about responsible and ethical innovation?",
+   "stem": "You are a graduate assistant at a university. Your university is launching an AI advising service, and you are preparing a guide for your collaborators. Responsible innovation: when launching AI-driven services, what does an expert understand about responsible and ethical innovation?",
    "options": {
     "A": "Avoiding dark patterns matters only for consumer retail services.",
     "B": "If a service works and makes money, it is ready to launch.",
@@ -1194,13 +1194,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "5b13a95232aa0abe",
-   "variant_sha": "160d2278dfd8956e"
+   "variant_sha": "e8f8aa308e56ac28"
   },
   {
    "id": "Q040",
    "dimension": "technologies",
    "subtopic": "AI",
-   "stem": "You are a graduate assistant at a university. Your university is adding AI tools for teaching, and you are briefing your advisor. The co-intelligence mindset: in ISSIP's view of service innovation, how does this mindset see the relationship between AI and human workers?",
+   "stem": "You are a graduate assistant at a university. Your university is adding AI tools for teaching, and you are briefing your collaborators. The co-intelligence mindset: in ISSIP's view of service innovation, how does this mindset see the relationship between AI and human workers?",
    "options": {
     "A": "As a way to gain pure internal efficiency, whatever the effect on customers.",
     "B": "As a tool mainly for replacing costly human workers with automation.",
@@ -1208,18 +1208,18 @@
     "D": "As a partner that boosts human creativity and handles complexity, guided by human judgment."
    },
    "answer": "D",
-   "explanation": "Co-intelligence means AI as a collaborator. Coursera: Generative AI for Everyone. See: https://www.coursera.org/learn/generative-ai-for-everyone",
+   "explanation": "Co-intelligence means you work with AI as a partner. Course: Generative AI for Everyone (Coursera). See: https://www.coursera.org/learn/generative-ai-for-everyone",
    "resource_url": "https://www.coursera.org/learn/generative-ai-for-everyone",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "b1d57901a598c7ea",
-   "variant_sha": "5a76b2e3ff845d56"
+   "variant_sha": "454acfc723f2d916"
   },
   {
    "id": "Q049",
    "dimension": "technologies",
    "subtopic": "IoT/Internet_of_Things",
-   "stem": "You are a graduate assistant at a university. Your university is adding smart sensors to its buildings, and you are briefing your advisor. Product-service thinking and IoT: how does this mindset change the way value is seen for Internet of Things (IoT) devices?",
+   "stem": "You are a graduate assistant at a university. Your university is adding smart sensors to its buildings, and you are briefing your collaborators. Product-service thinking and IoT: how does this mindset change the way value is seen for Internet of Things (IoT) devices?",
    "options": {
     "A": "It sees value as one combined experience of product, service, data, and people.",
     "B": "It sees the physical device as the main value sold to the customer.",
@@ -1232,13 +1232,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "8934a0ba2e1a677f",
-   "variant_sha": "234e594267f2bc19"
+   "variant_sha": "1ab94cb6ca128eb1"
   },
   {
    "id": "Q048",
    "dimension": "technologies",
    "subtopic": "AI/ArtificialIntelligence",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on AI ethics for your advisor. Ethics: what is explainability in AI?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on AI ethics for your collaborators. Ethics: what is explainability in AI?",
    "options": {
     "A": "Larger datasets",
     "B": "Faster training",
@@ -1251,13 +1251,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "152b9dbbaff5b44a",
-   "variant_sha": "2b88dd89439e129a"
+   "variant_sha": "ad2e1e39b39d705b"
   },
   {
    "id": "Q044",
    "dimension": "technologies",
    "subtopic": "AI/ArtificialIntelligence",
-   "stem": "You are a graduate assistant at a university. Your university uses AI to sort applications, and you are briefing your advisor. Bias in AI: what is algorithmic bias?",
+   "stem": "You are a graduate assistant at a university. Your university uses AI to sort applications, and you are briefing your collaborators. Bias in AI: what is algorithmic bias?",
    "options": {
     "A": "Improved accuracy",
     "B": "Faster computing",
@@ -1270,13 +1270,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "f3330bc4fd0b7d73",
-   "variant_sha": "8758adb6c2f7012f"
+   "variant_sha": "ccffe01a9b3e69a2"
   },
   {
    "id": "Q042",
    "dimension": "technologies",
    "subtopic": "IoT/Internet_of_Things",
-   "stem": "You are a graduate assistant at a university. Your university is planning where to run its online services, and you are briefing your advisor. Hybrid cloud is taught in digital transformation courses from the University of Virginia and the University of Illinois. What is a key reason to use it to deliver services?",
+   "stem": "You are a graduate assistant at a university. Your university is planning where to run its online services, and you are briefing your collaborators. Hybrid cloud is taught in digital transformation courses from the University of Virginia and the University of Illinois. What is a key reason to use it to deliver services?",
    "options": {
     "A": "Getting rid of all on-site IT systems.",
     "B": "Moving all service steps to manual, paper-based work for better security.",
@@ -1289,13 +1289,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "bcd33c75d7da8ab6",
-   "variant_sha": "045d5f6e7dbf0715"
+   "variant_sha": "270f4bb474110eec"
   },
   {
    "id": "Q047",
    "dimension": "technologies",
    "subtopic": "AI/ArtificialIntelligence",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on language AI for your advisor. Language AI (NLP): what is tokenization?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on language AI for your collaborators. Language AI (NLP): what is tokenization?",
    "options": {
     "A": "Removing stop words.",
     "B": "Translating text into another language.",
@@ -1308,13 +1308,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "4eddca6c15c56a9f",
-   "variant_sha": "9596295da550a9b2"
+   "variant_sha": "14c01c6ba540bed7"
   },
   {
    "id": "Q045",
    "dimension": "technologies",
    "subtopic": "AI/ArtificialIntelligence",
-   "stem": "You are a graduate assistant at a university. You are using AI to study student feedback, and you are briefing your advisor. In language AI, what does sentiment analysis do?",
+   "stem": "You are a graduate assistant at a university. You are using AI to study student feedback, and you are briefing your collaborators. In language AI, what does sentiment analysis do?",
    "options": {
     "A": "It splits text into tokens.",
     "B": "It cleans data.",
@@ -1322,12 +1322,12 @@
     "D": "It detects the emotional tone of text."
    },
    "answer": "D",
-   "explanation": "For example, it can sort customer feedback into positive, negative, or neutral. Coursera: Natural Language Processing Specialization. See: https://www.coursera.org/specializations/natural-language-processing",
+   "explanation": "For example, it can tell if customer comments are positive, negative, or neutral. Course: Natural Language Processing (Coursera). See: https://www.coursera.org/specializations/natural-language-processing",
    "resource_url": "https://www.coursera.org/specializations/natural-language-processing",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "03f6ed54a82880a0",
-   "variant_sha": "46c3d02190b8f6de"
+   "variant_sha": "0bc3747feccede9e"
   },
   {
    "id": "Q021",
@@ -1371,7 +1371,7 @@
    "id": "Q023",
    "dimension": "systems",
    "subtopic": "Banking&Finance",
-   "stem": "You are a graduate assistant at a university. You are preparing a case on banking systems for your advisor. According to ISSIP's T-shaped systems misconception matrix, what is the \"Expert Distinction\" for banking and finance professionals?",
+   "stem": "You are a graduate assistant at a university. You are preparing a case on banking systems for your collaborators. According to ISSIP's T-shaped systems misconception matrix, what is the \"Expert Distinction\" for banking and finance professionals?",
    "options": {
     "A": "Managing systems of people and technology for trust, risk, and exchange. These keep money flowing and create lasting value across the economy.",
     "B": "Building secure financial platforms, with compliance and fraud prevention as the main measure of success.",
@@ -1384,7 +1384,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "2a9828cc0dc134d4",
-   "variant_sha": "0861ca36c320cb5b"
+   "variant_sha": "5bb4be2d86ff536d"
   },
   {
    "id": "Q020",
@@ -1409,7 +1409,7 @@
    "id": "Q024",
    "dimension": "systems",
    "subtopic": "Healthcare",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on health systems for your advisor. Which of these is an \"Expert Distinction\" for the healthcare system, according to the ISSIP matrix?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on health systems for your collaborators. Which of these is an \"Expert Distinction\" for the healthcare system, according to the ISSIP matrix?",
    "options": {
     "A": "Giving more people access to special medical tools, so diagnoses are more precise.",
     "B": "Making medical steps standard, so every patient gets the same proven care whatever their situation.",
@@ -1422,13 +1422,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "1cdec3b6b30d56f9",
-   "variant_sha": "5d12bcf06f625f57"
+   "variant_sha": "99b3c8c9abca0c61"
   },
   {
    "id": "Q027",
    "dimension": "systems",
    "subtopic": "FlowOfThings",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on the Systems Disciplines Matrix for your advisor. In the Systems Disciplines Matrix (T2-Model), which group of systems focuses on the \"flows of things\"?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on the Systems Disciplines Matrix for your collaborators. In the Systems Disciplines Matrix (T2-Model), which group of systems focuses on the \"flows of things\"?",
    "options": {
     "A": "ICT and cloud, and education and work, because they help organizations share knowledge and work together online.",
     "B": "Banking and finance, healthcare, retail and hospitality, and education, because they manage how people in a service interact.",
@@ -1441,7 +1441,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "02bbefc83bb2af9e",
-   "variant_sha": "5db051238604bac7"
+   "variant_sha": "4f54e4159485d828"
   },
   {
    "id": "Q019",
@@ -1451,7 +1451,7 @@
    "options": {
     "A": "Have the team build forecasting tools that set fixed skill targets for years ahead across local universities.",
     "B": "Have the team roll out credit-transfer networks that link past job training across city colleges.",
-    "C": "Have the team design automated skill exchanges that approve short courses based on what employers need right now.",
+    "C": "Have the team design an online system that matches short courses to the skills employers need right now.",
     "D": "Have the team launch funding rules that reward public training centers for enrolling mid-career learners."
    },
    "answer": "C",
@@ -1460,13 +1460,13 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "0beddd509a85288e",
-   "variant_sha": "44283a60bca572c0"
+   "variant_sha": "3e3c640f28de81a3"
   },
   {
    "id": "Q026",
    "dimension": "systems",
    "subtopic": "Information&CommunicationTechnologies",
-   "stem": "You are a graduate assistant at a university. You are making the case to your advisor for asking students before a campus service changes. Customer focus and market research: what risk do organizations face when they don't apply human-centered design?",
+   "stem": "You are a graduate assistant at a university. You are making the case to your collaborators for asking students before a campus service changes. Customer focus and market research: what risk do organizations face when they don't apply human-centered design?",
    "options": {
     "A": "They end up \"strategically running full-steam in complete darkness,\" without understanding the customer.",
     "B": "They focus too much on demographics instead of internal efficiency.",
@@ -1479,13 +1479,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "7e9bc54e9fe2acb0",
-   "variant_sha": "8eb006a1a403e678"
+   "variant_sha": "782f4f639cf40c97"
   },
   {
    "id": "Q029",
    "dimension": "systems",
    "subtopic": "Healthcare",
-   "stem": "You are a graduate assistant at a university. You are reviewing AI imaging research for your advisor. AI in medical imaging: what is a common use of deep learning?",
+   "stem": "You are a graduate assistant at a university. You are reviewing AI imaging research for your collaborators. AI in medical imaging: what is a common use of deep learning?",
    "options": {
     "A": "Making up billing codes for insurance claims.",
     "B": "Assigning hospital staff schedules automatically.",
@@ -1493,18 +1493,18 @@
     "D": "Detecting pneumonia on chest X-rays and tumors on MRI scans."
    },
    "answer": "D",
-   "explanation": "Coursera AI for Medicine Specialization. See: https://www.coursera.org/specializations/ai-for-medicine",
+   "explanation": "Learn how AI is used in medicine. Course: AI for Medicine (Coursera). See: https://www.coursera.org/specializations/ai-for-medicine",
    "resource_url": "https://www.coursera.org/specializations/ai-for-medicine",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "3df495826d40f90b",
-   "variant_sha": "3c896707aa6b9926"
+   "variant_sha": "173071fb7efba822"
   },
   {
    "id": "Q028",
    "dimension": "systems",
    "subtopic": "Healthcare",
-   "stem": "You are a graduate assistant at a university. You are preparing a talk on AI in medicine for your advisor. AI in healthcare: which of these best describes a key way AI is changing clinical work?",
+   "stem": "You are a graduate assistant at a university. You are preparing a talk on AI in medicine for your collaborators. AI in healthcare: which of these best describes a key way AI is changing clinical work?",
    "options": {
     "A": "Limiting access to patient data to non-clinical staff only.",
     "B": "Supporting diagnosis, treatment planning, and record-keeping with data-driven tools.",
@@ -1517,13 +1517,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "8c3a4bceb342d17c",
-   "variant_sha": "f3c47475371b7938"
+   "variant_sha": "66c3ea2ea6106fc7"
   },
   {
    "id": "Q025",
    "dimension": "systems",
    "subtopic": "Manufacturing",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Industry 4.0 for your advisor. In Industry 4.0, what is a main goal of a \"Smart Factory\"?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Industry 4.0 for your collaborators. In Industry 4.0, what is a main goal of a \"Smart Factory\"?",
    "options": {
     "A": "Using connected devices, cyber-physical systems, and constant data sharing to improve production in real time.",
     "B": "Improving quality by planning production centrally while limiting data sharing between sites.",
@@ -1536,13 +1536,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "44da249cf4c77cd8",
-   "variant_sha": "7ccd919c83849341"
+   "variant_sha": "bb6a5a15b4b2115f"
   },
   {
    "id": "Q054",
    "dimension": "practices",
    "subtopic": "OpenInnovation",
-   "stem": "You are a graduate assistant at a university. Your university is planning how to find new service ideas, and you are briefing your advisor. Open innovation: which statement shows an expert understanding of open innovation in service firms?",
+   "stem": "You are a graduate assistant at a university. Your university is planning how to find new service ideas, and you are briefing your collaborators. Open innovation: which statement shows an expert understanding of open innovation in service firms?",
    "options": {
     "A": "Open source applies only to software teams.",
     "B": "Innovation must stay inside the company to protect its ideas.",
@@ -1555,13 +1555,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "ee937025da7158b2",
-   "variant_sha": "cf0b269b5c5abcf4"
+   "variant_sha": "d1b944f0b44c4759"
   },
   {
    "id": "Q056",
    "dimension": "practices",
    "subtopic": "Experimentation",
-   "stem": "You are an outreach coordinator in a university admissions office. Your team ran one successful A/B test on an email to prospective students and is ready to use the winner for everyone. What does an expert know that this team may be missing?",
+   "stem": "You are a web coordinator for a university's online learning program. Your team ran one successful A/B test on the course sign-up page and is ready to use the winner for every program. What does an expert know that this team may be missing?",
    "options": {
     "A": "Ongoing experiments lower risk and improve results. They need constant iteration, not one test and then scale.",
     "B": "Scaling fast is always the priority after any good test result.",
@@ -1574,26 +1574,26 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "4a4a0e2fc7e693d3",
-   "variant_sha": "590a71a900b72370"
+   "variant_sha": "0b40dea14917ee8c"
   },
   {
    "id": "Q059",
    "dimension": "practices",
    "subtopic": "People&TeamManagement",
-   "stem": "You are a graduate assistant at a university. You are planning leadership training for new lab leads with your advisor. Leading service teams: what sets an expert leader apart from a beginner manager?",
+   "stem": "You are a graduate assistant at a university. You are planning leadership training for new lab leads with your collaborators. Leading service teams: what sets an expert leader apart from a beginner manager?",
    "options": {
-    "A": "Leaders develop people, help them work together, and build the conditions for team independence and growth.",
+    "A": "Leaders develop people, help them work together, and build the conditions for team autonomy and growth.",
     "B": "Managing is mainly about assigning tasks and tracking workload.",
     "C": "Good managers check every piece of work closely to ensure quality.",
     "D": "Managing a team is separate from service innovation strategy."
    },
    "answer": "A",
-   "explanation": "Coursera specialization: Leading People and Teams. See: https://www.coursera.org/specializations/leading-teams",
+   "explanation": "Course: Leading People and Teams (Coursera). See: https://www.coursera.org/specializations/leading-teams",
    "resource_url": "https://www.coursera.org/specializations/leading-teams",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "6805e86373c48d40",
-   "variant_sha": "01031790a8a17cf6"
+   "variant_sha": "cd51b22bff0cf3ed"
   },
   {
    "id": "Q053",
@@ -1602,7 +1602,7 @@
    "stem": "You are an admissions counselor whose office proposes fixing a single bottleneck in its application review process. What would a systems thinker add to this approach?",
    "options": {
     "A": "Automate the bottleneck step using AI.",
-    "B": "Redesign interactions and dependencies across the whole ecosystem, to avoid side effects nobody intended.",
+    "B": "Redesign interactions and interdependencies across the full ecosystem to avoid unintended consequences.",
     "C": "Hire more staff at the bottleneck.",
     "D": "Fix the bottleneck quickly and move on to the next issue."
    },
@@ -1612,13 +1612,13 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "65136e880a8bcd2e",
-   "variant_sha": "e5036e833c82d9f1"
+   "variant_sha": "8b8df96e489ccac7"
   },
   {
    "id": "Q058",
    "dimension": "practices",
    "subtopic": "ChangeManagement",
-   "stem": "You are a graduate assistant at a university. Your university is changing how it serves students, and you are briefing your advisor on the risks. Change management: why do many service transformations fail even when the change is explained well?",
+   "stem": "You are a graduate assistant at a university. Your lab is changing how it trains new students, and you are helping your collaborators plan the change. Change management: why do many service transformations fail even when the change is explained well?",
    "options": {
     "A": "Change always succeeds when senior leaders lead it.",
     "B": "Employees resist every kind of change.",
@@ -1631,16 +1631,16 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "68daf4342b1bbf3a",
-   "variant_sha": "b444d32a3e62720d"
+   "variant_sha": "b687d3dac972bc19"
   },
   {
    "id": "Q057",
    "dimension": "practices",
    "subtopic": "Platforms",
-   "stem": "You are a graduate assistant at a university. Your university is planning a platform for research partners, and you are briefing your advisor. Platform and ecosystem design: what sets a platform business apart from a traditional software product company?",
+   "stem": "You are a graduate assistant at a university. Your university is planning a platform for research partners, and you are briefing your collaborators. Platform and ecosystem design: what sets a platform business apart from a traditional software product company?",
    "options": {
     "A": "A platform is a more advanced software product with more features.",
-    "B": "Platforms coordinate many-sided ecosystems and create value together with all participants.",
+    "B": "Platforms coordinate multi-sided ecosystems and create value together with all participants.",
     "C": "Platforms focus on internal efficiency, while products focus on outside users.",
     "D": "Platform companies don't build their own software."
    },
@@ -1650,13 +1650,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "772d3ca0eebec567",
-   "variant_sha": "8bc78922a29d9654"
+   "variant_sha": "24056bde63e31d9a"
   },
   {
    "id": "Q050",
    "dimension": "practices",
    "subtopic": "Agile",
-   "stem": "You are a graduate assistant at a university. Your university is starting a new service project, and you are explaining agile work to your advisor. Agile project and product management: which statement best describes agile work in service innovation?",
+   "stem": "You are a graduate assistant at a university. Your university is starting a new service project, and you are explaining agile work to your collaborators. Agile project and product management: which statement best describes agile work in service innovation?",
    "options": {
     "A": "Agile replaces all planning with on-the-spot team decisions.",
     "B": "Agile is mainly about daily stand-up meetings.",
@@ -1669,13 +1669,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "886033b1ec8a8cef",
-   "variant_sha": "21a395a05d000d20"
+   "variant_sha": "f1b748a4af3950e7"
   },
   {
    "id": "Q051",
    "dimension": "practices",
    "subtopic": "Human-CenteredServiceDesign",
-   "stem": "You are a graduate assistant at a university. You are running a design thinking session with your advisor on a campus service. Human-centered design thinking: a beginner says, \"Design thinking is just brainstorming.\" What does an expert know that the beginner misses?",
+   "stem": "You are a graduate assistant at a university. You are running a design thinking session with your collaborators on a campus service. Human-centered design thinking: a beginner says, \"Design thinking is just brainstorming.\" What does an expert know that the beginner misses?",
    "options": {
     "A": "Brainstorming is the most important phase of design thinking.",
     "B": "Design thinking skips user research so it can deliver faster.",
@@ -1688,13 +1688,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "df22fe3ed525920f",
-   "variant_sha": "ab4b6d2a5f90a373"
+   "variant_sha": "c50a2f323515f5ac"
   },
   {
    "id": "Q055",
    "dimension": "practices",
    "subtopic": "ServiceBlueprinting",
-   "stem": "You are a graduate assistant at a university. Your university has mapped the student journey, and you are planning next steps with your advisor. Customer journey maps and service blueprints: how does service blueprinting go beyond drawing customer journey diagrams?",
+   "stem": "You are a graduate assistant at a university. Your university has mapped the student journey, and you are planning next steps with your collaborators. Customer journey maps and service blueprints: how does service blueprinting go beyond drawing customer journey diagrams?",
    "options": {
     "A": "It replaces the need for customer research.",
     "B": "It is a visual tool for presenting to executives.",
@@ -1707,13 +1707,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "0045a6759e4f4cad",
-   "variant_sha": "1e1f51d268aa965f"
+   "variant_sha": "0a9b596ef61b3369"
   },
   {
    "id": "Q052",
    "dimension": "practices",
    "subtopic": "DataAnalytics",
-   "stem": "You are a graduate assistant at a university. Your university wants to improve its advising service with data, and you are briefing your advisor. Data-driven decisions: which best shows expert use of data analytics to improve a service?",
+   "stem": "You are a graduate assistant at a university. Your university wants to improve its advising service with data, and you are briefing your collaborators. Data-driven decisions: which best shows expert use of data analytics to improve a service?",
    "options": {
     "A": "Data challenges assumptions, drives experiments, and builds continuous learning loops.",
     "B": "Data is collected to confirm decisions leaders have already made.",
@@ -1721,18 +1721,18 @@
     "D": "Data analytics mainly confirms past decisions."
    },
    "answer": "A",
-   "explanation": "See Google's Data Analytics certificate on Coursera. See: https://www.coursera.org/professional-certificates/google-data-analytics",
+   "explanation": "Learn how to work with data. Course: Google Data Analytics (Coursera). See: https://www.coursera.org/professional-certificates/google-data-analytics",
    "resource_url": "https://www.coursera.org/professional-certificates/google-data-analytics",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "d4527f2ea26cc29d",
-   "variant_sha": "030ee5b7a8e5e94f"
+   "variant_sha": "8614b9f28ed13a3c"
   },
   {
    "id": "Q036",
    "dimension": "cultures",
    "subtopic": "India",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on India's service economy for your advisor. Scalable service systems in India: in India's service economy, what do experts see as the main driver of innovation beyond what customers see?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on India's service economy for your collaborators. Scalable service systems in India: in India's service economy, what do experts see as the main driver of innovation beyond what customers see?",
    "options": {
     "A": "Building separate apps for each regional consumer market.",
     "B": "Focusing on making hardware as the base for all services.",
@@ -1745,13 +1745,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "674923f14583e337",
-   "variant_sha": "22df88f936b58172"
+   "variant_sha": "0023fe3dbcdcd62b"
   },
   {
    "id": "Q037",
    "dimension": "cultures",
    "subtopic": "China",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on super-apps for your advisor. Super-apps in India: how did super-apps such as Paytm change the way consumers get services?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on super-apps for your collaborators. Super-apps in China: how did super-apps such as WeChat change the way consumers get services?",
    "options": {
     "A": "By focusing only on messaging and ignoring other daily services.",
     "B": "By putting third-party mini-programs inside one app for easy access.",
@@ -1761,16 +1761,16 @@
    "answer": "B",
    "explanation": "Shared ways for small, medium, and large partners to connect can grow fast when the partners share a language and culture. Coursera: Platform Thinking. See: https://www.coursera.org/specializations/platform-thinking",
    "resource_url": "https://www.coursera.org/specializations/platform-thinking",
-   "source": "variant-region+leadin",
+   "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "12bcdb87bafff314",
-   "variant_sha": "7614dcd838a8019d+f96357106c1a4179"
+   "variant_sha": "b43444d401632bd3"
   },
   {
    "id": "Q033",
    "dimension": "cultures",
    "subtopic": "Spanish_ElSistema1",
-   "stem": "You are a graduate assistant at a university. You are preparing a case on music and social change for your advisor. Which group's official mission is to teach music through orchestras and choirs? It uses them to build community and help people grow. Its aim is to rescue children and young people at risk.",
+   "stem": "You are a graduate assistant at a university. You are preparing a case on music and social change for your collaborators. Which group has this official mission? \"To systematize music instruction and collective practice through symphony orchestras and choruses as instruments of social organization and humanistic development, aimed at rescuing vulnerable children and youth.\"",
    "options": {
     "A": "El Sistema",
     "B": "Suzuki Association",
@@ -1783,13 +1783,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "82e98056da8fbf65",
-   "variant_sha": "2e9654441f3bc2c4"
+   "variant_sha": "d71d975b082a91a9"
   },
   {
    "id": "Q032",
    "dimension": "cultures",
    "subtopic": "Spanish_Confianza",
-   "stem": "You are a graduate assistant at a university. Your university is joining a health-tech project abroad, and you are reviewing this case with your advisor: A service design firm is starting a health-tech project with many partners in India, Bangladesh, and Nepal. Its lead innovator needs local hospital directors and community health leaders to commit. Local partners expect personal trust before any formal commitment. Which strategy should the innovator put first?",
+   "stem": "You are a graduate assistant at a university. Your university is joining a health-tech project abroad, and you are reviewing this case with your collaborators: A service design firm is starting a health-tech project with many partners in India, Bangladesh, and Nepal. Its lead innovator needs local hospital directors and community health leaders to commit. Local partners expect personal trust before any formal commitment. Which strategy should the innovator put first?",
    "options": {
     "A": "Hold a first, informal talk about shared values and community goals before bringing in strict performance metrics.",
     "B": "Present a business case with regional market data at the first meeting. Show the service can work and lower the financial risk partners see.",
@@ -1797,18 +1797,18 @@
     "D": "Set up a shared digital workspace right away to record all early messages and expectations openly."
    },
    "answer": "A",
-   "explanation": "Cultural sensitivity: doing business with confidence means building relationships informally before formally. Coursera: Intercultural Management. See: https://www.coursera.org/learn/intercultural",
+   "explanation": "Build trust in an informal way first. Do formal business after that. Course: Intercultural Management (Coursera). See: https://www.coursera.org/learn/intercultural",
    "resource_url": "https://www.coursera.org/learn/intercultural",
    "source": "variant-region+leadin",
    "review_status": "unreviewed",
    "qhash": "9ad599f6d2989bbd",
-   "variant_sha": "30caec78b58b5ec5+b77ad2ce54daa6b3"
+   "variant_sha": "30caec78b58b5ec5+c95831df12646028"
   },
   {
    "id": "Q035",
    "dimension": "cultures",
    "subtopic": "Japan",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Japanese service culture for your advisor. Japanese service culture: in ISSIP's T-shaped framework for culture, what is the expert view of what Japan adds to service excellence?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on Japanese service culture for your collaborators. Japanese service culture: in ISSIP's T-shaped framework for culture, what is the expert view of what Japan adds to service excellence?",
    "options": {
     "A": "Focusing mainly on building physical products through heavy industry.",
     "B": "Making large changes to the structure to change the organization fast.",
@@ -1821,13 +1821,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "04da57314f9a83cc",
-   "variant_sha": "889d0eb8067807c3"
+   "variant_sha": "99b349a0ef4c2cbf"
   },
   {
    "id": "Q031",
    "dimension": "cultures",
    "subtopic": "Japan",
-   "stem": "You are a graduate assistant at a university. You are looking for Japanese research funding for your advisor. Kazu Shimada became an ISSIP Ambassador in 2024. Which group is Japan's largest funder of science and technology? It has funded some service innovation projects.",
+   "stem": "You are a graduate assistant at a university. You are looking for Japanese research support for your collaborators. Kazu Shimada became an ISSIP Ambassador in 2024. Which group is Japan's largest funder of science and technology? It has supported some service innovation projects.",
    "options": {
     "A": "JST (Japan Science and Technology)",
     "B": "T-Tech (Tokyo Tech)",
@@ -1840,17 +1840,17 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "4acfb5627c0a0bd0",
-   "variant_sha": "eaeb148ad5d3d4e9"
+   "variant_sha": "9705e4efcbf6921e"
   },
   {
    "id": "Q034",
    "dimension": "cultures",
    "subtopic": "Spanish_ElSistema2",
-   "stem": "You are a graduate assistant at a university. You are preparing a case on music education for your advisor. Which group was founded in Venezuela in 1975? Its mission is to fight poverty. It gives young people intensive orchestra and choir training in their own communities.",
+   "stem": "You are a graduate assistant at a university. You are preparing a case on music education for your collaborators. Which group was founded in Venezuela in 1975? Its mission is to fight poverty. It gives young people intensive orchestra and choir training in their own communities.",
    "options": {
     "A": "YOLA",
     "B": "El Sistema",
-    "C": "Orquesta Cateura",
+    "C": "Orchestra Cateura",
     "D": "Big Noise"
    },
    "answer": "B",
@@ -1859,13 +1859,13 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "0a42076f1ee33b2a",
-   "variant_sha": "9ad9812ce2679fa4"
+   "variant_sha": "947a4f693f754930"
   },
   {
    "id": "Q039",
    "dimension": "cultures",
    "subtopic": "China",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on online shopping trends for your advisor. Live-stream shopping in China: what change in consumer behavior did live-stream commerce bring about?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on online shopping trends for your collaborators. Live-stream shopping in China: what change in consumer behavior did live-stream commerce bring about?",
    "options": {
     "A": "A shift from static, search-based shopping to live, interactive entertainment.",
     "B": "A shift from active social engagement to static, search-based online markets.",
@@ -1873,18 +1873,18 @@
     "D": "More reliance on wholesale middlemen for all retail buying."
    },
    "answer": "A",
-   "explanation": "Shopping becomes entertainment. Coursera: Social Media Marketing. See: https://www.coursera.org/learn/socialmediamarketing",
+   "explanation": "Shopping turns into a form of fun. Course: Social Media Marketing (Coursera). See: https://www.coursera.org/learn/socialmediamarketing",
    "resource_url": "https://www.coursera.org/learn/socialmediamarketing",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "6d4c481958ce2000",
-   "variant_sha": "c2d6ca408b2e0eae"
+   "variant_sha": "fe14fae152cbc539"
   },
   {
    "id": "Q038",
    "dimension": "cultures",
    "subtopic": "China",
-   "stem": "You are a graduate assistant at a university. You are preparing a briefing on mobile payments for your advisor. QR code payments in India: what was a main benefit of India's UPI QR code payments compared with card-based systems?",
+   "stem": "You are a graduate assistant at a university. You are preparing a briefing on mobile payments for your collaborators. QR code payments in India: what was a main benefit of India's UPI QR code payments compared with card-based systems?",
    "options": {
     "A": "They let merchants of any size take instant payments without special hardware.",
     "B": "They forced all small businesses to buy costly card terminals.",
@@ -1897,13 +1897,13 @@
    "source": "variant-region+leadin",
    "review_status": "unreviewed",
    "qhash": "704ac1f23a52bff0",
-   "variant_sha": "034621bcd8eebb54+c3d091c63e93b169"
+   "variant_sha": "034621bcd8eebb54+801c1dbe729065d2"
   },
   {
    "id": "Q030",
    "dimension": "cultures",
    "subtopic": "Germany",
-   "stem": "You are a graduate assistant at a university. You are looking for a German research partner for your advisor. Jens Neuhüttler became an ISSIP Board Member in 2026. What is Germany's largest applied research organization, which includes work on service systems innovation?",
+   "stem": "You are a graduate assistant at a university. You are looking for a German research partner for your collaborators. Jens Neuhüttler became an ISSIP Board Member in 2026. What is Germany's largest applied research organization, which includes work on service systems innovation?",
    "options": {
     "A": "TUM Berlin",
     "B": "VTT",
@@ -1916,7 +1916,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "749978ddea5420d8",
-   "variant_sha": "56edf32dddcd280c"
+   "variant_sha": "a14659104e05494c"
   }
  ]
 }

@@ -28,6 +28,19 @@ Also on this branch, because they carry the same question text:
 - `beta/draft1/issip-variant-review.html`: the review page with its data (1,041 items, including the 90 lead-in + regional
   versions that the Q032, Q037 and Q038 regional branches serve).
 
+## ISSIP review fixes (2026-11-13)
+
+After the ISSIP reviewers' sheets (Jim, Christine, Saichand, Marko, Zach) and the Nov 4 review, the branch files were
+rebuilt with 291 changed versions (277 rewritten, 14 withdrawn) and 12 plainer hints. Changes, reasons and who asked are in
+`beta/draft1/re-review-2026-11-13.xlsx` (sheets "Changed versions" and "Changed hints", with a decision column for the
+re-review) and in `issip-provenance.jsonl` on pull request #1. Checks on the rebuilt files: 5,400/5,400 questions,
+25% per answer letter, correct-option text identical in all 54 sets, questions 0/5,400 and hints 0/100 above grade 12.
+Q023 is unchanged until Jim confirms the corrected key and hint.
+
+In `issip-all-versions.csv`, `review_status` now reads `changed - needs re-review` (277 rows), `withdrawn - not served`
+(14 rows) or, as before, `draft - not reviewed`; the reason is added to `note_for_reviewers`. `issip-variant-review.html`
+still holds the Nov 3 data; the re-review uses the xlsx.
+
 Previous version: beta-2, exported 2026-10-06 from the Sponsor's input.csv (sha256 eb08b66c980411e4…).
 Each file records `generated.key_sha` (answer-key digest, dfd12834e8ea… for this export): the key comes
 from the bank hash, the exporter version and the seed only, never from labels.csv, and the exporter

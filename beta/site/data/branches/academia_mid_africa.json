@@ -4,7 +4,7 @@
  "career_stage": "mid",
  "region": "africa",
  "version": "draft-2",
- "content_sha": "25443ac6208ae0436de3fc0979fc3ae6a77b04810e9a42ff0ebe954c29d0e120",
+ "content_sha": "9155c2af05232cd3cea5b21792e26ad43311260d41705c2bf1897499c6fd87cf",
  "generated": {
   "exporter": "make_branches.py (Ittehad, 2026-10-27) over site-export/2",
   "bank_sha": "eb08b66c980411e42cc8530f47467d2a9727a69b3989ac89a4f014656ef6897e",
@@ -68,7 +68,7 @@
     "D": "Mainly because average patient wait time rises sharply, not steadily, as utilization nears 100%. No slack is left to absorb normal swings in arrival times and visit lengths."
    },
    "answer": "D",
-   "explanation": "Human-centered operations considers the provider, the customer, and everyone else involved, not just one number to push as high as possible. See: https://www.coursera.org/learn/research-humanitarian",
+   "explanation": "Human-centered operations looks at everyone involved: the provider, the customer, and others. It does not push one number as high as it can go. See: https://www.coursera.org/learn/research-humanitarian",
    "resource_url": "https://www.coursera.org/learn/research-humanitarian",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -160,7 +160,7 @@
     "A": "Patenting the system design so partners can't copy the university's software.",
     "B": "Negotiating a contract among all partners with automatic fines when a partner mishandles data.",
     "C": "Writing standard university compliance notices that change as regions redefine who owns consumer data.",
-    "D": "Building data tags into the data pipeline, so access rules are enforced automatically at all times."
+    "D": "Building data tags into the pipeline, so access rules apply automatically as data moves through the platform."
    },
    "answer": "D",
    "explanation": "Data rules differ from place to place, and they shape how platforms that span many places must be designed. See: https://www.coursera.org/learn/property-law-and-economics",
@@ -168,7 +168,7 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "480fcb14648b6c0c",
-   "variant_sha": "68274c90fc8af52f"
+   "variant_sha": "512a262a159cb08d"
   },
   {
    "id": "Q006",
@@ -195,10 +195,10 @@
    "subtopic": "ServiceScience",
    "stem": "You direct a research center at a university. You are framing a study for your faculty on how service innovations are described. Which three traits of service innovations do ISSIP members in service science talk about most?",
    "options": {
-    "A": "Capabilities (such as tech), harms (such as regulators), and education (such as colleges).",
+    "A": "Capabilities (such as tech), harms (and the regulators who work to prevent them), and education (such as colleges).",
     "B": "Capabilities (such as tech), benefits (such as business models), and investors (such as venture funds).",
-    "C": "Capabilities (such as tech), benefits (such as business models), and harms (such as regulators).",
-    "D": "Benefits (such as business models), harms (such as regulators), and innovators (such as founders)."
+    "C": "Capabilities (such as tech), benefits (such as business models), and harms (and the regulators who work to prevent them).",
+    "D": "Benefits (such as business models), harms (and the regulators who work to prevent them), and innovators (such as founders)."
    },
    "answer": "C",
    "explanation": "Service science is a new field. It spans engineering, management, and the social sciences. See: https://www.coursera.org/learn/strategic-innovation-innovation-at-the-frontier",
@@ -206,7 +206,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "36948377bc529071",
-   "variant_sha": "c021b7d49270496c"
+   "variant_sha": "215b701f8bfb10a2"
   },
   {
    "id": "Q014",
@@ -345,7 +345,7 @@
    "id": "Q016",
    "dimension": "disciplines",
    "subtopic": "OperationsResearch",
-   "stem": "You direct a research center at a university. You are listing societies and journals in service science for your faculty. Richard Larson became an ISSIP Fellow in 2023. In operations research, which professional association did he lead as president in 2005? It also has an active service science section and journal.",
+   "stem": "You direct a research center at a university. You are listing societies and journals in service science for your faculty. Operations Research: Richard Larson became an ISSIP Fellow in 2023. What is the name of the operations research professional association for which Richard Larson was President in 2005, and which also has an active service science subsection and journal?",
    "options": {
     "A": "ACM",
     "B": "IEEE",
@@ -358,7 +358,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "e19b039712976a0d",
-   "variant_sha": "04983e312dc24043"
+   "variant_sha": "7f2505f9e504f2de"
   },
   {
    "id": "Q094",
@@ -600,7 +600,7 @@
     "D": "Pausing core design work until international bodies approve final rules, to avoid any rework."
    },
    "answer": "A",
-   "explanation": "Don't over-optimize for any single constraint too early. Coursera: Agile Project Management. See: https://www.coursera.org/learn/agile-project-management",
+   "explanation": "Don't push too hard on one limit too early. Course: Agile Project Management (Coursera). See: https://www.coursera.org/learn/agile-project-management",
    "resource_url": "https://www.coursera.org/learn/agile-project-management",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -714,7 +714,7 @@
     "D": "Negotiating a multi-year vendor contract that guarantees lower server upkeep costs."
    },
    "answer": "C",
-   "explanation": "Every stakeholder needs a clear picture of the outcome. Coursera: Working Effectively with Stakeholders. See: https://www.coursera.org/learn/google-working-effectively-with-stakeholders",
+   "explanation": "Every stakeholder needs a clear picture of the result. Course: Working With Stakeholders (Coursera). See: https://www.coursera.org/learn/google-working-effectively-with-stakeholders",
    "resource_url": "https://www.coursera.org/learn/google-working-effectively-with-stakeholders",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -915,20 +915,20 @@
    "id": "Q063",
    "dimension": "mindsets",
    "subtopic": "FuturesThinking",
-   "stem": "You manage information security at a university health system that holds patient records with a 15-year confidentiality requirement. New research suggests the Pinnacle architecture could break RSA-2048 encryption with fewer than 100,000 physical qubits. What represents a \"Futures Thinking\" response?",
+   "stem": "You manage information security at a university health system. It holds patient records that must stay confidential for 15 years. New research suggests the Pinnacle architecture could break RSA-2048 encryption with fewer than 100,000 physical qubits. What represents a \"Futures Thinking\" response?",
    "options": {
     "A": "Double the length of current RSA keys, assuming that doubles protection against quantum attacks.",
-    "B": "Prepare for several possible futures. Take stock of the encryption in use, and pilot post-quantum cryptography (PQC) now.",
+    "B": "Prepare for multiple plausible future scenarios. Conduct a cryptographic inventory, and pilot Post-Quantum Cryptography (PQC) today.",
     "C": "Focus on robustness by building a rigid defense for today's conditions only.",
     "D": "Wait until hardware makers reach 100,000 qubits in experiments."
    },
    "answer": "B",
-   "explanation": "In futures thinking, imagining several possible futures is key. Coursera: Post-Quantum Cryptography Foundations. See: https://www.coursera.org/learn/post-quantum-cryptography-foundations",
+   "explanation": "In futures thinking, you picture several ways the future could go. Course: Post-Quantum Cryptography Foundations (Coursera). See: https://www.coursera.org/learn/post-quantum-cryptography-foundations",
    "resource_url": "https://www.coursera.org/learn/post-quantum-cryptography-foundations",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "6c43e2f3377a41c1",
-   "variant_sha": "ee104107b8c2557a"
+   "variant_sha": "24b780677274af90"
   },
   {
    "id": "Q088",
@@ -1032,7 +1032,7 @@
    "stem": "You lead customer programs at a university spin-out that sells a \"smart classroom hub\" to schools on subscription and treats the device as its main source of value. To adopt a \"Product-Service Thinking\" mindset and reduce churn, what change is necessary?",
    "options": {
     "A": "Focus only on hardware specs and chip speed to stand out.",
-    "B": "Combine the product, its data, and human contact into one experience across the whole lifecycle.",
+    "B": "Integrate the product, data streams, and human interaction into a unified experience across the full lifecycle.",
     "C": "Treat the service as an afterthought to making the product.",
     "D": "Move customer support to automated help only, to protect internal efficiency."
    },
@@ -1042,7 +1042,7 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "d2c177a60c039866",
-   "variant_sha": "c0da33a120fddae9"
+   "variant_sha": "faf2c99d774a22d5"
   },
   {
    "id": "Q090",
@@ -1094,7 +1094,7 @@
     "D": "Watching front-line staff during real shifts to note hidden friction points, while asking about the limits they work under."
    },
    "answer": "D",
-   "explanation": "Be open to starting from the very beginning, without jumping to solutions. Coursera: Human-Centered Design: An Introduction. See: https://www.coursera.org/learn/human-computer-interaction",
+   "explanation": "Be open to starting from the very beginning. Don't jump to solutions. Course: Human-Centered Design (Coursera). See: https://www.coursera.org/learn/human-computer-interaction",
    "resource_url": "https://www.coursera.org/learn/human-computer-interaction",
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
@@ -1189,7 +1189,7 @@
     "D": "It detects the emotional tone of text."
    },
    "answer": "D",
-   "explanation": "For example, it can sort customer feedback into positive, negative, or neutral. Coursera: Natural Language Processing Specialization. See: https://www.coursera.org/specializations/natural-language-processing",
+   "explanation": "For example, it can tell if customer comments are positive, negative, or neutral. Course: Natural Language Processing (Coursera). See: https://www.coursera.org/specializations/natural-language-processing",
    "resource_url": "https://www.coursera.org/specializations/natural-language-processing",
    "source": "variant-leadin",
    "review_status": "unreviewed",
@@ -1322,7 +1322,7 @@
     "D": "As a partner that boosts human creativity and handles complexity, guided by human judgment."
    },
    "answer": "D",
-   "explanation": "Co-intelligence means AI as a collaborator. Coursera: Generative AI for Everyone. See: https://www.coursera.org/learn/generative-ai-for-everyone",
+   "explanation": "Co-intelligence means you work with AI as a partner. Course: Generative AI for Everyone (Coursera). See: https://www.coursera.org/learn/generative-ai-for-everyone",
    "resource_url": "https://www.coursera.org/learn/generative-ai-for-everyone",
    "source": "variant-leadin",
    "review_status": "unreviewed",
@@ -1360,7 +1360,7 @@
     "D": "Detecting pneumonia on chest X-rays and tumors on MRI scans."
    },
    "answer": "D",
-   "explanation": "Coursera AI for Medicine Specialization. See: https://www.coursera.org/specializations/ai-for-medicine",
+   "explanation": "Learn how AI is used in medicine. Course: AI for Medicine (Coursera). See: https://www.coursera.org/specializations/ai-for-medicine",
    "resource_url": "https://www.coursera.org/specializations/ai-for-medicine",
    "source": "variant-leadin",
    "review_status": "unreviewed",
@@ -1451,7 +1451,7 @@
    "options": {
     "A": "Have the team build forecasting tools that set fixed skill targets for years ahead across local universities.",
     "B": "Have the team roll out credit-transfer networks that link past job training across city colleges.",
-    "C": "Have the team design automated skill exchanges that approve short courses based on what employers need right now.",
+    "C": "Have the team design an online system that matches short courses to the skills employers need right now.",
     "D": "Have the team launch funding rules that reward public training centers for enrolling mid-career learners."
    },
    "answer": "C",
@@ -1460,7 +1460,7 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "0beddd509a85288e",
-   "variant_sha": "0f6f638416d67d85"
+   "variant_sha": "f98bbf5d42ff4bd6"
   },
   {
    "id": "Q025",
@@ -1564,7 +1564,7 @@
    "stem": "You run a university admissions office. Your staff propose fixing a single bottleneck in how applications are reviewed. What would a systems thinker add to this approach?",
    "options": {
     "A": "Automate the bottleneck step using AI.",
-    "B": "Redesign interactions and dependencies across the whole ecosystem, to avoid side effects nobody intended.",
+    "B": "Redesign interactions and interdependencies across the full ecosystem to avoid unintended consequences.",
     "C": "Hire more staff at the bottleneck.",
     "D": "Fix the bottleneck quickly and move on to the next issue."
    },
@@ -1574,7 +1574,7 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "65136e880a8bcd2e",
-   "variant_sha": "fb12790684fad564"
+   "variant_sha": "965c745ecd9dff84"
   },
   {
    "id": "Q057",
@@ -1583,7 +1583,7 @@
    "stem": "You direct a research center at a university. Your university is planning a platform for research partners, and you are briefing your faculty. Platform and ecosystem design: what sets a platform business apart from a traditional software product company?",
    "options": {
     "A": "A platform is a more advanced software product with more features.",
-    "B": "Platforms coordinate many-sided ecosystems and create value together with all participants.",
+    "B": "Platforms coordinate multi-sided ecosystems and create value together with all participants.",
     "C": "Platforms focus on internal efficiency, while products focus on outside users.",
     "D": "Platform companies don't build their own software."
    },
@@ -1593,7 +1593,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "772d3ca0eebec567",
-   "variant_sha": "9bc8b47693596404"
+   "variant_sha": "51a99be8630033c4"
   },
   {
    "id": "Q052",
@@ -1607,7 +1607,7 @@
     "D": "Data analytics mainly confirms past decisions."
    },
    "answer": "A",
-   "explanation": "See Google's Data Analytics certificate on Coursera. See: https://www.coursera.org/professional-certificates/google-data-analytics",
+   "explanation": "Learn how to work with data. Course: Google Data Analytics (Coursera). See: https://www.coursera.org/professional-certificates/google-data-analytics",
    "resource_url": "https://www.coursera.org/professional-certificates/google-data-analytics",
    "source": "variant-leadin",
    "review_status": "unreviewed",
@@ -1639,18 +1639,18 @@
    "subtopic": "People&TeamManagement",
    "stem": "You direct a research center at a university. You are planning leadership training for new lab leads with your faculty. Leading service teams: what sets an expert leader apart from a beginner manager?",
    "options": {
-    "A": "Leaders develop people, help them work together, and build the conditions for team independence and growth.",
+    "A": "Leaders develop people, help them work together, and build the conditions for team autonomy and growth.",
     "B": "Managing is mainly about assigning tasks and tracking workload.",
     "C": "Good managers check every piece of work closely to ensure quality.",
     "D": "Managing a team is separate from service innovation strategy."
    },
    "answer": "A",
-   "explanation": "Coursera specialization: Leading People and Teams. See: https://www.coursera.org/specializations/leading-teams",
+   "explanation": "Course: Leading People and Teams (Coursera). See: https://www.coursera.org/specializations/leading-teams",
    "resource_url": "https://www.coursera.org/specializations/leading-teams",
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "6805e86373c48d40",
-   "variant_sha": "b5417ee2aff5d1cb"
+   "variant_sha": "0344b8f91affb680"
   },
   {
    "id": "Q050",
@@ -1713,7 +1713,7 @@
    "id": "Q056",
    "dimension": "practices",
    "subtopic": "Experimentation",
-   "stem": "You direct admissions outreach at a university. Your team ran one successful A/B test on an email to prospective students and is ready to use the winner for everyone. What does an expert know that this team may be missing?",
+   "stem": "You direct a university's online learning program. Your team ran one successful A/B test on the course sign-up page and is ready to use the winner for every program. What does an expert know that this team may be missing?",
    "options": {
     "A": "Ongoing experiments lower risk and improve results. They need constant iteration, not one test and then scale.",
     "B": "Scaling fast is always the priority after any good test result.",
@@ -1726,13 +1726,13 @@
    "source": "variant-sector-stage",
    "review_status": "unreviewed",
    "qhash": "4a4a0e2fc7e693d3",
-   "variant_sha": "2623e756b5a2e54c"
+   "variant_sha": "ea67099b012d56cf"
   },
   {
    "id": "Q033",
    "dimension": "cultures",
    "subtopic": "Spanish_ElSistema1",
-   "stem": "You direct a research center at a university. You are preparing a case on music and social change for your faculty. Which group's official mission is to teach music through orchestras and choirs? It uses them to build community and help people grow. Its aim is to rescue children and young people at risk.",
+   "stem": "You direct a research center at a university. You are preparing a case on music and social change for your faculty. Which group has this official mission? \"To systematize music instruction and collective practice through symphony orchestras and choruses as instruments of social organization and humanistic development, aimed at rescuing vulnerable children and youth.\"",
    "options": {
     "A": "El Sistema",
     "B": "Suzuki Association",
@@ -1745,7 +1745,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "82e98056da8fbf65",
-   "variant_sha": "875ea4b115d40e6e"
+   "variant_sha": "e0b9bb9ac9d09370"
   },
   {
    "id": "Q039",
@@ -1759,7 +1759,7 @@
     "D": "More reliance on wholesale middlemen for all retail buying."
    },
    "answer": "A",
-   "explanation": "Shopping becomes entertainment. Coursera: Social Media Marketing. See: https://www.coursera.org/learn/socialmediamarketing",
+   "explanation": "Shopping turns into a form of fun. Course: Social Media Marketing (Coursera). See: https://www.coursera.org/learn/socialmediamarketing",
    "resource_url": "https://www.coursera.org/learn/socialmediamarketing",
    "source": "variant-leadin",
    "review_status": "unreviewed",
@@ -1770,7 +1770,7 @@
    "id": "Q031",
    "dimension": "cultures",
    "subtopic": "Japan",
-   "stem": "You direct a research center at a university. You are looking for Japanese research funding for your faculty. Kazu Shimada became an ISSIP Ambassador in 2024. Which group is Japan's largest funder of science and technology? It has funded some service innovation projects.",
+   "stem": "You direct a research center at a university. You are looking for Japanese research support for your faculty. Kazu Shimada became an ISSIP Ambassador in 2024. Which group is Japan's largest funder of science and technology? It has supported some service innovation projects.",
    "options": {
     "A": "JST (Japan Science and Technology)",
     "B": "T-Tech (Tokyo Tech)",
@@ -1783,7 +1783,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "4acfb5627c0a0bd0",
-   "variant_sha": "e779a47a9d2cd843"
+   "variant_sha": "012ac3b292f75a67"
   },
   {
    "id": "Q030",
@@ -1812,7 +1812,7 @@
    "options": {
     "A": "YOLA",
     "B": "El Sistema",
-    "C": "Orquesta Cateura",
+    "C": "Orchestra Cateura",
     "D": "Big Noise"
    },
    "answer": "B",
@@ -1821,7 +1821,7 @@
    "source": "variant-leadin",
    "review_status": "unreviewed",
    "qhash": "0a42076f1ee33b2a",
-   "variant_sha": "785a4ad07890bc22"
+   "variant_sha": "45f98db240dcf73f"
   },
   {
    "id": "Q036",
@@ -1854,7 +1854,7 @@
     "D": "Set up a shared digital workspace right away to record all early messages and expectations openly."
    },
    "answer": "A",
-   "explanation": "Cultural sensitivity: doing business with confidence means building relationships informally before formally. Coursera: Intercultural Management. See: https://www.coursera.org/learn/intercultural",
+   "explanation": "Build trust in an informal way first. Do formal business after that. Course: Intercultural Management (Coursera). See: https://www.coursera.org/learn/intercultural",
    "resource_url": "https://www.coursera.org/learn/intercultural",
    "source": "variant-region+leadin",
    "review_status": "unreviewed",
