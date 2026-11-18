@@ -3,19 +3,25 @@
  "persona": "industry",
  "career_stage": "mid",
  "region": "africa",
- "version": "draft-2",
- "content_sha": "6a50934e65f4d1c1ee753e1b06879d631bff6670fb803ab62fb46dc3ede243ab",
+ "version": "draft-2.1",
+ "content_sha": "22c2df110a7d877c9ff61acb05c853ed08c330e0ffd17bd771d572cdc38ef326",
  "generated": {
   "exporter": "make_branches.py (Ittehad, 2026-10-27) over site-export/2",
   "bank_sha": "eb08b66c980411e42cc8530f47467d2a9727a69b3989ac89a4f014656ef6897e",
-  "key_sha": "dfd12834e8ead05da2456e10ba8c2b075521064a88ca9f82237c47124876777b",
+  "key_sha": "126b48708262e84ff1de1aa71950f63620d67c5e817523ad35c15f8e69cdaa09",
   "key_inputs": {
    "bank_sha": "eb08b66c980411e42cc8530f47467d2a9727a69b3989ac89a4f014656ef6897e",
    "exporter": "site-export/2",
    "seed": 0
   },
   "variants_used": 100,
-  "note": "Draft for ISSIP review. Every question is personalized: a sector/stage version, or a workplace lead-in for this sector and stage before the plain-language question, plus regional versions where the answer holds. All at grade 12 or below, drafted with Claude; none is SME-approved yet (R-08/R-09). Answer letters and question IDs are unchanged from beta-2."
+  "note": "Draft for ISSIP review. Every question is personalized: a sector/stage version, or a workplace lead-in for this sector and stage before the plain-language question, plus regional versions where the answer holds. All at grade 12 or below, drafted with Claude; none is SME-approved yet (R-08/R-09). Answer letters and question IDs are unchanged from beta-2, except Q023: the key moved from C to A (the Sponsor's ruling on the reviewer call of 2026-11-04, as recorded by the team and stated in the reviewer email of 2026-11-05) and its hint is the Sponsor's corrected text (Jim Spohrer's email of 2026-10-31, item 3, his words verbatim).",
+  "key_corrections": {
+   "Q023": {
+    "from": "C",
+    "to": "A"
+   }
+  }
  },
  "questions": [
   {
@@ -409,8 +415,8 @@
     "C": "Using predictive analytics mainly to maximize investment returns by forecasting stock and currency moves.",
     "D": "Running very efficient banks by streamlining branch networks and transaction processing at low cost."
    },
-   "answer": "C",
-   "explanation": "Improving investment returns is key. More on Coursera. See: https://www.coursera.org/learn/fintech-transformation-financial-services",
+   "answer": "A",
+   "explanation": "Novices often limit their view to physical banking infrastructure or currency, whereas experts understand finance as a complex system of trust and liquidity that enables broader economic activity.",
    "resource_url": "https://www.coursera.org/learn/fintech-transformation-financial-services",
    "source": "variant-leadin",
    "review_status": "unreviewed",

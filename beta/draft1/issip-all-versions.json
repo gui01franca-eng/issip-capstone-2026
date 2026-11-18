@@ -4702,7 +4702,7 @@
   "id": "Q023",
   "dimension": "systems",
   "skill": "Unchanged in every set",
-  "answer": "C",
+  "answer": "A",
   "variants": [
    {
     "key": "plain",
@@ -4911,7 +4911,7 @@
     "C": "Applying predictive analytics primarily to maximize investment returns through accurate forecasting of stock and currency movements.",
     "D": "Designing highly efficient banking operations by optimizing branch networks and transaction processing while minimizing operating costs."
    },
-   "hint": "Improving investment returns is key.",
+   "hint": "Novices often limit their view to physical banking infrastructure or currency, whereas experts understand finance as a complex system of trust and liquidity that enables broader economic activity.",
    "grade": 17.62
   },
   "plain": {
@@ -4922,11 +4922,11 @@
     "C": "Using predictive analytics mainly to maximize investment returns by forecasting stock and currency moves.",
     "D": "Running very efficient banks by streamlining branch networks and transaction processing at low cost."
    },
-   "hint": "Improving investment returns is key. More on Coursera. See: https://www.coursera.org/learn/fintech-transformation-financial-services",
+   "hint": "Novices often limit their view to physical banking infrastructure or currency, whereas experts understand finance as a complex system of trust and liquidity that enables broader economic activity.",
    "stemRewritten": true,
    "grade": 11.76
   },
-  "flag": "ISSIP's key says C, and the hint supports C, but option A reads as the expert answer. Please confirm the key with ISSIP. \"Socio-technical systems\" is written as \"systems of people and technology\"."
+  "flag": "\"Socio-technical systems\" is written as \"systems of people and technology\"."
  },
  {
   "id": "Q024",

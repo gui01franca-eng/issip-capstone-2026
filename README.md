@@ -1,6 +1,6 @@
 # sponsor-content — this repository only
 
-The 54 branch files for the candidate site (`beta/site/data/branches/*.json`), version draft-2. Every
+The 54 branch files for the candidate site (`beta/site/data/branches/*.json`), version draft-2.1. Every
 stem is rewritten, but they carry ISSIP's 100 certification questions and the answer key, and the files in
 `beta/draft1/` carry ISSIP's original wording; so they live on this branch of
 `gui01franca-eng/issip-capstone-2026` only and are never pushed to the team repository.
@@ -16,9 +16,9 @@ To regenerate them instead: regenerate beta-2 with the commands in `beta/README.
 `input.csv`, ISSIP Slack), then run `beta/draft1/make_branches.py` over the beta-2 files with
 `beta/draft1/issip-all-versions.json` from this branch (steps in `beta/draft1/README.md` on `master`).
 
-Version draft-2, built 2026-10-28 by Ittehad (`beta/draft1/make_branches.py`, on `master` once pull request #1 is merged) over the beta-2 export of
-2026-10-06 from the Sponsor's input.csv (sha256 eb08b66c980411e4…). Question IDs, order, answer letters and `key_sha`
-are unchanged from beta-2. Every question is a plain-language rewrite at grade 12 or below, personalized by sector ×
+Version draft-2.1: draft-2 as built 2026-10-28 by Ittehad (`beta/draft1/make_branches.py`, on `master` once pull request #1 is merged) over the beta-2 export of
+2026-10-06 from the Sponsor's input.csv (sha256 eb08b66c980411e4…), plus the Q023 correction below. Question IDs and order are unchanged from beta-2, and so are the
+answer letters and `key_sha`, except Q023: its key moved from C to A (the Sponsor's ruling on the reviewer call of 2026-11-04) and its hint is Jim Spohrer's corrected text (his email of 2026-10-31, item 3). Every question is a plain-language rewrite at grade 12 or below, personalized by sector ×
 career stage (and by region for the cultures questions where the answer holds). All of it is unreviewed until the
 reviewers sign off (R-08/R-09).
 
@@ -35,13 +35,15 @@ rebuilt with 291 changed versions (277 rewritten, 14 withdrawn) and 12 plainer h
 `beta/draft1/re-review-2026-11-13.xlsx` (sheets "Changed versions" and "Changed hints", with a decision column for the
 re-review) and in `issip-provenance.jsonl` on pull request #1. Checks on the rebuilt files: 5,400/5,400 questions,
 25% per answer letter, correct-option text identical in all 54 sets, questions 0/5,400 and hints 0/100 above grade 12.
-Q023 is unchanged until Jim confirms the corrected key and hint.
+The figures above are those of the 2026-11-13 rebuild. Q023 now carries the correction: its key is A (the Sponsor's ruling on the reviewer call of 2026-11-04) and its hint is
+Jim Spohrer's corrected text (his email of 2026-10-31, item 3), version draft-2.1; each file now has 26 A, 25 B, 24 C and 25 D instead of 25 of each,
+and the hint is Jim's own words, not simplified.
 
 In `issip-all-versions.csv`, `review_status` now reads `changed - needs re-review` (277 rows), `withdrawn - not served`
 (14 rows) or, as before, `draft - not reviewed`; the reason is added to `note_for_reviewers`. `issip-variant-review.html`
 still holds the Nov 3 data; the re-review uses the xlsx.
 
 Previous version: beta-2, exported 2026-10-06 from the Sponsor's input.csv (sha256 eb08b66c980411e4…).
-Each file records `generated.key_sha` (answer-key digest, dfd12834e8ea… for this export): the key comes
+Each file records `generated.key_sha` (answer-key digest, dfd12834e8ea… for this export; 126b48708262… in draft-2.1, the same key with Q023 moved to A, recorded in `generated.key_corrections`): the key comes
 from the bank hash, the exporter version and the seed only, never from labels.csv, and the exporter
 refuses to change it under an unchanged version.
