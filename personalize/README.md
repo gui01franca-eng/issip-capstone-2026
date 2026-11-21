@@ -28,21 +28,21 @@ The Sponsor supplies a 100-question multiple-choice bank (key/value CSV). This p
 
 ## Quick start
 
-All commands run from `09 Repo` with the project venv:
+All commands run from the repository root:
 
 ```
-"09 Repo\.venv\Scripts\python.exe" -m personalize inspect --bank <bank.csv>
-"...\python.exe" -m personalize label --bank <bank.csv> --out labels.csv
-"...\python.exe" -m personalize build --bank <bank.csv> --labels labels.csv --all --out out/
-"...\python.exe" -m personalize check --bank <bank.csv> --labels labels.csv --sets out/ --out checks/
-"...\python.exe" -m personalize review-batches --bank <bank.csv> --labels labels.csv --variants variants/ --out review/
-"...\python.exe" -m personalize kpi --labels labels.csv --variants variants/ --review-log review/log.csv
-"...\python.exe" -m personalize import-review-page --page issip-variant-review.html --variants draft2-variants/ --bank <bank.csv> --branches <served branch files>
-"...\python.exe" -m personalize convert-review-export --export decisions.csv --variants draft2-variants/ --out review/log.csv [--strict] [--not-before <date of the page build>]
-"...\python.exe" -m personalize kpi --labels labels.csv --variants draft2-variants/ --review-log review/log.csv --draft2-keys
+python -m personalize inspect --bank <bank.csv>
+python -m personalize label --bank <bank.csv> --out labels.csv
+python -m personalize build --bank <bank.csv> --labels labels.csv --all --out out/
+python -m personalize check --bank <bank.csv> --labels labels.csv --sets out/ --out checks/
+python -m personalize review-batches --bank <bank.csv> --labels labels.csv --variants variants/ --out review/
+python -m personalize kpi --labels labels.csv --variants variants/ --review-log review/log.csv
+python -m personalize import-review-page --page issip-variant-review.html --variants draft2-variants/ --bank <bank.csv> --branches <served branch files>
+python -m personalize convert-review-export --export decisions.csv --variants draft2-variants/ --out review/log.csv [--strict] [--not-before <date of the page build>]
+python -m personalize kpi --labels labels.csv --variants draft2-variants/ --review-log review/log.csv --draft2-keys
 ```
 
-With no `--variants`, `build` still produces all 18 (persona x region) sets — every
+With no `--variants`, `build` still produces all 54 (persona x career stage x region) sets — every
 question falls back to its original bank content, so the deterministic techniques
 (shuffle, dimension ordering, resource matching) are fully exercised even with zero
 LLM spend.
@@ -70,6 +70,8 @@ LLM spend.
 | R-19 (opens in spreadsheet software) | `export.write_csv` (UTF-8 BOM, CRLF) | manual (Excel open test) |
 | R-20 (determinism) | `techniques.seed_int`, `random.Random(seed)` everywhere | `checks.py` R-20 (rebuilds twice in memory) |
 | R-21 (6 regional variants for Cultures) | `variants.py` axis="region", `regions.json` | `review.kpi` regional coverage |
+
+The generator's own check (`python -m personalize check`) still uses the Statement of Work's reading limit, grade 10 (R-13 above). The delivered sets are checked at grade 12 by `beta/check_site_branches.py`.
 
 ## Live-generation steps (the Treasurer's rules)
 
@@ -130,9 +132,9 @@ A question whose variant fails either gate falls back to its **original** bank c
 
 ## The review page (draft-2) path
 
-The team's review page (`issip-variant-review.html`, draft-2) lets reviewers decide 960 items
-(441 sector-stage versions, 459 workplace lead-ins, 50 plain-language rewrites, 10 regional
-versions; 1,041 on the 2026-11-03 build, see "Composite items" below) and exports a CSV with this package's `LOG_COLUMNS` but the page's own values: the
+The team's review page (`issip-variant-review.html`, draft-2) lets reviewers decide 1,041 items
+(441 sector-stage versions, 450 workplace lead-ins, 50 plain-language rewrites, 10 regional
+versions, 90 composites; see "Composite items" below) and exports a CSV with this package's `LOG_COLUMNS` but the page's own values: the
 share number as `batch_id`, a 16-hex item sha, hyphenated keys, `yes`/`no` flags, an empty
 `provenance_id`. Two commands check those decisions against the exact text a candidate is served
 and write them as a repo log:
@@ -273,8 +275,8 @@ decisions on two items) does not apply: a reviewer who decided the composite car
 record, and the row is its own, not merged into the regional or the lead-in record. Neither blocks
 the other: a rejected regional version does not block the composites that join it, as a rejected
 plain rewrite blocks the lead-in records (a decision for Gui, written out as rule R9 in
-`review.py`). `--branches` then binds each served composite instance to its composite record (90 of
-90 on the real page); only a lead-in x region combination with no composite record is listed as
+`review.py`). `--branches` then binds each served composite instance to its composite record (81 of
+81 on the real page of draft-2.1); only a lead-in x region combination with no composite record is listed as
 unbound. Import a new page into a fresh `--variants` directory: the record files of items an
 earlier page had and the new one dropped (Q032's nine lead-ins) are left in place and reported as
 orphans.
@@ -289,7 +291,7 @@ reviewed staged text; without staged records nothing changes (Amendment A: caree
 changes delivered content still holds for every directory the generator filled). The rules
 (R1-R8) are written out above the importer in `review.py`. Limits: a Cultures question is still
 delivered on the region axis only, so `build` delivers a regional version's text alone where the
-survey site serves lead-in + regional text (the 90 composite instances stay unbound), and the
+survey site serves lead-in + regional text (`build` has no code for composite records; the 81 served composite instances are bound to the page's 90 composite records only by `import-review-page --branches`), and the
 lead-ins of the other Cultures questions are not delivered by `build`. The page's reviewer names
 are not reconciled: one person exported under two spellings is two reviewers.
 

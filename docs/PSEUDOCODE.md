@@ -6,7 +6,7 @@
 
 # Pseudocode — `personalize`
 
-Module-by-module pseudocode derived from `SPEC-personalize.md`. Written so a student can
+Module-by-module pseudocode derived from `docs/SPEC.md`. Written so a student can
 re-implement the system from this document alone, without reading the generated code. See
 `docs/BLOCK-DIAGRAM.md` for the system-level picture; this file is the function-level detail.
 

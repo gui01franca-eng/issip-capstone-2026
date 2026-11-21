@@ -1,7 +1,7 @@
 # Personalized question set, draft-2 (2026-10-28; review items updated 2026-11-03; ISSIP review fixes applied 2026-11-13; Q023 corrected 2026-11-20 as draft-2.1)
 
 Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude-opus-5-5, drafted in conversation, no API calls, $0.
-**Status: draft. Nothing here is SME-approved yet (R-08, R-09).** Every question carries `review_status: "unreviewed"`.
+**Status: draft (R-08, R-09).** Five ISSIP reviewers decided on all 1,041 items (the counts are under "ISSIP review fixes"). Afterwards 277 versions were rewritten and 14 withdrawn; no second-review decision is recorded for the 277 (in `re-review-2026-11-13.xlsx` on `sponsor-content` the decision column is empty for those 277 rows; the 14 withdrawn rows read "n/a (withdrawn)"). Every question in the 54 files still carries `review_status: "unreviewed"`.
 
 ## What changed from beta-2
 - All 100 questions have a plain-language rewrite at US grade 12 or below (R-13). Meaning, names and answer letters are unchanged.
@@ -9,9 +9,9 @@ Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude
   - The 49 workplace-scenario questions have 9 rewritten versions each (441).
   - The other 51 (the 45 fact questions, Q032 and Q035–Q039) have 9 workplace lead-ins each (459). A lead-in is a role and task for that sector and stage, placed before the plain-language question. Options, answer and hint are unchanged (`leadins.py`, prompt record #leadin).
   - Q030, Q031, Q033 and Q034 are among them: besides the corrections Jim approved on 2026-10-31 (spellings in Q030 and Q034, the paraphrased mission in Q033, Q031 simplified), they now carry sector and stage lead-ins, which Jim has not seen yet.
-  - In regional sets, Q032, Q037 and Q038 serve the lead-in in front of the region's version: 90 served versions (Q032 ×54, Q037 ×18, Q038 ×18), each its own review item, CSV row and provenance record. Q032's nine lead-ins over the plain question are never served, so they are not review items.
+  - In regional sets, Q032, Q037 and Q038 serve the lead-in in front of the region's version: 81 served versions (Q032 in 54 files, Q037 in the 9 Africa files, Q038 in 18 files), each its own review item, CSV row and provenance record. Q032's nine lead-ins over the plain question are never served, so they are not review items.
 - Q032 has 6 regional versions. Q035–Q039 have a regional version only where a well-known local example keeps the answer true (R-21, ISSIP ruling of 2026-10-08), which gives 10 regional versions in total.
-- Every hint has a Coursera link. ISSIP's 37 links (in 33 questions) are kept, and 69 questions gained a Coursera link.
+- 99 of the 100 hints have a link (the corrected hint of Q023 has none). ISSIP's 37 links (in 33 questions) are kept, and 68 questions gained a Coursera link.
 - Sector-specific wrong options appear in Q009, Q010, Q064, Q067 and Q090. The correct option has the same wording in all 54 branches (R-11). In Q022 and Q064 the correct option was made sector-neutral on 2026-10-28, and the sector detail stays in the question and the wrong options.
 
 ## Files
@@ -22,9 +22,9 @@ In this folder, on `master` (no ISSIP text):
 | `make_branches.py` | Builds the 54 draft-2 branch files from the beta-2 files and `issip-all-versions.json` (see below). |
 | `leadins.py` | The sector × career-stage lead-ins: 9 role sentences and 153 task sentences. |
 | `review-template.html` | The review page without its data. |
-| `issip-provenance.jsonl` | R-10: one record for each of the 1,041 review items (variant hash, date, prompt anchor, operator). No question text. |
+| `issip-provenance.jsonl` | R-10: 1,344 records, 1,041 for the review items and 303 for the changes of 2026-11-13 (date, prompt anchor, operator, and a variant hash for each version). No question text. |
 | `issip-prompt-record.md` | The requests and rules for each step, which the provenance records point to. |
-| `check-report.md` | Output of `beta/check_site_branches.py` (master at ccd7e05) on the draft-2 files. |
+| `check-report.md` | Output of `beta/check_site_branches.py` (master at ccd7e05) on the draft-2 files, not draft-2.1. On the draft-2.1 files the same script gives R-06 max 26%, min 26% (A 26, B 25, C 24, D 25 in `academia_early_africa`); its other lines are the same apart from the version label, the branch folder and the file sizes. |
 
 On the `sponsor-content` branch only (they carry ISSIP's questions; `beta/.gitignore` keeps them off master):
 
@@ -49,7 +49,7 @@ Five ISSIP reviewers returned decisions on all 1,041 items (2026-11-05 to 11-09)
 - R-11: 0 answer-letter mismatches; the correct option has the same text in all 54 branches. The 180 option-text differences are sector-specific wrong options in Q009, Q010, Q064, Q067 and Q090.
 - R-05: persona or stage pairs differ in all 100 stems; region-only pairs differ only in Q032, Q037 and Q038, the cultures questions with regional versions (the rule ISSIP accepted on 2026-10-08).
 - R-13: 0 of 5,400 questions above grade 12.0 (stem and each option scored as its own sentence); branch means 9.50 to 9.97, highest 11.99.
-- Not blocking: the correct option is the longest one in 79 of the 100 questions (67 in ISSIP's bank). The review page tells reviewers to watch for it.
+- Not blocking: the correct option is the longest one in 79 or 80 of the 100 questions per file (80 or 81 on the draft-2.1 files; 67 in ISSIP's bank). The review page tells reviewers to watch for it.
 
 ## Rebuild the 54 files
 `make_branches.py` turns the **beta-2** files into draft-2, the state before the Q023 correction. Its inputs are the beta-2 files (`sponsor-content` at 823ab3f) and the draft-2 versions file (`sponsor-content` at 9e7e883), not the files now on `sponsor-content`; given draft-2 files it stops with a message.
@@ -61,4 +61,4 @@ Five ISSIP reviewers returned decisions on all 1,041 items (2026-11-05 to 11-09)
 The 54 files it writes are byte-identical to the ones on `sponsor-content` at 9e7e883, on Windows too (UTF-8, LF). The files now on `sponsor-content` are draft-2.1: those 54 files with the Q023 correction applied on top (key A, Jim Spohrer's hint). The script does not rebuild draft-2.1: given the current versions file it stops with an assertion on Q023, because the beta-2 files still carry key C. Then check them with `node tools/validate-branches.mjs` from `beta/site` and `beta/check_site_branches.py`.
 
 ## The review page
-The live page for the four reviewers, where decisions are saved for the team: https://claude.ai/artifact/WVkoSMmrR9kR8gJziPQSVk. Each reviewer needs a Claude account and an invitation from Ittehad. Without one, open `issip-variant-review.html` from `sponsor-content` in a browser: decisions then stay in that browser, and "Download all decisions (CSV)" gives the file the review-page converter on master reads.
+Open `issip-variant-review.html` from `sponsor-content` in a browser: decisions then stay in that browser, and "Download all decisions (CSV)" gives the file that `python -m personalize convert-review-export` reads.

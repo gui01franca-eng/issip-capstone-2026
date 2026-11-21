@@ -23,10 +23,10 @@ AI-assisted: built and tested with Claude at Guilherme Franca's direction. See `
 
 They carry the Sponsor's questions and answer key, so they are not on `master`. Two ways:
 
-**Draft-2.** Once pull request #2 is merged, `sponsor-content` holds draft-2, the personalized set, not beta-2. Fetching (A) then gives draft-2; regenerating (B) gives beta-2, and `beta/draft1/make_branches.py` turns beta-2 into draft-2 (see `beta/draft1/README.md`).
+**Draft-2.1.** `sponsor-content` holds draft-2.1, the personalized set, not beta-2. Fetching (A) gives draft-2.1; regenerating (B) gives beta-2, and `beta/draft1/make_branches.py` turns beta-2 into draft-2 (see `beta/draft1/README.md`).
 
 **A. Fetch them (collaborators of `gui01franca-eng/issip-capstone-2026` only).** The branch
-`sponsor-content` of that repository holds the 54 files and a short README. From `09 Repo`:
+`sponsor-content` of that repository holds the 54 files and a short README. From the repository root:
 
 ```
 git fetch origin sponsor-content
@@ -37,7 +37,7 @@ They land ignored by `.gitignore`, so they cannot be committed or pushed by acci
 (`git checkout -- …` would stage them; `git restore --worktree` leaves them untracked and ignored.)
 
 **B. Regenerate them (about 30 seconds).** Download `input.csv` from the ISSIP Slack channel
-`#2026-psu` (posted 2026-09-04), then from `09 Repo` with Python 3.12 or later (standard library only):
+`#2026-psu` (posted 2026-09-04), then from the repository root with Python 3.12 or later (standard library only):
 
 ```
 python -m personalize label --bank <path>\input.csv --out beta\gen\labels.csv
@@ -59,7 +59,7 @@ Then check and run the site:
 
 ```
 cd beta\site
-node tools\validate-branches.mjs        (Node 18+; expect 54 of 54, 0 errors, 54 warnings for Q069)
+node tools\validate-branches.mjs        (Node 18+; expect 54 of 54 and 0 errors: no warnings on the draft-2.1 files from (A), 54 warnings for Q069 on the beta-2 files from (B))
 python -m http.server 8765              then open http://localhost:8765
 ```
 
@@ -68,5 +68,6 @@ Demo logins are printed on the sign-in page. Nothing calls an AI model; nothing 
 ## Re-run the checks
 
 ```
+$env:PYTHONUTF8 = "1"      (Windows PowerShell; without it the script exits 1 with UnicodeEncodeError when its output is piped or redirected)
 python beta\check_site_branches.py beta\site\data\branches <path>\input.csv
 ```

@@ -19,7 +19,7 @@ issip-study-site/
 ├── js/backend-demo.js         Demo adapter: stores everything in this browser only
 ├── js/countries.js            Country list for the sign-up form
 ├── data/branches/             ← PUT THE 54 BRANCH FILES HERE
-│   └── industry_mid_south-asia.json   Sample: 10 placeholder questions
+│   └── (the branch files are not on master: see `../README.md`)
 ├── firebase/firestore.rules   ← Security rules (who can read/write what)
 ├── firebase.json              For the Firebase CLI (rules + optional Firebase Hosting)
 └── tools/validate-branches.mjs  Checks the branch files before you publish
@@ -81,7 +81,7 @@ Firebase's free Spark plan covers Authentication and roughly 50,000 document rea
    - persona: `industry`, `academia`, `government`
    - career_stage: `early`, `mid`, `late`
    - region: `east-asia`, `south-asia`, `middle-east`, `africa`, `south-america`, `western`
-2. Follow the schema in the sample file. Each question needs `id`, `dimension`, `stem`, `options` A–D, `answer` and `explanation`. The `branch_id` inside the file must match the file name.
+2. Follow the schema that `tools/validate-branches.mjs` checks. Each question needs `id`, `dimension`, `stem`, `options` A–D, `answer` and `explanation`. The `branch_id` inside the file must match the file name.
 3. Save the files as UTF-8. Write math as Unicode (λ, μ, ≤, ∑, √, x²). LaTeX is not rendered.
 4. Raise `version` whenever you change a file. Unfinished attempts on an older version can't be resumed; the candidate is asked to start a new one. Past results on an older version show only their stored score.
 5. Run `node tools/validate-branches.mjs` (Node 18+). Add `--partial` while files are still being generated.
@@ -102,7 +102,7 @@ Don't change an option's `value` unless you also rename the branch files **and**
 
 ## Opening it on your computer
 
-**Just want to try it?** Double-click **ISSIP Study Guide (open me).html**. It is the whole site in one file, with the branch files built in, so it works without a server.
+**Just want to try it?** Build **ISSIP Study Guide (open me).html** (below) once the 54 branch files are in `data/branches/`, or take it from `prototype/` on `sponsor-content`. Double-click it. It is the whole site in one file, with the branch files built in, so it works without a server.
 
 Double-clicking **index.html** won't work: browsers block a page opened from a folder from loading its own script and data files, so it only shows a message pointing you to the "open me" file.
 

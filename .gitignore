@@ -18,6 +18,8 @@ build/
 data/raw/
 *.csv
 *.xlsx
+beta/draft1/sets/
+/prototype/
 # F10 (policy, MINOR, 2026-09-30 fix round): a bare `!sample_*.csv` un-ignores
 # ANY file matching that name ANYWHERE in the repo (gitignore has no directory
 # scoping without a leading path), so a future `sample_*.csv` dropped under a

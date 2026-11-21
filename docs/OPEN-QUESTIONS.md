@@ -4,7 +4,7 @@
 # the course GenAI-policy note. Human review and SME sign-off are required before any
 # output of this software is delivered to ISSIP (SOW R-08, R-09, R-10).
 
-# Open questions — narrower readings taken where SPEC-personalize.md was silent
+# Open questions — narrower readings taken where docs/SPEC.md was silent
 
 Per the spec's own instruction ("implement the narrower reading and note it here").
 Each item is a place the implementer chose a specific behavior where the spec
@@ -26,7 +26,7 @@ described the shape of a thing but not every edge case.
    assembled by hand (as a test might do) would not be caught missing a file by this
    check. R-19 (opens in spreadsheet software) is not an automated check at all — it is
    satisfied structurally (UTF-8 BOM, CRLF) but verified by actually opening a file in
-   Excel, not by this suite, per SPEC-personalize.md section 10's own check list, which
+   Excel, not by this suite, per docs/SPEC.md section 10's own check list, which
    does not include R-19.
 
 3. **`resource_match` always runs.** Section 6 lists `resource_match` as a selectable
@@ -65,7 +65,7 @@ described the shape of a thing but not every edge case.
 
 7. **`dimension_blocks`'s placeholder ordering.** `techniques.json`'s
    `dimension_order` values are exactly the three orderings
-   SPEC-personalize.md section 6 wrote out, carried over verbatim and marked in the
+   docs/SPEC.md section 6 wrote out, carried over verbatim and marked in the
    registry as "a placeholder ordering the team sets; not sourced from the SOW" — no
    independent ordering was invented.
 

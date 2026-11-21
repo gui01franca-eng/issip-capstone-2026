@@ -30,15 +30,15 @@ listed under "Needs a human" in `summary.md`.
 
 ## How to run it (Windows, from the repo folder)
 
-1. **Install once:** `.venv\Scripts\python.exe -m pip install -r requirements.txt`
+1. **Install once:** `python -m pip install -r requirements.txt`
 2. **See the plan and the cost first.** Nothing is called:
    ```
-   .venv\Scripts\python.exe -m personalize agent --base <one beta branch file> --dry-run
+   python -m personalize agent --base <one beta branch file> --dry-run
    ```
    `--base` is any one of the 54 beta-2 branch files, e.g. `beta\site\data\branches\industry_mid_western.json`.
    In beta-2, every branch holds ISSIP's original text. Take them from `sponsor-content` at commit 823ab3f
-   (`git restore --source=823ab3f --worktree -- beta/site/data/branches`). Once pull request #2 is merged, the
-   head of `sponsor-content` holds the draft-2 files, which are already rewritten: do not use those as `--base`.
+   (`git restore --source=823ab3f --worktree -- beta/site/data/branches`). The head of `sponsor-content`
+   holds the draft-2.1 files, which are already rewritten: do not use those as `--base`.
 
    **Q023 (key change of 2026-11-04).** The 823ab3f files still key Q023 as C. The Sponsor ruled on 4 November that
    the key moves to A and that the hint is replaced. The agent copies each answer letter from the base file, and
@@ -47,7 +47,7 @@ listed under "Needs a human" in `summary.md`.
    is named to build it, run nothing but `--dry-run` and the mock.
 3. **Test the whole pipeline for free** with the mock provider. Its text is placeholder only:
    ```
-   .venv\Scripts\python.exe -m personalize agent --base <file> --only Q001,Q022,Q032
+   python -m personalize agent --base <file> --only Q001,Q022,Q032
    ```
 4. **Run it for real with the team key, only after the team and Jim have approved a spend.** API credit is
    bought once that approval is given, and the Treasurer records the written approval with `spend.py signoff`;
@@ -55,14 +55,14 @@ listed under "Needs a human" in `summary.md`.
    `budget/INSTALL-api.md`: run `spend.py init` once (it only registers you as a member), then set the key in this terminal only (`$env:ISSIP_ANTHROPIC_API_KEY = "..."` in PowerShell). Start
    with the three pilot questions:
    ```
-   .venv\Scripts\python.exe -m personalize agent --base <file> --provider anthropic --allow-spend --only Q001,Q022,Q032 --operator "Your Name"
+   python -m personalize agent --base <file> --provider anthropic --allow-spend --only Q001,Q022,Q032 --operator "Your Name"
    ```
    Read `summary.md` and the versions. Then drop `--only` to run all 100.
 5. **Build the 54 site files** from the run, then check them with Gui's scripts:
    ```
-   .venv\Scripts\python.exe -m personalize agent-branches --versions personalize\out\agent-run\versions.json --template beta\site\data\branches
+   python -m personalize agent-branches --versions personalize\out\agent-run\versions.json --template beta\site\data\branches
    node beta\site\tools\validate-branches.mjs        (from beta\site, after copying the files into data\branches)
-   .venv\Scripts\python.exe beta\check_site_branches.py personalize\out\agent-branches <bank.csv>
+   python beta\check_site_branches.py personalize\out\agent-branches <bank.csv>
    ```
 
 ## Cost
@@ -82,5 +82,5 @@ guesses in `personalize/agent.py` (`_EST`), not measurements; the pilot's `summa
 ## Known limits
 
 - The agent cannot browse the web. Every regional example carries a "Fact-check" note, and a reviewer must confirm it.
-- It does not add new Coursera links. The 69 links added in draft-2 were chosen by hand (see `beta/draft1/`).
+- It does not add new Coursera links. The 69 links added in draft-2 (68 on the delivered draft-2.1 files) were chosen by hand (see `beta/draft1/`).
 - Checks catch measurable problems. The AI pre-check can miss a wrong key or an unrealistic setting. Whether the answer is still the only right one is decided by the human expert; the agent never marks anything reviewed or approved.

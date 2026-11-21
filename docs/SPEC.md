@@ -3,14 +3,13 @@
 **Generated with Claude (Anthropic; Claude Fable 5.1, planning) on 2026-09-30 at the
 direction of Guilherme Franca (Treasurer). See `AI-USE.md` (repo root) for the full
 attribution record and the course GenAI-policy note. This spec is itself AI-authored
-input, not a human-written spec — it is included in the repository (untracked until Gui
-commits), precisely so that fact stays visible rather than presented as a human-written
+input, not a human-written spec — it is included in the repository precisely so that fact stays visible rather than presented as a human-written
 input.**
 
 Target: the `personalize/` package (new Python package, repo root) + `tests/`. Python
 3.10+ **stdlib-only core**; `anthropic` is an optional import used only by the Anthropic
 provider. A venv with `anthropic 1.11.0`, `pytest 9.1.1`, `openpyxl`, `python-pptx` exists
-at `.venv` (gitignored, repo root) — `.venv\Scripts\python.exe`. Run tests with that
+at `.venv` (gitignored, repo root) — `.venv\Scripts\python.exe` (a fresh clone has no `.venv`: see "Run the checks" in `README.md`). Run tests with that
 interpreter from the repo root.
 
 This spec is the contract. Where it is silent, follow the SOW (extracted text at
@@ -83,7 +82,7 @@ unclear, implement the narrower reading and note it in `docs/OPEN-QUESTIONS.md`.
 ## 2. Package layout
 
 ```
-09 Repo/
+09 Repo/                   # the team's local folder; in a clone this is the repository root
   personalize/
     __init__.py            # __version__ = "0.1.0-alpha"
     __main__.py            # python -m personalize
@@ -393,7 +392,7 @@ two-sentence paragraph; property: adding a long word raises the grade.
 - `build --bank --labels [--variants <dir>] [--review-log <csv>] [--resources <csv>]
   --persona X --region Y | --all [--techniques a,b,c] [--seed N] [--include-unreviewed]
   [--allow-mock] --out <dir>` → `<out>/<persona>/<region>/{questions.csv,study-guide.html,
-  answer-key.csv,manifest.json}`; `--all` = 3 personas × 6 regions (18 sets; deterministic
+  answer-key.csv,manifest.json}`; `--all` = 3 personas × 6 regions (18 sets before Amendment A, 54 after it; deterministic
   so it is fast).
 - `review-batches --bank --labels --variants <dir> --out review/`.
 - `kpi --labels --variants <dir> --review-log review/log.csv`.
@@ -402,7 +401,7 @@ two-sentence paragraph; property: adding a long word raises the grade.
 - Global: `--version`; exit code 0 on success, 2 on usage error, 1 on BankError/ProviderError
   with a one-line message. No tracebacks for expected errors.
 
-## 14. Tests — what must exist (pytest, run from `09 Repo` with the venv python)
+## 14. Tests — what must exist (pytest, run from the repository root with python)
 
 Cover every bullet above that states a number or a rule. Specifically: parser (BOM, blank
 row, trailing block, `Culture`→`Cultures`, unknown dimension error, missing stem error);
