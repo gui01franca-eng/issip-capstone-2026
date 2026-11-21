@@ -446,3 +446,21 @@ verified by Claude Opus 5.5. This entry was written the same day from the commit
 Ittehad Hasnat Sian has not yet confirmed the dates and the model (2026-11-10); they come from the commit records.
 
 APA: Anthropic. (2026, November 2). Personalization agent [Generative AI, Claude Code]. Claude Opus 5.5. https://claude.ai
+
+## 2026-11-20 — Entry for the landing commits (Claude via Claude Code)
+
+On 2026-11-20 pull requests 1, 2 and 3 were merged and four more commits were added, at Guilherme Franca's
+direction, prepared with Claude (Anthropic) in Claude Code sessions:
+
+- On `sponsor-content`: the Q023 correction of the question files (covered by the Q023 entry of 2026-11-10 above)
+  and the review page rebuilt from the draft-2.1 versions file. The page is built by a script from
+  `issip-all-versions.json`; Claude wrote no question wording for it. Commit trailer: Claude Sonnet 5.5.
+- On `master`: the README (prose written with Claude from the repository's own records; commit trailer
+  Claude Sonnet 5.5), and the correction of the statements in `beta/draft1/README.md` that the Q023 change had
+  made untrue (Claude Fable 5.2). Each corrected statement was run on the landed files before the commit:
+  the rebuild steps give 54 files byte-identical to `sponsor-content` at 9e7e883, the current versions file
+  stops the script at Q023, and one hint of 100 (Q023's) scores above grade 12.
+
+No API key was used and nothing was spent.
+
+APA: Anthropic. (2026, November 20). Landing commits: review page, README and README corrections [Generative AI, Claude Code]. Claude Fable 5.2 and Claude Sonnet 5.5. https://claude.ai

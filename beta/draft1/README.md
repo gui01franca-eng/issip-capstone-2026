@@ -1,4 +1,4 @@
-# Personalized question set, draft-2 (2026-10-28; review items updated 2026-11-03; ISSIP review fixes applied 2026-11-13)
+# Personalized question set, draft-2 (2026-10-28; review items updated 2026-11-03; ISSIP review fixes applied 2026-11-13; Q023 corrected 2026-11-20 as draft-2.1)
 
 Prepared by Ittehad Hasnat Sian with Claude (Anthropic). Configured model claude-opus-5-5, drafted in conversation, no API calls, $0.
 **Status: draft. Nothing here is SME-approved yet (R-08, R-09).** Every question carries `review_status: "unreviewed"`.
@@ -30,7 +30,7 @@ On the `sponsor-content` branch only (they carry ISSIP's questions; `beta/.gitig
 
 | File | What it is |
 |---|---|
-| `beta/site/data/branches/*.json` | The 54 site branch files, version `draft-2`. |
+| `beta/site/data/branches/*.json` | The 54 site branch files, version `draft-2.1`: draft-2 with the Q023 correction of 2026-11-20. |
 | `beta/draft1/issip-all-versions.json` | Every question and version with ISSIP's original text: the input to `make_branches.py`. |
 | `beta/draft1/issip-all-versions.csv` | The same in one sheet (1,117 rows), with R-13 grades and notes for reviewers; each item's exact text, keyed by `variant_sha`. |
 | `beta/draft1/issip-variant-review.html` | The review page with its data (1,041 items). |
@@ -40,8 +40,8 @@ Five ISSIP reviewers returned decisions on all 1,041 items (2026-11-05 to 11-09)
 - 277 versions changed and 14 withdrawn, each following a reviewer's note; 12 hints made plainer. The reasons and the reviewer behind each change are in `issip-provenance.jsonl` (records dated 2026-11-13) and `issip-prompt-record.md#review-fixes`.
 - `leadins.py`: early-career lead-ins say "your co-workers" or "your collaborators"; Q002 (government), Q031 and Q058 (academia, early and late) reworded; Q059 late-career lead-ins withdrawn.
 - `make_branches.py` never serves a version marked `"withdrawn"`; those sets get the shared version.
-- Every changed version needs ISSIP re-review (list of 2026-11-13 on `sponsor-content`). Q023 waits for the corrected hint in Jim Spohrer's ruling.
-- Checks on the rebuilt files: validator 0 errors; R-11 the correct option identical in all 54 sets; R-13 0 of 5,400 questions above grade 12, and 0 of 100 hints above grade 12 (scored with links removed); R-05 sector or stage pairs differ in at least 99 of 100 questions. Full output: `check-report.md`.
+- Every changed version needs ISSIP re-review (list of 2026-11-13 on `sponsor-content`). Q023 was corrected on 2026-11-20 (draft-2.1): the key is A and the hint is Jim Spohrer's own text.
+- Checks on the rebuilt files: validator 0 errors; R-11 the correct option identical in all 54 sets; R-13 0 of 5,400 questions above grade 12, and 99 of 100 hints at or below grade 12 (scored with links removed; since the correction of 2026-11-20 the exception is Q023's hint, Jim Spohrer's own wording, at grade 20.2); R-05 sector or stage pairs differ in at least 99 of 100 questions. Full output: `check-report.md`.
 
 ## Check results before the review fixes (2026-11-03, `beta/check_site_branches.py` at ccd7e05)
 - `beta/site/tools/validate-branches.mjs`: 54 of 54 files, no errors and no warnings.
@@ -52,13 +52,13 @@ Five ISSIP reviewers returned decisions on all 1,041 items (2026-11-05 to 11-09)
 - Not blocking: the correct option is the longest one in 79 of the 100 questions (67 in ISSIP's bank). The review page tells reviewers to watch for it.
 
 ## Rebuild the 54 files
-`make_branches.py` turns the **beta-2** files into draft-2. Its input is the beta-2 files (`sponsor-content` at 823ab3f), not the draft-2 files now on `sponsor-content`; given draft-2 files it stops with a message.
+`make_branches.py` turns the **beta-2** files into draft-2, the state before the Q023 correction. Its inputs are the beta-2 files (`sponsor-content` at 823ab3f) and the draft-2 versions file (`sponsor-content` at 9e7e883), not the files now on `sponsor-content`; given draft-2 files it stops with a message.
 
 1. Get beta-2: `git restore --source=823ab3f --worktree -- beta/site/data/branches`, or regenerate them with the commands in `beta/README.md`.
-2. Get the versions file: `git show origin/sponsor-content:beta/draft1/issip-all-versions.json > beta/draft1/issip-all-versions.json` (ignored on master).
+2. Get the draft-2 versions file: `git show 9e7e883:beta/draft1/issip-all-versions.json > beta/draft1/issip-all-versions.json` (ignored on master).
 3. `python beta/draft1/make_branches.py beta/site/data/branches <out_dir> beta/draft1/issip-all-versions.json`
 
-The 54 files it writes are byte-identical to the ones on `sponsor-content`, on Windows too (UTF-8, LF). Then check them with `node tools/validate-branches.mjs` from `beta/site` and `beta/check_site_branches.py`.
+The 54 files it writes are byte-identical to the ones on `sponsor-content` at 9e7e883, on Windows too (UTF-8, LF). The files now on `sponsor-content` are draft-2.1: those 54 files with the Q023 correction applied on top (key A, Jim Spohrer's hint). The script does not rebuild draft-2.1: given the current versions file it stops with an assertion on Q023, because the beta-2 files still carry key C. Then check them with `node tools/validate-branches.mjs` from `beta/site` and `beta/check_site_branches.py`.
 
 ## The review page
 The live page for the four reviewers, where decisions are saved for the team: https://claude.ai/artifact/WVkoSMmrR9kR8gJziPQSVk. Each reviewer needs a Claude account and an invitation from Ittehad. Without one, open `issip-variant-review.html` from `sponsor-content` in a browser: decisions then stay in that browser, and "Download all decisions (CSV)" gives the file the review-page converter on master reads.
