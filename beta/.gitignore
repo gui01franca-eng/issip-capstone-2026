@@ -11,3 +11,7 @@ site/data/branches/*.json
 site/ISSIP Study Guide (open me).html
 # Team deliverables are tracked here even though the repo ignores spreadsheets by default.
 !deliverables/*.xlsx
+# Draft-2 inputs and the filled review page carry ISSIP's original questions and answer key: sponsor-content only.
+draft1/issip-all-versions.json
+draft1/issip-all-versions.csv
+draft1/issip-variant-review.html
